@@ -1,0 +1,459 @@
+{
+  "role": "Data Engineer",
+  "slug": "data-engineer",
+  "category": "Data & AI",
+  "source": "Adapted from DevRoadmaps (data-engineer.json), MIT License. See THIRD_PARTY_NOTICES.md",
+  "stages": [
+    {
+      "number": 1,
+      "name": "Stage 1: Fundamentals",
+      "level": "fundamentals"
+    },
+    {
+      "number": 2,
+      "name": "Stage 2: Core Skills",
+      "level": "intermediate"
+    },
+    {
+      "number": 3,
+      "name": "Stage 3: Advanced and Job-ready",
+      "level": "advanced"
+    }
+  ],
+  "topics": [
+    {
+      "id": "de-python",
+      "title": "Python for Data",
+      "icon": "🐍",
+      "stage": 1,
+      "level": "fundamentals",
+      "order": 1,
+      "description": "Python for data processing and pipelines.",
+      "unlocks": [
+        "de-sql"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Python Docs",
+          "url": "https://docs.python.org/3/",
+          "type": "docs"
+        },
+        {
+          "title": "freeCodeCamp Python",
+          "url": "https://www.freecodecamp.org/learn/scientific-computing-with-python/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "de-sql",
+      "title": "Advanced SQL",
+      "icon": "🗃️",
+      "stage": 1,
+      "level": "fundamentals",
+      "order": 2,
+      "description": "Window functions, CTEs, and complex queries.",
+      "unlocks": [
+        "de-modeling"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "SQL Window Functions",
+          "url": "https://www.postgresql.org/docs/current/functions-window.html",
+          "type": "docs"
+        },
+        {
+          "title": "Mode SQL Tutorial",
+          "url": "https://mode.com/sql-tutorial/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "de-modeling",
+      "title": "Data Modeling",
+      "icon": "🏗️",
+      "stage": 1,
+      "level": "fundamentals",
+      "order": 3,
+      "description": "Dimensional modeling, star schema, and snowflake.",
+      "unlocks": [
+        "de-etl"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Data Modeling Guide",
+          "url": "https://www.guru99.com/data-warehouse-dimensional-modeling.html",
+          "type": "docs"
+        },
+        {
+          "title": "dbt Modeling",
+          "url": "https://docs.getdbt.com/best-practices/building-models",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "de-etl",
+      "title": "ETL Fundamentals",
+      "icon": "🔄",
+      "stage": 1,
+      "level": "fundamentals",
+      "order": 4,
+      "description": "Extract, transform, load processes.",
+      "unlocks": [
+        "de-elt"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "ETL Guide",
+          "url": "https://www.ibm.com/topics/etl",
+          "type": "docs"
+        },
+        {
+          "title": "ETL Best Practices",
+          "url": "https://www.astronomer.io/guides/etl-best-practices/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "de-warehouse",
+      "title": "Data Warehousing",
+      "icon": "🏛️",
+      "stage": 1,
+      "level": "fundamentals",
+      "order": 5,
+      "description": "Snowflake, BigQuery, and Redshift.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Snowflake Docs",
+          "url": "https://docs.snowflake.com/",
+          "type": "docs"
+        },
+        {
+          "title": "BigQuery Docs",
+          "url": "https://cloud.google.com/bigquery/docs",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "de-elt",
+      "title": "ELT & Modern Data Stack",
+      "icon": "⚡",
+      "stage": 1,
+      "level": "fundamentals",
+      "order": 6,
+      "description": "Modern ELT with cloud warehouses.",
+      "unlocks": [
+        "de-spark"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Fivetran Docs",
+          "url": "https://fivetran.com/docs",
+          "type": "docs"
+        },
+        {
+          "title": "dbt Docs",
+          "url": "https://docs.getdbt.com/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "de-spark",
+      "title": "Apache Spark",
+      "icon": "🔥",
+      "stage": 2,
+      "level": "intermediate",
+      "order": 7,
+      "description": "Distributed data processing.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Spark Docs",
+          "url": "https://spark.apache.org/docs/latest/",
+          "type": "docs"
+        },
+        {
+          "title": "Spark Tutorial",
+          "url": "https://spark.apache.org/docs/latest/quick-start.html",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "de-airflow",
+      "title": "Apache Airflow",
+      "icon": "🌬️",
+      "stage": 2,
+      "level": "intermediate",
+      "order": 8,
+      "description": "Workflow orchestration platform.",
+      "unlocks": [
+        "de-dbt"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Airflow Docs",
+          "url": "https://airflow.apache.org/docs/",
+          "type": "docs"
+        },
+        {
+          "title": "Airflow Tutorial",
+          "url": "https://airflow.apache.org/docs/apache-airflow/stable/tutorial/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "de-dbt",
+      "title": "dbt",
+      "icon": "🔧",
+      "stage": 2,
+      "level": "intermediate",
+      "order": 9,
+      "description": "Data transformation in the warehouse.",
+      "unlocks": [
+        "de-warehouse"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "dbt Docs",
+          "url": "https://docs.getdbt.com/",
+          "type": "docs"
+        },
+        {
+          "title": "dbt Learn",
+          "url": "https://courses.getdbt.com/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "de-kafka",
+      "title": "Apache Kafka",
+      "icon": "📨",
+      "stage": 2,
+      "level": "intermediate",
+      "order": 10,
+      "description": "Distributed event streaming platform.",
+      "unlocks": [
+        "de-airflow"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Kafka Docs",
+          "url": "https://kafka.apache.org/documentation/",
+          "type": "docs"
+        },
+        {
+          "title": "Kafka Tutorial",
+          "url": "https://kafka.apache.org/quickstart",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "de-bigquery",
+      "title": "Google BigQuery",
+      "icon": "📊",
+      "stage": 2,
+      "level": "intermediate",
+      "order": 11,
+      "description": "Serverless data warehouse.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "BigQuery Docs",
+          "url": "https://cloud.google.com/bigquery/docs",
+          "type": "docs"
+        },
+        {
+          "title": "BigQuery Tutorial",
+          "url": "https://cloud.google.com/bigquery/docs/tutorials",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "de-quality",
+      "title": "Data Quality",
+      "icon": "✅",
+      "stage": 2,
+      "level": "intermediate",
+      "order": 12,
+      "description": "Testing and validating data.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Great Expectations",
+          "url": "https://docs.greatexpectations.io/",
+          "type": "docs"
+        },
+        {
+          "title": "dbt Tests",
+          "url": "https://docs.getdbt.com/guides/building-a-dbt-project/testing-and-documenting",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "de-lake",
+      "title": "Data Lakes",
+      "icon": "🏞️",
+      "stage": 3,
+      "level": "advanced",
+      "order": 13,
+      "description": "S3-based data lakes and architecture.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "AWS Data Lake",
+          "url": "https://aws.amazon.com/big-data/datalakes-and-analytics/",
+          "type": "docs"
+        },
+        {
+          "title": "Delta Lake",
+          "url": "https://delta.io/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "de-streaming",
+      "title": "Streaming Data",
+      "icon": "⚡",
+      "stage": 3,
+      "level": "advanced",
+      "order": 14,
+      "description": "Real-time data pipelines.",
+      "unlocks": [
+        "de-quality"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Kafka Streams",
+          "url": "https://kafka.apache.org/documentation/streams/",
+          "type": "docs"
+        },
+        {
+          "title": "Spark Streaming",
+          "url": "https://spark.apache.org/docs/latest/streaming-programming-guide.html",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "de-cicd",
+      "title": "CI/CD for Data",
+      "icon": "🔄",
+      "stage": 3,
+      "level": "advanced",
+      "order": 15,
+      "description": "Testing and deploying data pipelines.",
+      "unlocks": [
+        "de-monitoring-de"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Data CI/CD Guide",
+          "url": "https://www.fivetran.com/blog/data-ci-cd",
+          "type": "docs"
+        },
+        {
+          "title": "dbt Cloud CI",
+          "url": "https://docs.getdbt.com/docs/deploy/ci-jobs",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "de-testing-de",
+      "title": "Data Testing",
+      "icon": "🧪",
+      "stage": 3,
+      "level": "advanced",
+      "order": 16,
+      "description": "Testing data transformations.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "dbt Testing",
+          "url": "https://docs.getdbt.com/guides/building-a-dbt-project/testing-and-documenting",
+          "type": "docs"
+        },
+        {
+          "title": "Great Expectations",
+          "url": "https://docs.greatexpectations.io/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "de-governance",
+      "title": "Data Governance",
+      "icon": "📋",
+      "stage": 3,
+      "level": "advanced",
+      "order": 17,
+      "description": "Policies, quality, and compliance.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "DAMA Guide",
+          "url": "https://www.dama.org/cpages/home",
+          "type": "docs"
+        },
+        {
+          "title": "Data Governance Guide",
+          "url": "https://www.ibm.com/topics/data-governance",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "de-monitoring-de",
+      "title": "Monitoring",
+      "icon": "📊",
+      "stage": 3,
+      "level": "advanced",
+      "order": 18,
+      "description": "Pipeline monitoring and alerting.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Airflow Monitoring",
+          "url": "https://airflow.apache.org/docs/apache-airflow/stable/administration-and-deployment/logging-monitoring/index.html",
+          "type": "docs"
+        },
+        {
+          "title": "Datadog",
+          "url": "https://docs.datadoghq.com/",
+          "type": "docs"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,481 @@
+{
+  "role": "DevOps Engineer",
+  "slug": "devops-engineer",
+  "category": "Testing & Operations",
+  "source": "Adapted from DevRoadmaps (devops.json), MIT License. See THIRD_PARTY_NOTICES.md",
+  "stages": [
+    {
+      "number": 1,
+      "name": "Stage 1: Fundamentals",
+      "level": "fundamentals"
+    },
+    {
+      "number": 2,
+      "name": "Stage 2: Core Skills",
+      "level": "intermediate"
+    },
+    {
+      "number": 3,
+      "name": "Stage 3: Advanced and Job-ready",
+      "level": "advanced"
+    }
+  ],
+  "topics": [
+    {
+      "id": "dev-linux",
+      "title": "Linux Fundamentals",
+      "icon": "🐧",
+      "stage": 1,
+      "level": "fundamentals",
+      "order": 1,
+      "description": "Command line, file system, permissions, and processes.",
+      "unlocks": [
+        "dev-networking"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Linux Journey",
+          "url": "https://linuxcommand.org/lc3_learning_the_shell.php",
+          "type": "docs"
+        },
+        {
+          "title": "OverTheWire Bandit",
+          "url": "https://overthewire.org/wargames/bandit/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "dev-networking",
+      "title": "Networking",
+      "icon": "🌐",
+      "stage": 1,
+      "level": "fundamentals",
+      "order": 2,
+      "description": "TCP/IP, DNS, HTTP, and troubleshooting.",
+      "unlocks": [
+        "dev-shell"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Computer Networking Course",
+          "url": "https://www.youtube.com/watch?v=IPvYjXCsTg8",
+          "type": "docs"
+        },
+        {
+          "title": "Network Protocols",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "dev-shell",
+      "title": "Shell Scripting",
+      "icon": "📝",
+      "stage": 1,
+      "level": "fundamentals",
+      "order": 3,
+      "description": "Bash scripting, automation, and cron.",
+      "unlocks": [
+        "dev-gitops-basics"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Bash Guide",
+          "url": "https://www.gnu.org/software/bash/manual/bash.html",
+          "type": "docs"
+        },
+        {
+          "title": "ShellCheck",
+          "url": "https://www.shellcheck.net/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "dev-gitops-basics",
+      "title": "Git",
+      "icon": "📦",
+      "stage": 1,
+      "level": "fundamentals",
+      "order": 4,
+      "description": "Version control, branching strategies, and GitHub.",
+      "unlocks": [
+        "dev-docker"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Git Docs",
+          "url": "https://git-scm.com/doc",
+          "type": "docs"
+        },
+        {
+          "title": "GitHub Skills",
+          "url": "https://skills.github.com/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "dev-ssh",
+      "title": "SSH & Remote Access",
+      "icon": "🔑",
+      "stage": 1,
+      "level": "fundamentals",
+      "order": 5,
+      "description": "SSH keys, tunnels, and secure access.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "SSH Docs",
+          "url": "https://www.ssh.com/ssh/",
+          "type": "docs"
+        },
+        {
+          "title": "SSH Guide",
+          "url": "https://linuxize.com/post/how-to-set-up-ssh-keys-on-ubuntu-20-04/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "dev-http-basics",
+      "title": "HTTP & HTTPS",
+      "icon": "🌐",
+      "stage": 1,
+      "level": "fundamentals",
+      "order": 6,
+      "description": "HTTP methods, status codes, headers, and TLS.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "MDN HTTP",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP",
+          "type": "docs"
+        },
+        {
+          "title": "HTTP/3 Explained",
+          "url": "https://http3-explained.haxx.se/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "dev-docker",
+      "title": "Docker",
+      "icon": "🐳",
+      "stage": 2,
+      "level": "intermediate",
+      "order": 7,
+      "description": "Containers, Dockerfile, images, and volumes.",
+      "unlocks": [
+        "dev-docker-compose"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Docker Docs",
+          "url": "https://docs.docker.com/",
+          "type": "docs"
+        },
+        {
+          "title": "Docker Tutorial",
+          "url": "https://docs.docker.com/get-started/",
+          "type": "docs"
+        },
+        {
+          "title": "Docker Crash Course",
+          "url": "https://www.youtube.com/watch?v=fqMOX6JJhGo",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "dev-docker-compose",
+      "title": "Docker Compose",
+      "icon": "📋",
+      "stage": 2,
+      "level": "intermediate",
+      "order": 8,
+      "description": "Multi-container applications with compose.",
+      "unlocks": [
+        "dev-k8s"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Compose Docs",
+          "url": "https://docs.docker.com/compose/",
+          "type": "docs"
+        },
+        {
+          "title": "Compose Tutorial",
+          "url": "https://docs.docker.com/compose/gettingstarted/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "dev-k8s",
+      "title": "Kubernetes",
+      "icon": "☸️",
+      "stage": 2,
+      "level": "intermediate",
+      "order": 9,
+      "description": "Pods, services, deployments, and scaling.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "K8s Docs",
+          "url": "https://kubernetes.io/docs/",
+          "type": "docs"
+        },
+        {
+          "title": "K8s Tutorial",
+          "url": "https://kubernetes.io/docs/tutorials/",
+          "type": "docs"
+        },
+        {
+          "title": "K8s Crash Course",
+          "url": "https://www.youtube.com/watch?v=X48VuDVv0do",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "dev-ghactions",
+      "title": "GitHub Actions",
+      "icon": "🔄",
+      "stage": 2,
+      "level": "intermediate",
+      "order": 10,
+      "description": "Automated workflows on GitHub.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "GitHub Actions Docs",
+          "url": "https://docs.github.com/en/actions",
+          "type": "docs"
+        },
+        {
+          "title": "Actions Marketplace",
+          "url": "https://github.com/marketplace?type=actions",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "dev-jenkins",
+      "title": "Jenkins",
+      "icon": "🔧",
+      "stage": 2,
+      "level": "intermediate",
+      "order": 11,
+      "description": "CI/CD with Jenkins pipelines.",
+      "unlocks": [
+        "dev-ghactions"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Jenkins Docs",
+          "url": "https://www.jenkins.io/doc/",
+          "type": "docs"
+        },
+        {
+          "title": "Jenkins Tutorial",
+          "url": "https://www.jenkins.io/doc/tutorials/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "dev-aws-core",
+      "title": "AWS Core",
+      "icon": "☁️",
+      "stage": 2,
+      "level": "intermediate",
+      "order": 12,
+      "description": "EC2, S3, VPC, IAM, and core services.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "AWS Docs",
+          "url": "https://docs.aws.amazon.com/",
+          "type": "docs"
+        },
+        {
+          "title": "AWS Free Tier",
+          "url": "https://aws.amazon.com/free/",
+          "type": "docs"
+        },
+        {
+          "title": "AWS Cloud Practitioner",
+          "url": "https://aws.amazon.com/training/learn-about/aws-cloud-practitioner-essentials/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "dev-terraform",
+      "title": "Terraform",
+      "icon": "🏗️",
+      "stage": 3,
+      "level": "advanced",
+      "order": 13,
+      "description": "Infrastructure as Code with HashiCorp Terraform.",
+      "unlocks": [
+        "dev-ansible"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Terraform Docs",
+          "url": "https://developer.hashicorp.com/terraform/docs",
+          "type": "docs"
+        },
+        {
+          "title": "Terraform Tutorial",
+          "url": "https://developer.hashicorp.com/terraform/tutorials",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "dev-ansible",
+      "title": "Ansible",
+      "icon": "⚙️",
+      "stage": 3,
+      "level": "advanced",
+      "order": 14,
+      "description": "Configuration management and automation.",
+      "unlocks": [
+        "dev-aws-core"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Ansible Docs",
+          "url": "https://docs.ansible.com/",
+          "type": "docs"
+        },
+        {
+          "title": "Ansible Tutorial",
+          "url": "https://docs.ansible.com/ansible/latest/getting_started/index.html",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "dev-prometheus",
+      "title": "Prometheus & Grafana",
+      "icon": "📊",
+      "stage": 3,
+      "level": "advanced",
+      "order": 15,
+      "description": "Monitoring and alerting stack.",
+      "unlocks": [
+        "dev-elk"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Prometheus Docs",
+          "url": "https://prometheus.io/docs/",
+          "type": "docs"
+        },
+        {
+          "title": "Grafana Docs",
+          "url": "https://grafana.com/docs/",
+          "type": "docs"
+        },
+        {
+          "title": "Prometheus Crash Course",
+          "url": "https://www.youtube.com/watch?v=h4Sl21AKiHg",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "dev-elk",
+      "title": "ELK Stack",
+      "icon": "📋",
+      "stage": 3,
+      "level": "advanced",
+      "order": 16,
+      "description": "Elasticsearch, Logstash, Kibana for logging.",
+      "unlocks": [
+        "dev-security-ops"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "ELK Docs",
+          "url": "https://www.elastic.co/guide/",
+          "type": "docs"
+        },
+        {
+          "title": "ELK Tutorial",
+          "url": "https://www.elastic.co/guide/en/observability/current/getting-started.html",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "dev-argocd",
+      "title": "GitOps (ArgoCD)",
+      "icon": "🔄",
+      "stage": 3,
+      "level": "advanced",
+      "order": 17,
+      "description": "Declarative GitOps deployments.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "ArgoCD Docs",
+          "url": "https://argo-cd.readthedocs.io/",
+          "type": "docs"
+        },
+        {
+          "title": "ArgoCD Tutorial",
+          "url": "https://argo-cd.readthedocs.io/en/stable/getting_started/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "dev-security-ops",
+      "title": "Security",
+      "icon": "🔒",
+      "stage": 3,
+      "level": "advanced",
+      "order": 18,
+      "description": "DevSecOps, secrets management, and compliance.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Vault Docs",
+          "url": "https://www.vaultproject.io/docs",
+          "type": "docs"
+        },
+        {
+          "title": "OWASP DevSecOps",
+          "url": "https://owasp.org/www-project-devsecops-maturity-model/",
+          "type": "docs"
+        }
+      ]
+    }
+  ]
+}

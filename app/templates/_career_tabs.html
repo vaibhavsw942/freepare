@@ -1,0 +1,6 @@
+{% set ep = request.endpoint or '' %}
+<div class="tabs">
+  <a class="{{ 'on' if ep == 'ats_check' }}" href="{{ url_for('ats_check') }}">📄 ATS Score</a>
+  <a class="{{ 'on' if ep == 'jd_match' }}" href="{{ url_for('jd_match') }}">🧩 JD Match</a>
+  <a class="{{ 'on' if ep == 'interview' }}" href="{{ url_for('interview') }}">🎤 Interview <small>soon</small></a>
+</div>

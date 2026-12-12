@@ -1,0 +1,275 @@
+{
+ "role": "Python Developer",
+ "slug": "python-developer",
+ "category": "Development",
+ "source": "Written by us (own words).",
+ "stages": [
+  {
+   "number": 1,
+   "name": "Stage 1: Fundamentals",
+   "level": "fundamentals"
+  },
+  {
+   "number": 2,
+   "name": "Stage 2: Core Skills",
+   "level": "intermediate"
+  },
+  {
+   "number": 3,
+   "name": "Stage 3: Advanced and Job-ready",
+   "level": "advanced"
+  }
+ ],
+ "topics": [
+  {
+   "id": "py-basics",
+   "title": "Python Basics",
+   "icon": "🐍",
+   "stage": 1,
+   "level": "fundamentals",
+   "order": 1,
+   "description": "Install Python, then learn variables, data types, operators, input and output.",
+   "unlocks": [
+    "py-flow"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "py-flow",
+   "title": "Control Flow and Functions",
+   "icon": "🔀",
+   "stage": 1,
+   "level": "fundamentals",
+   "order": 2,
+   "description": "if/else, loops, writing functions, arguments and return values.",
+   "unlocks": [
+    "py-structures"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "py-structures",
+   "title": "Data Structures",
+   "icon": "🧱",
+   "stage": 1,
+   "level": "fundamentals",
+   "order": 3,
+   "description": "Lists, tuples, dictionaries and sets, and when to use each.",
+   "unlocks": [
+    "py-files"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "py-files",
+   "title": "Files and Exceptions",
+   "icon": "📁",
+   "stage": 1,
+   "level": "fundamentals",
+   "order": 4,
+   "description": "Read and write files, handle errors with try/except.",
+   "unlocks": [
+    "py-modules"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "py-modules",
+   "title": "Modules, pip and venv",
+   "icon": "📦",
+   "stage": 1,
+   "level": "fundamentals",
+   "order": 5,
+   "description": "Import modules, install packages with pip, isolate projects with virtual environments.",
+   "unlocks": [
+    "py-oop"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "py-oop",
+   "title": "Object-Oriented Python",
+   "icon": "🧩",
+   "stage": 1,
+   "level": "fundamentals",
+   "order": 6,
+   "description": "Classes, objects, inheritance and special methods like __init__.",
+   "unlocks": [
+    "py-git"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "py-git",
+   "title": "Git and GitHub",
+   "icon": "🌿",
+   "stage": 2,
+   "level": "intermediate",
+   "order": 7,
+   "description": "Track your code with Git, push projects to GitHub, work with branches.",
+   "unlocks": [
+    "py-apis"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "py-apis",
+   "title": "APIs and JSON",
+   "icon": "🌐",
+   "stage": 2,
+   "level": "intermediate",
+   "order": 8,
+   "description": "Call web APIs with requests, read and write JSON.",
+   "unlocks": [
+    "py-db"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "py-db",
+   "title": "Databases with Python",
+   "icon": "🗃️",
+   "stage": 2,
+   "level": "intermediate",
+   "order": 9,
+   "description": "SQL basics, SQLite, and using a database from Python code.",
+   "unlocks": [
+    "py-web"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "py-web",
+   "title": "Web Framework Basics",
+   "icon": "🕸️",
+   "stage": 2,
+   "level": "intermediate",
+   "order": 10,
+   "description": "Build routes and pages with Flask, and meet Django.",
+   "unlocks": [
+    "py-testing"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "py-testing",
+   "title": "Testing with pytest",
+   "icon": "🧪",
+   "stage": 2,
+   "level": "intermediate",
+   "order": 11,
+   "description": "Write unit tests, use fixtures and run tests automatically.",
+   "unlocks": [
+    "py-advanced"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "py-advanced",
+   "title": "Decorators, Generators and Type Hints",
+   "icon": "✨",
+   "stage": 2,
+   "level": "intermediate",
+   "order": 12,
+   "description": "Write cleaner, faster and safer Python with advanced language features.",
+   "unlocks": [
+    "py-project"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "py-project",
+   "title": "Django or FastAPI Project",
+   "icon": "🏗️",
+   "stage": 3,
+   "level": "advanced",
+   "order": 13,
+   "description": "Build a full backend project with a real framework, models and an API.",
+   "unlocks": [
+    "py-async"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "py-async",
+   "title": "Async Programming",
+   "icon": "⚡",
+   "stage": 3,
+   "level": "advanced",
+   "order": 14,
+   "description": "async/await, event loops, and when concurrency helps.",
+   "unlocks": [
+    "py-docker"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "py-docker",
+   "title": "Docker Basics",
+   "icon": "🐳",
+   "stage": 3,
+   "level": "advanced",
+   "order": 15,
+   "description": "Package your Python app in a container so it runs anywhere.",
+   "unlocks": [
+    "py-security"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "py-security",
+   "title": "Authentication and Security",
+   "icon": "🔐",
+   "stage": 3,
+   "level": "advanced",
+   "order": 16,
+   "description": "Password hashing, sessions, JWT and common web security mistakes.",
+   "unlocks": [
+    "py-deploy"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "py-deploy",
+   "title": "Deployment and CI",
+   "icon": "🚀",
+   "stage": 3,
+   "level": "advanced",
+   "order": 17,
+   "description": "Deploy to a cloud host and run tests automatically on every push.",
+   "unlocks": [
+    "py-interview"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "py-interview",
+   "title": "DSA, Portfolio and Interview Prep",
+   "icon": "🎯",
+   "stage": 3,
+   "level": "advanced",
+   "order": 18,
+   "description": "Practise algorithms, polish 2-3 projects and prepare for interviews.",
+   "unlocks": [],
+   "videos": [],
+   "reference_links": []
+  }
+ ]
+}

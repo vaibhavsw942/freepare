@@ -1,0 +1,431 @@
+import os
+import secrets
+from datetime import datetime, timedelta, timezone
+from functools import wraps
+
+from flask import (Flask, abort, flash, g, redirect, render_template, request,
+                   session, url_for)
+from werkzeug.security import check_password_hash, generate_password_hash
+
+from . import services as svc
+from .db import connect
+
+
+def create_app(config=None):
+    try:
+        from dotenv import load_dotenv
+        load_dotenv()
+    except ImportError:
+        pass
+    app = Flask(__name__)
+    app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "dev-only-change-me")
+    app.config["SESSION_COOKIE_HTTPONLY"] = True
+    app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
+    app.config.update(config or {})
+    db = connect(app)
+    app.db = db
+    with db.batch():
+        svc.seed(db)
+
+    # ---------- helpers ----------
+    @app.before_request
+    def load_user():
+        g.user = db["users"].find_one({"_id": session["uid"]}) if "uid" in session else None
+        if request.method == "POST" and not app.config.get("TESTING_NO_CSRF"):
+            if not secrets.compare_digest(request.form.get("_csrf", ""), session.get("_csrf", "x")):
+                abort(400, "Bad form token. Reload the page and try again.")
+        if g.user:
+            owner_email = os.environ.get("ADMIN_EMAIL", "").strip().lower()
+            g.user["is_owner"] = bool(owner_email) and g.user["email"] == owner_email
+            if g.user["is_owner"] and not g.user.get("is_admin"):   # the host is always an admin
+                db["users"].update_one({"_id": g.user["_id"]}, {"$set": {"is_admin": True}})
+                g.user["is_admin"] = True
+        if g.user and g.user.get("blocked"):
+            session.clear()
+            g.user = None
+            flash("Your account is blocked. Please contact the admin.", "error")
+
+    @app.context_processor
+    def inject():
+        if "_csrf" not in session:
+            session["_csrf"] = secrets.token_hex(16)
+        return {"csrf_token": session["_csrf"], "me": g.get("user")}
+
+    def login_required(fn):
+        @wraps(fn)
+        def wrapper(*a, **kw):
+            if not g.user:
+                return redirect(url_for("login"))
+            return fn(*a, **kw)
+        return wrapper
+
+    def role_required(fn):
+        @wraps(fn)
+        @login_required
+        def wrapper(*a, **kw):
+            if not g.user.get("role"):
+                return redirect(url_for("roles"))
+            return fn(*a, **kw)
+        return wrapper
+
+    def admin_required(fn):
+        @wraps(fn)
+        @login_required
+        def wrapper(*a, **kw):
+            if not g.user.get("is_admin"):
+                abort(403)
+            return fn(*a, **kw)
+        return wrapper
+
+    def role_topics(slug):
+        return sorted(db["topics"].find({"role": slug}), key=lambda t: t["order"])
+
+    def done_set(uid, slug):
+        return {p["topic_id"] for p in db["user_progress"].find({"user_id": uid, "role": slug})}
+
+    def states_for(topics, done):
+        """Topic states for the current user. Host and admins see no locks: every topic is open."""
+        states = svc.topic_states(topics, done)
+        if g.user and g.user.get("is_admin"):
+            return {tid: ("done" if tid in done else "open") for tid in states}
+        return states
+
+    # ---------- auth ----------
+    @app.route("/")
+    def home():
+        if g.user:
+            return redirect(url_for("dashboard"))
+        return render_template("home.html")
+
+    @app.route("/register", methods=["GET", "POST"])
+    def register():
+        if request.method == "POST":
+            name = request.form.get("name", "").strip()
+            email = request.form.get("email", "").strip().lower()
+            pw = request.form.get("password", "")
+            if not name or "@" not in email or len(pw) < 8:
+                flash("Enter your name, a valid email and a password of 8+ characters.", "error")
+            elif db["users"].find_one({"email": email}):
+                flash("This email is already registered. Please log in.", "error")
+            else:
+                admin = email == os.environ.get("ADMIN_EMAIL", "").strip().lower() and bool(email)
+                uid = db["users"].insert_one({"name": name, "email": email, "password_hash": generate_password_hash(pw),
+                                              "role": None, "xp": 0, "streak": 0, "last_active": None,
+                                              "is_admin": admin, "created": datetime.now(timezone.utc).isoformat()})
+                session.clear()
+                session["uid"] = uid
+                return redirect(url_for("roles"))
+        return render_template("auth.html", mode="register")
+
+    @app.route("/login", methods=["GET", "POST"])
+    def login():
+        if request.method == "POST":
+            email = request.form.get("email", "").strip().lower()
+            key = f"{email}|{request.remote_addr}"
+            now = datetime.now(timezone.utc)
+            rec = db["login_fails"].find_one({"key": key})
+            if rec and rec.get("until") and rec["until"] > now.isoformat():
+                mins = max(1, int((datetime.fromisoformat(rec["until"]) - now).total_seconds() // 60) + 1)
+                flash(f"Too many wrong attempts. Try again in {mins} min, or use Forgot password.", "error")
+                return render_template("auth.html", mode="login")
+            u = db["users"].find_one({"email": email})
+            if u and u.get("blocked"):
+                flash("Your account is blocked. Please contact the admin.", "error")
+            elif u and check_password_hash(u["password_hash"], request.form.get("password", "")):
+                db["login_fails"].delete_many({"key": key})
+                session.clear()
+                session["uid"] = u["_id"]
+                return redirect(url_for("dashboard"))
+            else:
+                fresh = rec and rec.get("first") and rec["first"] > (now - timedelta(minutes=svc.LOGIN_WINDOW_MIN)).isoformat()
+                count = (rec["count"] if fresh else 0) + 1
+                upd = {"count": count, "first": rec["first"] if fresh else now.isoformat(), "until": None}
+                if count >= svc.LOGIN_MAX_FAILS:
+                    upd["until"] = (now + timedelta(minutes=svc.LOGIN_WINDOW_MIN)).isoformat()
+                    upd["count"] = 0
+                    upd["first"] = None
+                db["login_fails"].update_one({"key": key}, {"$set": upd}, upsert=True)
+            flash("Wrong email or password.", "error")
+        return render_template("auth.html", mode="login")
+
+    @app.route("/logout", methods=["POST"])
+    def logout():
+        session.clear()
+        return redirect(url_for("home"))
+
+    # ---------- role choice ----------
+    @app.route("/roles")
+    @login_required
+    def roles():
+        all_roles = sorted(db["job_roles"].find(), key=lambda r: (not r["ready"], r["name"]))
+        cats = {}
+        for r in all_roles:
+            cats.setdefault(r["category"], []).append(r)
+        return render_template("roles.html", cats=cats)
+
+    @app.route("/roles/<slug>/select", methods=["POST"])
+    @login_required
+    def select_role(slug):
+        r = db["job_roles"].find_one({"slug": slug})
+        if not r or not r["ready"]:
+            flash("This roadmap is coming soon.", "error")
+            return redirect(url_for("roles"))
+        db["users"].update_one({"_id": g.user["_id"]}, {"$set": {"role": slug}})
+        return redirect(url_for("roadmap"))
+
+    # ---------- roadmap ----------
+    @app.route("/roadmap")
+    @role_required
+    def roadmap():
+        slug = g.user["role"]
+        role = db["job_roles"].find_one({"slug": slug})
+        topics = role_topics(slug)
+        done = done_set(g.user["_id"], slug)
+        states = states_for(topics, done)
+        stages = [{"stage": s, "topics": [dict(t, state=states[t["id"]]) for t in topics if t["stage"] == s["number"]]}
+                  for s in role["stages"]]
+        pct = round(100 * len(done) / len(topics)) if topics else 0
+        return render_template("roadmap.html", role=role, stages=stages, pct=pct, done=len(done), total=len(topics))
+
+    @app.route("/topic/<tid>")
+    @role_required
+    def topic(tid):
+        slug = g.user["role"]
+        topics = role_topics(slug)
+        t = next((x for x in topics if x["id"] == tid), None)
+        if not t:
+            abort(404)
+        states = states_for(topics, done_set(g.user["_id"], slug))
+        if states[tid] == "locked":
+            flash("Finish the earlier topic first to unlock this one.", "error")
+            return redirect(url_for("roadmap"))
+        vids = [{"title": v.get("title", "Video"), "yt": svc.youtube_id(v.get("url"))} for v in t.get("videos", [])]
+        return render_template("topic.html", t=t, videos=[v for v in vids if v["yt"]], state=states[tid])
+
+    @app.route("/topic/<tid>/complete", methods=["POST"])
+    @role_required
+    def complete(tid):
+        slug = g.user["role"]
+        topics = role_topics(slug)
+        if not any(x["id"] == tid for x in topics):
+            abort(404)
+        states = states_for(topics, done_set(g.user["_id"], slug))
+        if states[tid] == "open":
+            db["user_progress"].insert_one({"user_id": g.user["_id"], "role": slug, "topic_id": tid,
+                                            "completed_at": datetime.now(timezone.utc).isoformat()})
+            svc.touch_activity(db, g.user, xp=svc.XP_TOPIC)
+            flash(f"Topic complete! +{svc.XP_TOPIC} XP", "ok")
+        return redirect(url_for("roadmap"))
+
+    # ---------- mock tests ----------
+    @app.route("/tests")
+    @role_required
+    def tests():
+        slug = g.user["role"]
+        qs = db["mock_questions"].find({"role": slug})
+        per_topic = {}
+        for q in qs:
+            per_topic[q["topic_id"]] = per_topic.get(q["topic_id"], 0) + 1
+        topics = [dict(t, count=per_topic.get(t["id"], 0)) for t in role_topics(slug)]
+        packs = max(1, -(-len(qs) // svc.FULL_MOCK_SIZE)) if qs else 0
+        recent = sorted(db["test_attempts"].find({"user_id": g.user["_id"], "status": "done"}),
+                        key=lambda a: a["finished"], reverse=True)[:5]
+        return render_template("tests.html", total=len(qs), topics=topics, packs=packs,
+                               full_size=svc.FULL_MOCK_SIZE, recent=recent)
+
+    @app.route("/tests/start", methods=["POST"])
+    @role_required
+    def start_test():
+        slug = g.user["role"]
+        kind = request.form.get("kind", "quick")
+        tid = request.form.get("topic_id")
+        pack = int(request.form.get("pack") or 1)
+        items = svc.build_test(db, slug, kind, tid, pack)
+        if not items:
+            flash("No questions available for this test yet.", "error")
+            return redirect(url_for("tests"))
+        label = {"quick": "Quick Test", "topic": "Topic Test", "full": f"Full Mock {pack}"}.get(kind, "Test")
+        started = datetime.now(timezone.utc)
+        limit = len(items) * svc.SECONDS_PER_QUESTION
+        aid = db["test_attempts"].insert_one({"user_id": g.user["_id"], "role": slug, "kind": kind, "label": label,
+                                              "items": items, "status": "started", "limit_sec": limit,
+                                              "started": started.isoformat(),
+                                              "deadline": (started + timedelta(seconds=limit)).isoformat()})
+        return redirect(url_for("take_test", aid=aid))
+
+    def own_attempt(aid):
+        a = db["test_attempts"].find_one({"_id": aid})
+        if not a or a["user_id"] != g.user["_id"]:
+            abort(404)
+        return a
+
+    def seconds_left(a):
+        """Seconds left on the clock; None if this attempt has no timer (older attempts)."""
+        if not a.get("deadline"):
+            return None
+        return (datetime.fromisoformat(a["deadline"]) - datetime.now(timezone.utc)).total_seconds()
+
+    def finish(a, answers, timed_out=False):
+        correct = svc.grade(a["items"], answers)
+        total = len(a["items"])
+        db["test_attempts"].update_one({"_id": a["_id"]}, {"$set": {
+            "items": a["items"], "status": "done", "correct": correct, "total": total, "timed_out": timed_out,
+            "percent": round(100 * correct / total), "finished": datetime.now(timezone.utc).isoformat()}})
+        svc.touch_activity(db, g.user, xp=correct * 2)
+
+    @app.route("/tests/<aid>")
+    @role_required
+    def take_test(aid):
+        a = own_attempt(aid)
+        if a["status"] == "done":
+            return redirect(url_for("result", aid=aid))
+        left = seconds_left(a)
+        if left is not None and left < -svc.GRACE_SECONDS:  # time is over and nothing was submitted
+            finish(a, {}, timed_out=True)
+            return redirect(url_for("result", aid=aid))
+        safe = [{"qid": i["qid"], "question": i["question"], "options": i["options"]} for i in a["items"]]
+        return render_template("take_test.html", a=a, items=safe, left=None if left is None else max(0, int(left)))
+
+    @app.route("/tests/<aid>/submit", methods=["POST"])
+    @role_required
+    def submit_test(aid):
+        a = own_attempt(aid)
+        if a["status"] != "done":
+            left = seconds_left(a)
+            if left is not None and left < -svc.GRACE_SECONDS:  # submitted too late: answers don't count
+                finish(a, {}, timed_out=True)
+            else:
+                answers = {i["qid"]: request.form.get(f"q_{i['qid']}") for i in a["items"]}
+                finish(a, answers, timed_out=left is not None and left < 0)
+        return redirect(url_for("result", aid=aid))
+
+    @app.route("/tests/<aid>/result")
+    @role_required
+    def result(aid):
+        a = own_attempt(aid)
+        if a["status"] != "done":
+            return redirect(url_for("take_test", aid=aid))
+        return render_template("result.html", a=a)
+
+    # ---------- dashboard ----------
+    @app.route("/dashboard")
+    @role_required
+    def dashboard():
+        slug = g.user["role"]
+        role = db["job_roles"].find_one({"slug": slug})
+        topics = role_topics(slug)
+        done = done_set(g.user["_id"], slug)
+        states = states_for(topics, done)
+        next_topic = next((t for t in topics if states[t["id"]] == "open"), None)
+        attempts = sorted(db["test_attempts"].find({"user_id": g.user["_id"], "role": slug, "status": "done"}),
+                          key=lambda a: a["finished"])
+        chart = {"labels": [a["label"] for a in attempts][-10:], "scores": [a["percent"] for a in attempts][-10:]}
+        stage_pct = []
+        for s in role["stages"]:
+            ts = [t for t in topics if t["stage"] == s["number"]]
+            stage_pct.append({"name": s["name"], "pct": round(100 * sum(t["id"] in done for t in ts) / len(ts)) if ts else 0})
+        return render_template("dashboard.html", role=role, done=len(done), total=len(topics),
+                               pct=round(100 * len(done) / len(topics)) if topics else 0,
+                               next_topic=next_topic, chart=chart, stage_pct=stage_pct,
+                               weak=svc.weak_topics(db, g.user["_id"], slug), recent=attempts[-5:][::-1])
+
+    # ---------- profile ----------
+    @app.route("/profile")
+    @login_required
+    def profile():
+        u = g.user
+        done = db["test_attempts"].find({"user_id": u["_id"], "status": "done"})
+        role = db["job_roles"].find_one({"slug": u["role"]}) if u.get("role") else None
+        xp = u.get("xp", 0)
+        stats = {"level": xp // 100 + 1, "to_next": 100 - xp % 100, "level_pct": xp % 100,
+                 "topics": db["user_progress"].count_documents({"user_id": u["_id"]}),
+                 "tests": len(done),
+                 "avg": round(sum(a["percent"] for a in done) / len(done)) if done else None,
+                 "best": max((a["percent"] for a in done), default=None),
+                 "since": (u.get("created") or "")[:10]}
+        return render_template("profile.html", role=role, stats=stats)
+
+    @app.route("/profile/name", methods=["POST"])
+    @login_required
+    def profile_name():
+        name = request.form.get("name", "").strip()
+        if 1 <= len(name) <= 60:
+            db["users"].update_one({"_id": g.user["_id"]}, {"$set": {"name": name}})
+            flash("Name updated.", "ok")
+        else:
+            flash("Name must be 1 to 60 characters.", "error")
+        return redirect(url_for("profile"))
+
+    @app.route("/profile/password", methods=["POST"])
+    @login_required
+    def profile_password():
+        old, new = request.form.get("old", ""), request.form.get("new", "")
+        if not check_password_hash(g.user["password_hash"], old):
+            flash("Current password is wrong.", "error")
+        elif len(new) < 8:
+            flash("New password must be 8+ characters.", "error")
+        else:
+            db["users"].update_one({"_id": g.user["_id"]}, {"$set": {"password_hash": generate_password_hash(new)}})
+            flash("Password changed.", "ok")
+        return redirect(url_for("profile"))
+
+    # ---------- reports and feedback (user side) ----------
+    def too_many_reports():
+        return db["reports"].count_documents({"user_id": g.user["_id"], "status": "open"}) >= 15
+
+    @app.route("/report", methods=["POST"])
+    @role_required
+    def report_question():
+        a = db["test_attempts"].find_one({"_id": request.form.get("aid", "")})
+        qid = request.form.get("qid", "")
+        item = next((i for i in a["items"] if i["qid"] == qid), None) if a and a["user_id"] == g.user["_id"] else None
+        if not item:
+            abort(404)
+        if db["reports"].find_one({"user_id": g.user["_id"], "qid": qid, "status": "open"}):
+            flash("You already reported this question. Thanks!", "ok")
+        elif too_many_reports():
+            flash("You have many open reports. Please wait for the admin to review them.", "error")
+        else:
+            db["reports"].insert_one({"kind": "question", "user_id": g.user["_id"], "user_name": g.user["name"],
+                                      "role": a["role"], "qid": qid, "question": item["question"],
+                                      "text": request.form.get("reason", "Other")[:200], "status": "open",
+                                      "created": datetime.now(timezone.utc).isoformat()})
+            flash("Report sent. Thank you!", "ok")
+        return redirect(url_for("result", aid=a["_id"]))
+
+    @app.route("/feedback", methods=["GET", "POST"])
+    @login_required
+    def feedback():
+        if request.method == "POST":
+            text = request.form.get("text", "").strip()
+            kind = request.form.get("kind", "feedback")
+            if kind not in ("feedback", "bug", "idea"):
+                kind = "feedback"
+            if not 3 <= len(text) <= 1000:
+                flash("Write between 3 and 1000 characters.", "error")
+            elif too_many_reports():
+                flash("You have many open reports. Please wait for the admin to review them.", "error")
+            else:
+                db["reports"].insert_one({"kind": kind, "user_id": g.user["_id"], "user_name": g.user["name"],
+                                          "role": g.user.get("role"), "text": text, "status": "open",
+                                          "created": datetime.now(timezone.utc).isoformat()})
+                flash("Thanks! Your message reached the admin.", "ok")
+                return redirect(url_for("feedback"))
+        return render_template("feedback.html")
+
+    from .admin import register as register_admin
+    register_admin(app, db, admin_required, role_topics)
+    from .icons import install as install_icons
+    install_icons(app)
+    from .reset import register as register_reset
+    register_reset(app, db)
+    from .career import register as register_career
+    register_career(app, db, login_required, admin_required)
+
+    @app.errorhandler(403)
+    @app.errorhandler(404)
+    @app.errorhandler(400)
+    def err(e):
+        return render_template("error.html", e=e), e.code
+
+    return app

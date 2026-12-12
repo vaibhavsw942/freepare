@@ -1,0 +1,468 @@
+{
+  "role": "Full Stack Developer",
+  "slug": "full-stack-developer",
+  "category": "Development",
+  "source": "Adapted from DevRoadmaps (fullstack.json), MIT License. See THIRD_PARTY_NOTICES.md",
+  "stages": [
+    {
+      "number": 1,
+      "name": "Stage 1: Fundamentals",
+      "level": "fundamentals"
+    },
+    {
+      "number": 2,
+      "name": "Stage 2: Core Skills",
+      "level": "intermediate"
+    },
+    {
+      "number": 3,
+      "name": "Stage 3: Advanced and Job-ready",
+      "level": "advanced"
+    }
+  ],
+  "topics": [
+    {
+      "id": "fs-html-css",
+      "title": "HTML & CSS",
+      "icon": "🎨",
+      "stage": 1,
+      "level": "fundamentals",
+      "order": 1,
+      "description": "Web page structure and styling fundamentals.",
+      "unlocks": [
+        "fs-js"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "MDN HTML & CSS",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn",
+          "type": "docs"
+        },
+        {
+          "title": "freeCodeCamp",
+          "url": "https://www.freecodecamp.org/learn/responsive-web-design/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "fs-js",
+      "title": "JavaScript",
+      "icon": "🟨",
+      "stage": 1,
+      "level": "fundamentals",
+      "order": 2,
+      "description": "Core JS, DOM manipulation, and ES6+.",
+      "unlocks": [
+        "fs-react"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "MDN JS Guide",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide",
+          "type": "docs"
+        },
+        {
+          "title": "JavaScript.info",
+          "url": "https://javascript.info/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "fs-git",
+      "title": "Git & GitHub",
+      "icon": "📦",
+      "stage": 1,
+      "level": "fundamentals",
+      "order": 3,
+      "description": "Version control, branching, and collaboration.",
+      "unlocks": [
+        "fs-auth"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Git Docs",
+          "url": "https://git-scm.com/doc",
+          "type": "docs"
+        },
+        {
+          "title": "GitHub Guides",
+          "url": "https://guides.github.com/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "fs-react",
+      "title": "React",
+      "icon": "⚛️",
+      "stage": 1,
+      "level": "fundamentals",
+      "order": 4,
+      "description": "Component-based UI with React and hooks.",
+      "unlocks": [
+        "fs-nodejs"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "React Docs",
+          "url": "https://react.dev/learn",
+          "type": "docs"
+        },
+        {
+          "title": "React Crash Course",
+          "url": "https://www.youtube.com/watch?v=w7ejDZ8SWv8",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "fs-nodejs",
+      "title": "Node.js & Express",
+      "icon": "🟢",
+      "stage": 1,
+      "level": "fundamentals",
+      "order": 5,
+      "description": "Server-side JavaScript with Express framework.",
+      "unlocks": [
+        "fs-db"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Express Docs",
+          "url": "https://expressjs.com/",
+          "type": "docs"
+        },
+        {
+          "title": "Node.js Docs",
+          "url": "https://nodejs.org/en/docs/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "fs-db",
+      "title": "Databases",
+      "icon": "🗃️",
+      "stage": 1,
+      "level": "fundamentals",
+      "order": 6,
+      "description": "SQL and NoSQL databases with Prisma ORM.",
+      "unlocks": [
+        "fs-git"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Prisma Docs",
+          "url": "https://www.prisma.io/docs",
+          "type": "docs"
+        },
+        {
+          "title": "SQL Bolt",
+          "url": "https://sqlbolt.com/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "fs-rest",
+      "title": "REST API Design",
+      "icon": "🔗",
+      "stage": 2,
+      "level": "intermediate",
+      "order": 7,
+      "description": "Building and consuming RESTful APIs.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "RESTful API Design",
+          "url": "https://restfulapi.net/",
+          "type": "docs"
+        },
+        {
+          "title": "Google API Guide",
+          "url": "https://cloud.google.com/apis/design",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "fs-auth",
+      "title": "Authentication",
+      "icon": "🔑",
+      "stage": 2,
+      "level": "intermediate",
+      "order": 8,
+      "description": "JWT, OAuth, sessions, and user management.",
+      "unlocks": [
+        "fs-rest"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "JWT.io",
+          "url": "https://jwt.io/introduction",
+          "type": "docs"
+        },
+        {
+          "title": "NextAuth.js",
+          "url": "https://next-auth.js.org/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "fs-state",
+      "title": "State Management",
+      "icon": "🗄️",
+      "stage": 2,
+      "level": "intermediate",
+      "order": 9,
+      "description": "Client and server state with Redux/Zustand.",
+      "unlocks": [
+        "fs-upload"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Redux Toolkit",
+          "url": "https://redux-toolkit.js.org/",
+          "type": "docs"
+        },
+        {
+          "title": "Zustand",
+          "url": "https://zustand-demo.pmnd.rs/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "fs-validation",
+      "title": "Form Validation",
+      "icon": "✅",
+      "stage": 2,
+      "level": "intermediate",
+      "order": 10,
+      "description": "Zod, React Hook Form, and validation.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "React Hook Form",
+          "url": "https://react-hook-form.com/",
+          "type": "docs"
+        },
+        {
+          "title": "Zod",
+          "url": "https://zod.dev/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "fs-upload",
+      "title": "File Upload & Storage",
+      "icon": "📁",
+      "stage": 2,
+      "level": "intermediate",
+      "order": 11,
+      "description": "Handling file uploads with Multer and cloud storage.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Multer Docs",
+          "url": "https://github.com/expressjs/multer",
+          "type": "docs"
+        },
+        {
+          "title": "AWS S3 Docs",
+          "url": "https://docs.aws.amazon.com/s3/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "fs-testing",
+      "title": "Full Stack Testing",
+      "icon": "🧪",
+      "stage": 2,
+      "level": "intermediate",
+      "order": 12,
+      "description": "Frontend, backend, and E2E testing.",
+      "unlocks": [
+        "fs-docker"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Cypress Docs",
+          "url": "https://docs.cypress.io/",
+          "type": "docs"
+        },
+        {
+          "title": "Jest Docs",
+          "url": "https://jestjs.io/",
+          "type": "docs"
+        },
+        {
+          "title": "Testing Library",
+          "url": "https://testing-library.com/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "fs-typescript",
+      "title": "TypeScript",
+      "icon": "🔷",
+      "stage": 3,
+      "level": "advanced",
+      "order": 13,
+      "description": "Type safety across the full stack.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "TypeScript Handbook",
+          "url": "https://www.typescriptlang.org/docs/handbook/",
+          "type": "docs"
+        },
+        {
+          "title": "TypeScript Crash Course",
+          "url": "https://www.youtube.com/watch?v=gieEQFIfgYc",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "fs-nextjs",
+      "title": "Next.js",
+      "icon": "▲",
+      "stage": 3,
+      "level": "advanced",
+      "order": 14,
+      "description": "Full-stack React framework with SSR.",
+      "unlocks": [
+        "fs-deploy"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Next.js Docs",
+          "url": "https://nextjs.org/docs",
+          "type": "docs"
+        },
+        {
+          "title": "Next.js Learn",
+          "url": "https://nextjs.org/learn",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "fs-docker",
+      "title": "Docker",
+      "icon": "🐳",
+      "stage": 3,
+      "level": "advanced",
+      "order": 15,
+      "description": "Containerizing full stack applications.",
+      "unlocks": [
+        "fs-nextjs"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Docker Docs",
+          "url": "https://docs.docker.com/",
+          "type": "docs"
+        },
+        {
+          "title": "Docker Compose",
+          "url": "https://docs.docker.com/compose/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "fs-cicd",
+      "title": "CI/CD Pipelines",
+      "icon": "🔄",
+      "stage": 3,
+      "level": "advanced",
+      "order": 16,
+      "description": "Automated testing and deployment.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "GitHub Actions",
+          "url": "https://docs.github.com/en/actions",
+          "type": "docs"
+        },
+        {
+          "title": "GitLab CI",
+          "url": "https://docs.gitlab.com/ee/ci/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "fs-deploy",
+      "title": "Deployment",
+      "icon": "🚀",
+      "stage": 3,
+      "level": "advanced",
+      "order": 17,
+      "description": "Deploying to Vercel, AWS, and Docker.",
+      "unlocks": [
+        "fs-cicd"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Vercel Docs",
+          "url": "https://vercel.com/docs",
+          "type": "docs"
+        },
+        {
+          "title": "Railway",
+          "url": "https://docs.railway.app/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "fs-sysdesign",
+      "title": "System Design",
+      "icon": "🏗️",
+      "stage": 3,
+      "level": "advanced",
+      "order": 18,
+      "description": "Scalability, load balancing, and architecture.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "System Design Primer",
+          "url": "https://github.com/donnemartin/system-design-primer",
+          "type": "docs"
+        },
+        {
+          "title": "ByteByteGo",
+          "url": "https://bytebytego.com/",
+          "type": "docs"
+        }
+      ]
+    }
+  ]
+}

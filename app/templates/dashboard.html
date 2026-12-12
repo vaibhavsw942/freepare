@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Hi {{ me.name }} 👋</h1>
+<p class="muted">Role: <strong>{{ role.name }}</strong></p>
+<div class="grid">
+  <div class="card"><div class="muted">Progress</div><div class="stat">{{ pct }}%</div><div class="bar"><span style="width:{{ pct }}%"></span></div><div class="muted">{{ done }}/{{ total }} topics</div></div>
+  <div class="card"><div class="muted">XP</div><div class="stat" style="color:var(--xp)">⭐ {{ me.xp or 0 }}</div></div>
+  <div class="card"><div class="muted">Streak</div><div class="stat" style="color:var(--xp)">🔥 {{ me.streak or 0 }} day(s)</div></div>
+</div>
+<div class="card"><h3>Next up</h3>
+{% if next_topic %}<a class="btn" href="{{ url_for('topic', tid=next_topic.id) }}">{{ next_topic.icon }} {{ next_topic.title }}</a>
+{% else %}<p>🎉 You finished the whole roadmap!</p>{% endif %}</div>
+<div class="grid">
+  <div class="card"><h3>Stage progress</h3>{% for s in stage_pct %}<div class="muted">{{ s.name }} · {{ s.pct }}%</div><div class="bar" style="margin-bottom:.6rem"><span style="width:{{ s.pct }}%"></span></div>{% endfor %}</div>
+  <div class="card"><h3>Weak areas</h3>
+    {% for w in weak %}<div style="color:var(--weak)">{{ w.title }} — {{ w.accuracy }}% <span class="muted">({{ w.answered }} answered)</span></div>
+    {% else %}<p class="muted">Take a few mock tests and weak topics will show here.</p>{% endfor %}</div>
+</div>
+<div class="card"><h3>Test scores</h3>
+{% if chart.scores %}<canvas id="chart" height="110"></canvas>{% else %}<p class="muted">No tests yet. <a href="{{ url_for('tests') }}">Take a quick test</a>.</p>{% endif %}</div>
+{% endblock %}
+{% block scripts %}
+{% if chart.scores %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+var c=getComputedStyle(document.documentElement).getPropertyValue('--primary').trim();
+new Chart(document.getElementById('chart'),{type:'line',data:{labels:{{ chart.labels|tojson }},datasets:[{label:'Score %',data:{{ chart.scores|tojson }},borderColor:c,backgroundColor:c,tension:.3}]},options:{scales:{y:{min:0,max:100}}}});
+</script>
+{% endif %}
+{% endblock %}

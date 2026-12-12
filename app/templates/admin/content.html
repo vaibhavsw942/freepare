@@ -1,0 +1,26 @@
+{% extends "admin/layout.html" %}
+{% block title %}Admin · Content{% endblock %}
+{% block ahead %}Content{% endblock %}
+{% block aactions %}<form method="get"><select name="role" onchange="this.form.submit()" style="margin:0">{% for r in roles %}<option value="{{ r.slug }}" {{ 'selected' if r.slug == slug }}>{{ r.name }}</option>{% endfor %}</select></form>{% endblock %}
+{% block admin %}
+<div class="card"><strong>{{ ready }} of {{ topics|length }} topics have videos</strong>
+<div class="bar" style="margin-top:.5rem"><span style="width:{{ 100 * ready // (topics|length or 1) }}%"></span></div></div>
+{% for t in topics %}
+<div class="card topic-row" id="t-{{ t.id }}">
+  <div class="trow-head"><div><span class="muted">{{ t.order }}.</span> <strong>{{ t.icon }} {{ t.title }}</strong>
+    <div class="muted" style="font-size:.85rem">{{ t.level|capitalize }} · Stage {{ t.stage }}</div></div>
+    <div>{% if t.yt %}<span class="pill ok">{{ t.yt|length }} video{{ 's' if t.yt|length > 1 }}</span>{% else %}<span class="pill warn">No video</span>{% endif %}
+      <span class="pill {{ '' if counts.get(t.id) else 'warn' }}">{{ counts.get(t.id, 0) }} question{{ '' if counts.get(t.id, 0) == 1 else 's' }}</span></div></div>
+  <details><summary>Manage</summary>
+    {% for v in t.yt %}<div class="vrow"><span>▶ {{ v.title }} <span class="muted">{{ v.url }}</span>{% if not v.yt %} <span class="pill bad">invalid link</span>{% endif %}</span>
+      <form method="post"><input type="hidden" name="_csrf" value="{{ csrf_token }}"><input type="hidden" name="role" value="{{ slug }}"><input type="hidden" name="action" value="remove_video"><input type="hidden" name="topic_id" value="{{ t.id }}"><input type="hidden" name="index" value="{{ loop.index0 }}"><button class="btn ghost danger small" onclick="return confirm('Remove this video?')">Remove</button></form></div>{% endfor %}
+    <form method="post" class="inline-form"><input type="hidden" name="_csrf" value="{{ csrf_token }}"><input type="hidden" name="role" value="{{ slug }}"><input type="hidden" name="action" value="video"><input type="hidden" name="topic_id" value="{{ t.id }}">
+      <input name="title" placeholder="Video title"><input name="url" placeholder="https://www.youtube.com/watch?v=..." required><button class="btn small">Add video</button></form>
+    <form method="post" class="edit-form"><input type="hidden" name="_csrf" value="{{ csrf_token }}"><input type="hidden" name="role" value="{{ slug }}"><input type="hidden" name="action" value="edit_topic"><input type="hidden" name="topic_id" value="{{ t.id }}">
+      <label>Title</label><input name="title" value="{{ t.title }}" maxlength="80" required>
+      <label>Description</label><textarea name="description" rows="2" maxlength="400">{{ t.description }}</textarea>
+      <button class="btn ghost small">Save text</button></form>
+  </details>
+</div>
+{% endfor %}
+{% endblock %}

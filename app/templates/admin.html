@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Admin</h1>
+<form method="get" class="card"><label>Role</label>
+<select name="role" onchange="this.form.submit()">{% for r in roles %}<option value="{{ r.slug }}" {{ 'selected' if r.slug == slug }}>{{ r.name }}</option>{% endfor %}</select></form>
+<div class="card"><h3>Topic videos <span class="muted">({{ ready }}/{{ topics|length }} topics ready)</span></h3>
+<table><tr><th>Topic</th><th>Videos</th><th>Questions</th><th></th></tr>
+{% for t in topics %}<tr><td>{{ t.order }}. {{ t.title }}</td><td>{{ t.videos|length }}</td><td>{{ counts.get(t.id, 0) }}</td>
+<td>{% if t.videos %}<form method="post" style="display:inline"><input type="hidden" name="_csrf" value="{{ csrf_token }}"><input type="hidden" name="role" value="{{ slug }}"><input type="hidden" name="action" value="clear_videos"><input type="hidden" name="topic_id" value="{{ t.id }}"><button class="btn ghost small">Clear</button></form>{% endif %}</td></tr>{% endfor %}</table>
+<h3 style="margin-top:1rem">Add a video</h3>
+<form method="post"><input type="hidden" name="_csrf" value="{{ csrf_token }}"><input type="hidden" name="role" value="{{ slug }}"><input type="hidden" name="action" value="video">
+<label>Topic</label><select name="topic_id">{% for t in topics %}<option value="{{ t.id }}">{{ t.order }}. {{ t.title }}</option>{% endfor %}</select>
+<label>Title</label><input name="title" placeholder="e.g. HTML in 1 hour">
+<label>YouTube link</label><input name="url" placeholder="https://www.youtube.com/watch?v=..." required>
+<button class="btn">Add video</button></form></div>
+<div class="card"><h3>Upload questions (CSV)</h3>
+<p class="muted">Columns: <code>{{ columns|join(', ') }}</code>. <code>correct</code> is A, B, C or D. All rows are checked first; if one is wrong nothing is saved. See <code>data/questions_sample.csv</code>.</p>
+<form method="post" enctype="multipart/form-data"><input type="hidden" name="_csrf" value="{{ csrf_token }}"><input type="hidden" name="role" value="{{ slug }}"><input type="hidden" name="action" value="csv">
+<input type="file" name="file" accept=".csv" required><button class="btn">Upload</button></form></div>
+{% endblock %}

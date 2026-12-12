@@ -1,0 +1,85 @@
+role,topic_id,question,option_a,option_b,option_c,option_d,correct,explanation
+ai-engineer,ml-python,Which Python data type is immutable?,tuple,list,dict,set,A,Tuples cannot be changed after creation.
+data-scientist,ml-python,Which Python data type is immutable?,list,tuple,dict,set,B,Tuples cannot be changed after creation.
+machine-learning-engineer,ml-python,Which Python data type is immutable?,list,dict,tuple,set,C,Tuples cannot be changed after creation.
+ai-engineer,ml-python,"What does len([1, 2, 3]) return?",2,4,Error,3,D,len counts the items.
+data-scientist,ml-python,"What does len([1, 2, 3]) return?",3,2,4,Error,A,len counts the items.
+machine-learning-engineer,ml-python,"What does len([1, 2, 3]) return?",2,3,4,Error,B,len counts the items.
+ai-engineer,ml-numpy,What is the main object in NumPy?,DataFrame,Series,ndarray,tensor,C,NumPy arrays are called ndarray.
+data-scientist,ml-numpy,What is the main object in NumPy?,DataFrame,Series,tensor,ndarray,D,NumPy arrays are called ndarray.
+machine-learning-engineer,ml-numpy,What is the main object in NumPy?,ndarray,DataFrame,Series,tensor,A,NumPy arrays are called ndarray.
+ai-engineer,ml-numpy,Which function creates an array of zeros?,np.empty_list,np.zeros,np.null,np.blank,B,np.zeros(shape) fills with 0.
+data-scientist,ml-numpy,Which function creates an array of zeros?,np.empty_list,np.null,np.zeros,np.blank,C,np.zeros(shape) fills with 0.
+machine-learning-engineer,ml-numpy,Which function creates an array of zeros?,np.empty_list,np.null,np.blank,np.zeros,D,np.zeros(shape) fills with 0.
+ai-engineer,ml-pandas,Which structure is a 2D labelled table in pandas?,DataFrame,Series,ndarray,Index,A,A DataFrame has rows and columns.
+data-scientist,ml-pandas,Which structure is a 2D labelled table in pandas?,Series,DataFrame,ndarray,Index,B,A DataFrame has rows and columns.
+machine-learning-engineer,ml-pandas,Which structure is a 2D labelled table in pandas?,Series,ndarray,DataFrame,Index,C,A DataFrame has rows and columns.
+ai-engineer,ml-pandas,Which method shows the first rows of a DataFrame?,top(),first_rows(),peek(),head(),D,head() defaults to 5 rows.
+data-scientist,ml-pandas,Which method shows the first rows of a DataFrame?,head(),top(),first_rows(),peek(),A,head() defaults to 5 rows.
+machine-learning-engineer,ml-pandas,Which method shows the first rows of a DataFrame?,top(),head(),first_rows(),peek(),B,head() defaults to 5 rows.
+ai-engineer,ml-supervised,Predicting house prices is which kind of task?,Classification,Clustering,Regression,Dimensionality reduction,C,A continuous target means regression.
+data-scientist,ml-supervised,Predicting house prices is which kind of task?,Classification,Clustering,Dimensionality reduction,Regression,D,A continuous target means regression.
+machine-learning-engineer,ml-supervised,Predicting house prices is which kind of task?,Regression,Classification,Clustering,Dimensionality reduction,A,A continuous target means regression.
+ai-engineer,ml-supervised,Supervised learning needs what in the training data?,No data,Labels,Only images,Only text,B,Labelled examples teach the model.
+data-scientist,ml-supervised,Supervised learning needs what in the training data?,No data,Only images,Labels,Only text,C,Labelled examples teach the model.
+machine-learning-engineer,ml-supervised,Supervised learning needs what in the training data?,No data,Only images,Only text,Labels,D,Labelled examples teach the model.
+data-scientist,ds-statistics,"What is the median of 1, 3, 3, 6, 7, 8, 9?",6,3,5.3,7,A,The middle value of the sorted list is 6.
+data-scientist,ds-sql,Which SQL clause groups rows for aggregates?,ORDER BY,GROUP BY,WHERE,LIMIT,B,GROUP BY makes one row per group.
+data-scientist,ds-ab-testing,A small p-value usually means what?,The null hypothesis is surely true,The sample is too big,Result is unlikely under the null hypothesis,The effect is large,C,It measures evidence against the null.
+ai-engineer,ai-prompt-engineering,What does few-shot prompting add to a prompt?,More model weights,A database,A new GPU,A few worked examples,D,Examples show the model the format you want.
+ai-engineer,ml-rag,What does RAG stand for?,Retrieval-Augmented Generation,Random Answer Generator,Recursive Agent Graph,Ranked Attention Gate,A,It adds retrieved documents to the prompt.
+ai-engineer,ml-vectordb,A vector database mainly stores and searches what?,Images only,Embeddings,Passwords,Log files,B,Similarity search over embedding vectors.
+frontend-developer,html-basics,Which tag creates a hyperlink?,<link>,<href>,<a>,<url>,C,The anchor tag <a> with href.
+frontend-developer,html-semantic,Which is a semantic HTML element?,<div>,<span>,<b>,<article>,D,<article> describes its meaning.
+frontend-developer,css-box-model,"In the CSS box model, what is outside the border?",Margin,Padding,Content,Outline text,A,"Order: content, padding, border, margin."
+frontend-developer,js-basics,Which keyword declares a block-scoped variable that can change?,var only,let,const,static,B,let is block-scoped and reassignable.
+frontend-developer,react-hooks,Which hook adds state to a function component?,useRoute,useClass,useState,useData,C,"useState returns [value, setValue]."
+backend-developer,rest-api-design,Which HTTP method is normally used to create a resource?,GET,HEAD,TRACE,POST,D,POST creates; GET reads.
+backend-developer,sql-basics,Which SQL statement reads rows?,SELECT,INSERT,DROP,ALTER,A,SELECT queries data.
+backend-developer,auth-basics,How should passwords be stored?,In plain text,As salted hashes,Base64 encoded,In cookies,B,Hashing with salt protects against leaks.
+backend-developer,caching,What is the main goal of caching?,More disk use,Stronger passwords,Faster repeated reads,Smaller code,C,Cache stores results to avoid recomputing.
+full-stack-developer,fs-git,Which command saves staged changes to history?,git push,git clone,git stash drop,git commit,D,Commit records a snapshot locally.
+full-stack-developer,fs-rest,What status code means 'Not Found'?,404,200,500,301,A,404 means the resource is missing.
+full-stack-developer,fs-js,What does JSON stand for?,Java Standard Object Name,JavaScript Object Notation,JavaScript Online Network,Joint Script Object Node,B,A text format for data.
+app-developer,mob-dart,Flutter apps are written in which language?,Swift,Kotlin,Dart,Ruby,C,Dart is Flutter's language.
+app-developer,mob-kotlin,Kotlin is the preferred language for which platform?,iOS,Windows Phone,watchOS only,Android,D,Google recommends Kotlin for Android.
+app-developer,mob-swift,Swift is mainly used to build apps for?,Apple platforms,Android,Linux servers only,Web browsers,A,"iOS, macOS and more."
+game-developer,gd-unity,Unity scripts are mostly written in?,Python,C#,PHP,Go,B,Unity uses C#.
+game-developer,gd-design,A game loop repeatedly does what?,Only loads assets,Only plays music,Updates state and draws frames,Compiles code,C,"Input, update, render, repeat."
+game-developer,gd-3d-math,A vector in a game often represents?,A save file,A texture format,A sound clip,Position or direction,D,Vectors describe positions and directions.
+data-engineer,de-etl,ETL stands for?,"Extract, Transform, Load","Edit, Test, Launch","Export, Track, Log","Encode, Tune, Learn",A,Move data into a target system.
+data-engineer,de-warehouse,A data warehouse is mainly designed for?,Game rendering,Analytics queries,Image editing,Email,B,Warehouses store structured data for reporting.
+data-engineer,de-kafka,Apache Kafka is mainly used for?,Drawing charts,Editing video,Streaming events,Writing documents,C,A distributed event log.
+software-tester-qa,qa-testing-fundamentals,What is the main goal of software testing?,Prove there are zero bugs,Write more code,Replace developers,Find defects and reduce risk,D,Testing cannot prove absence of bugs.
+software-tester-qa,qa-test-types,Testing that checks small units of code is called?,Unit testing,Load testing,Smoke testing,Usability testing,A,Unit tests cover single functions.
+software-tester-qa,qa-bug-tracking,A good bug report should include?,Only the word 'broken',Steps to reproduce,Blame,Source code of the app,B,Clear steps help developers fix it.
+devops-engineer,dev-linux,Which Linux command lists files?,cd,rm,ls,cat,C,ls lists directory contents.
+devops-engineer,dev-docker,A Docker image is?,A running VM,A cloud region,A Git branch,A read-only template for containers,D,Containers run from images.
+devops-engineer,dev-terraform,Terraform is used for?,Infrastructure as code,Image editing,Unit testing,Chat,A,You describe infrastructure in files.
+cloud-engineer,cloud-iaas-paas-saas,Which model gives you virtual machines to manage?,SaaS,IaaS,PaaS,DaaS only,B,IaaS = infrastructure as a service.
+cloud-engineer,cloud-fundamentals,A key benefit of cloud computing is?,No internet needed,Fixed hardware only,Pay for what you use,No security needed,C,"On-demand, pay-as-you-go."
+cloud-engineer,cloud-storage,Which AWS service is object storage?,EC2,Lambda,VPC,S3,D,S3 stores objects in buckets.
+cybersecurity-analyst,sec-owasp,OWASP is best known for?,Top 10 web security risks,A programming language,A cloud provider,A VPN product,A,The OWASP Top 10 list.
+cybersecurity-analyst,sec-sqli,What best prevents SQL injection?,Longer passwords,Parameterized queries,Bigger servers,Hiding the login page,B,Never build SQL by joining user input.
+cybersecurity-analyst,sec-networking,Which port does HTTPS use by default?,80,22,443,25,C,HTTPS uses 443.
+python-developer,py-basics,Which keyword defines a function in Python?,func,function,define,def,D,Functions start with def.
+python-developer,py-structures,Which structure stores key-value pairs?,dict,list,tuple,set,A,A dictionary maps keys to values.
+python-developer,py-oop,What does __init__ do in a class?,Deletes an object,Initializes a new object,Imports a module,Prints the object,B,It runs when an object is created.
+java-developer,jv-basics,Which method is the entry point of a Java program?,start,run,main,init,C,public static void main(String[] args).
+java-developer,jv-oop,Which keyword is used for class inheritance?,inherits,super,import,extends,D,class B extends A.
+java-developer,jv-collections,Which collection does not allow duplicates?,HashSet,ArrayList,LinkedList,Vector,A,A Set holds unique elements.
+data-analyst,da-sql,Which SQL clause filters rows before grouping?,HAVING,WHERE,ORDER BY,LIMIT,B,WHERE filters rows; HAVING filters groups.
+data-analyst,da-excel,Which Excel feature summarizes large data quickly?,Merge cells,Freeze panes,PivotTable,Spell check,C,PivotTables group and total data.
+data-analyst,da-stats,Which measure is least affected by outliers?,Mean,Range,Sum,Median,D,The median ignores extreme values.
+database-administrator,dba-design,What is the goal of normalization?,Reduce data redundancy,Increase redundancy,Encrypt data,Speed up the network,A,Each fact is stored once.
+database-administrator,dba-backup,Why should you test restoring backups?,To delete old data,To be sure the backup really works,To increase storage,To change passwords,B,An untested backup may not restore.
+database-administrator,dba-indexing,What is the main benefit of an index?,Automatic backup,Less disk space,Faster reads,Stronger passwords,C,Indexes speed up lookups.
+ui-ux-designer,ux-fundamentals,What does UX stand for?,User Extension,Unified Exchange,Universal Export,User Experience,D,How a person feels using a product.
+ui-ux-designer,ux-wireframes,A wireframe is what?,A low-fidelity layout of a screen,A final colored design,Source code,A marketing plan,A,"It shows structure, not style."
+ui-ux-designer,ux-usability,Usability testing mainly checks what?,Server speed,How easily real users complete tasks,Code quality,Search ranking,B,Watch users try real tasks.
+network-engineer,ne-osi,How many layers does the OSI model have?,5,4,7,9,C,"Physical to Application, 7 layers."
+network-engineer,ne-subnetting,What is the subnet mask of 192.168.1.0/24?,255.255.0.0,255.0.0.0,255.255.255.252,255.255.255.0,D,/24 means 24 network bits.
+network-engineer,ne-dns,What does DNS mainly do?,Translates domain names to IP addresses,Encrypts traffic,Assigns MAC addresses,Blocks viruses,A,It is the internet's phone book.
+technical-support-engineer,ts-troubleshooting,What is the first step in troubleshooting?,Reinstall the OS,Identify and understand the problem,Escalate immediately,Replace hardware,B,Know the problem before fixing it.
+technical-support-engineer,ts-ticketing,What is a ticket in a support system?,A software license,A hardware part,A record of a user's issue,A password,C,Tickets track each request.
+technical-support-engineer,ts-security,What does MFA mean?,Multiple file access,Main firewall app,Managed file archive,Using more than one proof of identity,D,Multi-factor authentication.

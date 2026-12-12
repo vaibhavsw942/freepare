@@ -1,0 +1,491 @@
+{
+  "role": "Frontend Developer",
+  "slug": "frontend-developer",
+  "category": "Development",
+  "source": "Adapted from DevRoadmaps (frontend.json), MIT License. See THIRD_PARTY_NOTICES.md",
+  "stages": [
+    {
+      "number": 1,
+      "name": "Stage 1: Fundamentals",
+      "level": "fundamentals"
+    },
+    {
+      "number": 2,
+      "name": "Stage 2: Core Skills",
+      "level": "intermediate"
+    },
+    {
+      "number": 3,
+      "name": "Stage 3: Advanced and Job-ready",
+      "level": "advanced"
+    }
+  ],
+  "topics": [
+    {
+      "id": "html-basics",
+      "title": "HTML Basics",
+      "icon": "📄",
+      "stage": 1,
+      "level": "fundamentals",
+      "order": 1,
+      "description": "Foundation of web pages — tags, attributes, document structure.",
+      "unlocks": [
+        "html-semantic"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "MDN HTML Basics",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn/HTML",
+          "type": "docs"
+        },
+        {
+          "title": "freeCodeCamp HTML",
+          "url": "https://www.freecodecamp.org/learn/responsive-web-design/",
+          "type": "docs"
+        },
+        {
+          "title": "W3Schools HTML",
+          "url": "https://www.w3schools.com/html/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "html-semantic",
+      "title": "Semantic HTML",
+      "icon": "🏗️",
+      "stage": 1,
+      "level": "fundamentals",
+      "order": 2,
+      "description": "Using meaningful tags for structure and accessibility.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "MDN Semantics",
+          "url": "https://developer.mozilla.org/en-US/docs/Glossary/Semantics",
+          "type": "docs"
+        },
+        {
+          "title": "freeCodeCamp Semantic HTML",
+          "url": "https://www.freecodecamp.org/news/semantic-html5-elements/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "css-basics",
+      "title": "CSS Fundamentals",
+      "icon": "🎨",
+      "stage": 1,
+      "level": "fundamentals",
+      "order": 3,
+      "description": "Selectors, box model, colors, typography.",
+      "unlocks": [
+        "css-box-model"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "MDN CSS First Steps",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn/CSS/First_steps",
+          "type": "docs"
+        },
+        {
+          "title": "W3Schools CSS",
+          "url": "https://www.w3schools.com/css/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "css-box-model",
+      "title": "Box Model & Layout",
+      "icon": "📦",
+      "stage": 1,
+      "level": "fundamentals",
+      "order": 4,
+      "description": "Margin, padding, border, display, and positioning.",
+      "unlocks": [
+        "flexbox"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "MDN Box Model",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn/CSS/Building_blocks/The_box_model",
+          "type": "docs"
+        },
+        {
+          "title": "CSS Tricks Box Model",
+          "url": "https://css-tricks.com/box-sizing/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "flexbox",
+      "title": "Flexbox",
+      "icon": "🔀",
+      "stage": 1,
+      "level": "fundamentals",
+      "order": 5,
+      "description": "One-dimensional layout with flexible containers and items.",
+      "unlocks": [
+        "css-grid"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "CSS Tricks Flexbox Guide",
+          "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/",
+          "type": "docs"
+        },
+        {
+          "title": "MDN Flexbox",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn/CSS/CSS_layout/Flexbox",
+          "type": "docs"
+        },
+        {
+          "title": "Flexbox Froggy",
+          "url": "https://flexboxfroggy.com/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "css-grid",
+      "title": "CSS Grid",
+      "icon": "📐",
+      "stage": 1,
+      "level": "fundamentals",
+      "order": 6,
+      "description": "Two-dimensional layout system for complex designs.",
+      "unlocks": [
+        "css-responsive"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "CSS Tricks Grid Guide",
+          "url": "https://css-tricks.com/snippets/css/complete-guide-grid/",
+          "type": "docs"
+        },
+        {
+          "title": "MDN Grid",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn/CSS/CSS_layout/Grids",
+          "type": "docs"
+        },
+        {
+          "title": "Grid Garden",
+          "url": "https://cssgridgarden.com/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "css-responsive",
+      "title": "Responsive Design",
+      "icon": "📱",
+      "stage": 2,
+      "level": "intermediate",
+      "order": 7,
+      "description": "Media queries, fluid layouts, and mobile-first approach.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "MDN Responsive Design",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn/CSS/CSS_layout/Responsive_Design",
+          "type": "docs"
+        },
+        {
+          "title": "freeCodeCamp Responsive",
+          "url": "https://www.freecodecamp.org/learn/responsive-web-design/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "js-basics",
+      "title": "JavaScript Basics",
+      "icon": "🟨",
+      "stage": 2,
+      "level": "intermediate",
+      "order": 8,
+      "description": "Variables, types, operators, control flow, functions.",
+      "unlocks": [
+        "js-dom"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "MDN JS Guide",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide",
+          "type": "docs"
+        },
+        {
+          "title": "freeCodeCamp JS",
+          "url": "https://www.freecodecamp.org/learn/javascript-algorithms-and-data-structures/",
+          "type": "docs"
+        },
+        {
+          "title": "JavaScript.info",
+          "url": "https://javascript.info/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "js-dom",
+      "title": "DOM Manipulation",
+      "icon": "🌳",
+      "stage": 2,
+      "level": "intermediate",
+      "order": 9,
+      "description": "Selecting, creating, and modifying DOM elements.",
+      "unlocks": [
+        "js-events"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "MDN DOM Intro",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model/Introduction",
+          "type": "docs"
+        },
+        {
+          "title": "JavaScript.info DOM",
+          "url": "https://javascript.info/document",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "js-events",
+      "title": "Events & Event Handling",
+      "icon": "📢",
+      "stage": 2,
+      "level": "intermediate",
+      "order": 10,
+      "description": "Event listeners, bubbling, delegation, and custom events.",
+      "unlocks": [
+        "js-async"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "MDN Events",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Building_blocks/Events",
+          "type": "docs"
+        },
+        {
+          "title": "JavaScript.info Events",
+          "url": "https://javascript.info/introduction-browser-events",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "js-async",
+      "title": "Async JavaScript",
+      "icon": "⏳",
+      "stage": 2,
+      "level": "intermediate",
+      "order": 11,
+      "description": "Promises, async/await, fetch API, and error handling.",
+      "unlocks": [
+        "js-es6"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "MDN Async",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Asynchronous",
+          "type": "docs"
+        },
+        {
+          "title": "JavaScript.info Promises",
+          "url": "https://javascript.info/promise-basics",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "js-es6",
+      "title": "ES6+ Features",
+      "icon": "🆕",
+      "stage": 2,
+      "level": "intermediate",
+      "order": 12,
+      "description": "Arrow functions, destructuring, modules, template literals.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "ES6 Features Overview",
+          "url": "https://es6-features.org/",
+          "type": "docs"
+        },
+        {
+          "title": "MDN JS Reference",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "react-basics",
+      "title": "React Fundamentals",
+      "icon": "⚛️",
+      "stage": 3,
+      "level": "advanced",
+      "order": 13,
+      "description": "Components, JSX, props, state, and hooks.",
+      "unlocks": [
+        "react-hooks"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "React Official Tutorial",
+          "url": "https://react.dev/learn",
+          "type": "docs"
+        },
+        {
+          "title": "freeCodeCamp React",
+          "url": "https://www.freecodecamp.org/learn/front-end-development-libraries/",
+          "type": "docs"
+        },
+        {
+          "title": "React Crash Course (YouTube)",
+          "url": "https://www.youtube.com/watch?v=w7ejDZ8SWv8",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "react-hooks",
+      "title": "React Hooks",
+      "icon": "🪝",
+      "stage": 3,
+      "level": "advanced",
+      "order": 14,
+      "description": "useState, useEffect, useContext, useRef, and custom hooks.",
+      "unlocks": [
+        "react-routing"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "React Hooks Guide",
+          "url": "https://react.dev/reference/react/hooks",
+          "type": "docs"
+        },
+        {
+          "title": "Hooks Explained (YouTube)",
+          "url": "https://www.youtube.com/watch?v=dpw9NFhC2kg",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "react-routing",
+      "title": "React Router",
+      "icon": "🧭",
+      "stage": 3,
+      "level": "advanced",
+      "order": 15,
+      "description": "Client-side routing, nested routes, and navigation.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "React Router Docs",
+          "url": "https://reactrouter.com/en/main",
+          "type": "docs"
+        },
+        {
+          "title": "React Router Tutorial",
+          "url": "https://reactrouter.com/en/main/start/tutorial",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "typescript",
+      "title": "TypeScript",
+      "icon": "🔷",
+      "stage": 3,
+      "level": "advanced",
+      "order": 16,
+      "description": "Static typing for JavaScript — interfaces, generics, and more.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "TypeScript Handbook",
+          "url": "https://www.typescriptlang.org/docs/handbook/",
+          "type": "docs"
+        },
+        {
+          "title": "TypeScript Crash Course",
+          "url": "https://www.youtube.com/watch?v=gieEQFIfgYc",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "webperf",
+      "title": "Performance Optimization",
+      "icon": "⚡",
+      "stage": 3,
+      "level": "advanced",
+      "order": 17,
+      "description": "Core Web Vitals, lazy loading, code splitting, caching.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Web.dev Performance",
+          "url": "https://web.dev/performance/",
+          "type": "docs"
+        },
+        {
+          "title": "MDN Performance",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/Performance",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "deployment-frontend",
+      "title": "Deployment",
+      "icon": "🚀",
+      "stage": 3,
+      "level": "advanced",
+      "order": 18,
+      "description": "Vercel, Netlify, GitHub Pages, and CI/CD.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Vercel Docs",
+          "url": "https://vercel.com/docs",
+          "type": "docs"
+        },
+        {
+          "title": "Netlify Docs",
+          "url": "https://docs.netlify.com/",
+          "type": "docs"
+        },
+        {
+          "title": "GitHub Pages",
+          "url": "https://pages.github.com/",
+          "type": "docs"
+        }
+      ]
+    }
+  ]
+}

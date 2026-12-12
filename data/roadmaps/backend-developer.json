@@ -1,0 +1,472 @@
+{
+  "role": "Backend Developer",
+  "slug": "backend-developer",
+  "category": "Development",
+  "source": "Adapted from DevRoadmaps (backend.json), MIT License. See THIRD_PARTY_NOTICES.md",
+  "stages": [
+    {
+      "number": 1,
+      "name": "Stage 1: Fundamentals",
+      "level": "fundamentals"
+    },
+    {
+      "number": 2,
+      "name": "Stage 2: Core Skills",
+      "level": "intermediate"
+    },
+    {
+      "number": 3,
+      "name": "Stage 3: Advanced and Job-ready",
+      "level": "advanced"
+    }
+  ],
+  "topics": [
+    {
+      "id": "python-basics",
+      "title": "Python Fundamentals",
+      "icon": "🐍",
+      "stage": 1,
+      "level": "fundamentals",
+      "order": 1,
+      "description": "Core Python syntax, data structures, and OOP.",
+      "unlocks": [
+        "nodejs-basics"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Python Docs",
+          "url": "https://docs.python.org/3/tutorial/",
+          "type": "docs"
+        },
+        {
+          "title": "freeCodeCamp Python",
+          "url": "https://www.freecodecamp.org/learn/scientific-computing-with-python/",
+          "type": "docs"
+        },
+        {
+          "title": "Python Crash Course",
+          "url": "https://www.youtube.com/watch?v=rfscVS0vtbw",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "nodejs-basics",
+      "title": "Node.js Basics",
+      "icon": "🟢",
+      "stage": 1,
+      "level": "fundamentals",
+      "order": 2,
+      "description": "Server-side JavaScript runtime, npm, and modules.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Node.js Docs",
+          "url": "https://nodejs.org/en/docs/",
+          "type": "docs"
+        },
+        {
+          "title": "Node.js Crash Course",
+          "url": "https://www.youtube.com/watch?v=Oe421EPjeBE",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "sql-basics",
+      "title": "SQL Fundamentals",
+      "icon": "🗃️",
+      "stage": 1,
+      "level": "fundamentals",
+      "order": 3,
+      "description": "Tables, queries, joins, indexes, and normalization.",
+      "unlocks": [
+        "database-design"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "SQL Bolt",
+          "url": "https://sqlbolt.com/",
+          "type": "docs"
+        },
+        {
+          "title": "W3Schools SQL",
+          "url": "https://www.w3schools.com/sql/",
+          "type": "docs"
+        },
+        {
+          "title": "Mode SQL Tutorial",
+          "url": "https://mode.com/sql-tutorial/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "database-design",
+      "title": "Database Design",
+      "icon": "🏗️",
+      "stage": 1,
+      "level": "fundamentals",
+      "order": 4,
+      "description": "ER diagrams, normalization, and schema design.",
+      "unlocks": [
+        "postgres"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "DB Design Tutorial",
+          "url": "https://www.guru99.com/database-normalization.html",
+          "type": "docs"
+        },
+        {
+          "title": "DB Diagrams",
+          "url": "https://dbdiagram.io/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "postgres",
+      "title": "PostgreSQL",
+      "icon": "🐘",
+      "stage": 1,
+      "level": "fundamentals",
+      "order": 5,
+      "description": "Advanced SQL, JSONB, and PostgreSQL-specific features.",
+      "unlocks": [
+        "mongodb"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "PostgreSQL Docs",
+          "url": "https://www.postgresql.org/docs/",
+          "type": "docs"
+        },
+        {
+          "title": "PostgreSQL Tutorial",
+          "url": "https://www.postgresqltutorial.com/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "mongodb",
+      "title": "MongoDB",
+      "icon": "🍃",
+      "stage": 1,
+      "level": "fundamentals",
+      "order": 6,
+      "description": "Document-oriented NoSQL database and Mongoose.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "MongoDB University",
+          "url": "https://university.mongodb.com/",
+          "type": "docs"
+        },
+        {
+          "title": "MongoDB Docs",
+          "url": "https://www.mongodb.com/docs/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "rest-api-design",
+      "title": "REST API Design",
+      "icon": "🔗",
+      "stage": 2,
+      "level": "intermediate",
+      "order": 7,
+      "description": "HTTP methods, status codes, resource naming, HATEOAS.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "RESTful API Design",
+          "url": "https://restfulapi.net/",
+          "type": "docs"
+        },
+        {
+          "title": "Google API Design Guide",
+          "url": "https://cloud.google.com/apis/design",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "auth-basics",
+      "title": "Authentication",
+      "icon": "🔑",
+      "stage": 2,
+      "level": "intermediate",
+      "order": 8,
+      "description": "JWT, sessions, OAuth 2.0, and SAML.",
+      "unlocks": [
+        "authorization"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "JWT.io",
+          "url": "https://jwt.io/introduction",
+          "type": "docs"
+        },
+        {
+          "title": "OAuth 2.0 Simplified",
+          "url": "https://www.oauth.com/",
+          "type": "docs"
+        },
+        {
+          "title": "Auth0 Docs",
+          "url": "https://auth0.com/docs",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "authorization",
+      "title": "Authorization",
+      "icon": "🛡️",
+      "stage": 2,
+      "level": "intermediate",
+      "order": 9,
+      "description": "RBAC, ABAC, and permission systems.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "RBAC vs ABAC",
+          "url": "https://www.okta.com/identity-101/rbac-vs-abac/",
+          "type": "docs"
+        },
+        {
+          "title": "OWASP Auth Guide",
+          "url": "https://owasp.org/www-project-developer-guide/authorization/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "orms",
+      "title": "ORMs & Query Builders",
+      "icon": "🔧",
+      "stage": 2,
+      "level": "intermediate",
+      "order": 10,
+      "description": "SQLAlchemy, Prisma, TypeORM, and Hibernate.",
+      "unlocks": [
+        "rest-api-design"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Prisma Docs",
+          "url": "https://www.prisma.io/docs",
+          "type": "docs"
+        },
+        {
+          "title": "SQLAlchemy Docs",
+          "url": "https://docs.sqlalchemy.org/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "caching",
+      "title": "Caching Strategies",
+      "icon": "💾",
+      "stage": 2,
+      "level": "intermediate",
+      "order": 11,
+      "description": "Cache headers, CDN, application-level caching.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "MDN Caching",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching",
+          "type": "docs"
+        },
+        {
+          "title": "Caching Strategies",
+          "url": "https://codeahoy.com/2017/08/11/caching-strategies-and-how-to-choose-the-right-one/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "error-handling",
+      "title": "Error Handling",
+      "icon": "⚠️",
+      "stage": 2,
+      "level": "intermediate",
+      "order": 12,
+      "description": "Global error handlers, retry logic, and circuit breakers.",
+      "unlocks": [
+        "testing-backend"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Error Handling Patterns",
+          "url": "https://martinfowler.com/articles/replaceThrowWithNotification.html",
+          "type": "docs"
+        },
+        {
+          "title": "Circuit Breaker",
+          "url": "https://martinfowler.com/bliki/CircuitBreaker.html",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "testing-backend",
+      "title": "Backend Testing",
+      "icon": "🧪",
+      "stage": 3,
+      "level": "advanced",
+      "order": 13,
+      "description": "Unit, integration, and end-to-end testing.",
+      "unlocks": [
+        "docker-backend"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Pytest Docs",
+          "url": "https://docs.pytest.org/",
+          "type": "docs"
+        },
+        {
+          "title": "Jest Docs",
+          "url": "https://jestjs.io/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "docker-backend",
+      "title": "Docker",
+      "icon": "🐳",
+      "stage": 3,
+      "level": "advanced",
+      "order": 14,
+      "description": "Containers, Dockerfile, and multi-stage builds.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Docker Docs",
+          "url": "https://docs.docker.com/",
+          "type": "docs"
+        },
+        {
+          "title": "Docker Tutorial",
+          "url": "https://docs.docker.com/get-started/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "cicd-backend",
+      "title": "CI/CD",
+      "icon": "🔄",
+      "stage": 3,
+      "level": "advanced",
+      "order": 15,
+      "description": "GitHub Actions, Jenkins, and automated pipelines.",
+      "unlocks": [
+        "security-backend"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "GitHub Actions Docs",
+          "url": "https://docs.github.com/en/actions",
+          "type": "docs"
+        },
+        {
+          "title": "Jenkins Docs",
+          "url": "https://www.jenkins.io/doc/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "security-backend",
+      "title": "API Security",
+      "icon": "🔒",
+      "stage": 3,
+      "level": "advanced",
+      "order": 16,
+      "description": "OWASP, input validation, encryption, and HTTPS.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "OWASP API Security",
+          "url": "https://owasp.org/www-project-api-security/",
+          "type": "docs"
+        },
+        {
+          "title": "OWASP Top 10",
+          "url": "https://owasp.org/www-project-top-ten/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "microservices",
+      "title": "Microservices",
+      "icon": "🏗️",
+      "stage": 3,
+      "level": "advanced",
+      "order": 17,
+      "description": "Service decomposition, patterns, and communication.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Microservices.io",
+          "url": "https://microservices.io/",
+          "type": "docs"
+        },
+        {
+          "title": "Martin Fowler Microservices",
+          "url": "https://martinfowler.com/articles/microservices.html",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "deployment-backend",
+      "title": "Deployment",
+      "icon": "🚀",
+      "stage": 3,
+      "level": "advanced",
+      "order": 18,
+      "description": "Cloud platforms, Docker, and production concerns.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Railway Docs",
+          "url": "https://docs.railway.app/",
+          "type": "docs"
+        },
+        {
+          "title": "Render Docs",
+          "url": "https://render.com/docs",
+          "type": "docs"
+        }
+      ]
+    }
+  ]
+}

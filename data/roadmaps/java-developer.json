@@ -1,0 +1,275 @@
+{
+ "role": "Java Developer",
+ "slug": "java-developer",
+ "category": "Development",
+ "source": "Written by us (own words).",
+ "stages": [
+  {
+   "number": 1,
+   "name": "Stage 1: Fundamentals",
+   "level": "fundamentals"
+  },
+  {
+   "number": 2,
+   "name": "Stage 2: Core Skills",
+   "level": "intermediate"
+  },
+  {
+   "number": 3,
+   "name": "Stage 3: Advanced and Job-ready",
+   "level": "advanced"
+  }
+ ],
+ "topics": [
+  {
+   "id": "jv-basics",
+   "title": "Java Basics",
+   "icon": "☕",
+   "stage": 1,
+   "level": "fundamentals",
+   "order": 1,
+   "description": "Install the JDK, write your first program, learn types, operators and control flow.",
+   "unlocks": [
+    "jv-oop"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "jv-oop",
+   "title": "OOP: Classes and Inheritance",
+   "icon": "🧩",
+   "stage": 1,
+   "level": "fundamentals",
+   "order": 2,
+   "description": "Classes, objects, inheritance, polymorphism, interfaces and abstract classes.",
+   "unlocks": [
+    "jv-arrays"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "jv-arrays",
+   "title": "Arrays and Strings",
+   "icon": "🔤",
+   "stage": 1,
+   "level": "fundamentals",
+   "order": 3,
+   "description": "Work with arrays, the String class and StringBuilder.",
+   "unlocks": [
+    "jv-collections"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "jv-collections",
+   "title": "Collections Framework",
+   "icon": "📚",
+   "stage": 1,
+   "level": "fundamentals",
+   "order": 4,
+   "description": "List, Set, Map and Queue, and choosing the right one.",
+   "unlocks": [
+    "jv-exceptions"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "jv-exceptions",
+   "title": "Exception Handling",
+   "icon": "🛟",
+   "stage": 1,
+   "level": "fundamentals",
+   "order": 5,
+   "description": "Checked and unchecked exceptions, try/catch/finally, custom exceptions.",
+   "unlocks": [
+    "jv-io"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "jv-io",
+   "title": "File I/O",
+   "icon": "📁",
+   "stage": 1,
+   "level": "fundamentals",
+   "order": 6,
+   "description": "Read and write files with java.io and java.nio.",
+   "unlocks": [
+    "jv-generics"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "jv-generics",
+   "title": "Generics, Lambdas and Streams",
+   "icon": "🌊",
+   "stage": 2,
+   "level": "intermediate",
+   "order": 7,
+   "description": "Type-safe collections, lambda expressions and the Stream API.",
+   "unlocks": [
+    "jv-threads"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "jv-threads",
+   "title": "Multithreading and Concurrency",
+   "icon": "🧵",
+   "stage": 2,
+   "level": "intermediate",
+   "order": 8,
+   "description": "Threads, synchronization, executors and common concurrency problems.",
+   "unlocks": [
+    "jv-jdbc"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "jv-jdbc",
+   "title": "JDBC and SQL",
+   "icon": "🗃️",
+   "stage": 2,
+   "level": "intermediate",
+   "order": 9,
+   "description": "Connect Java to a relational database and run queries.",
+   "unlocks": [
+    "jv-build"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "jv-build",
+   "title": "Maven and Gradle",
+   "icon": "🛠️",
+   "stage": 2,
+   "level": "intermediate",
+   "order": 10,
+   "description": "Build tools, dependencies and project structure.",
+   "unlocks": [
+    "jv-junit"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "jv-junit",
+   "title": "Git and Unit Testing with JUnit",
+   "icon": "🧪",
+   "stage": 2,
+   "level": "intermediate",
+   "order": 11,
+   "description": "Version control and writing automated tests.",
+   "unlocks": [
+    "jv-springboot"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "jv-springboot",
+   "title": "Spring Boot Basics",
+   "icon": "🍃",
+   "stage": 2,
+   "level": "intermediate",
+   "order": 12,
+   "description": "Create a Spring Boot app, understand beans and dependency injection.",
+   "unlocks": [
+    "jv-rest"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "jv-rest",
+   "title": "REST APIs with Spring Boot",
+   "icon": "🌐",
+   "stage": 3,
+   "level": "advanced",
+   "order": 13,
+   "description": "Controllers, request and response handling, validation and error handling.",
+   "unlocks": [
+    "jv-jpa"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "jv-jpa",
+   "title": "Spring Data JPA and Hibernate",
+   "icon": "🧬",
+   "stage": 3,
+   "level": "advanced",
+   "order": 14,
+   "description": "Map classes to tables, repositories and relationships.",
+   "unlocks": [
+    "jv-security"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "jv-security",
+   "title": "Spring Security and JWT",
+   "icon": "🔐",
+   "stage": 3,
+   "level": "advanced",
+   "order": 15,
+   "description": "Login, roles and token-based authentication.",
+   "unlocks": [
+    "jv-microservices"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "jv-microservices",
+   "title": "Microservices Basics",
+   "icon": "🧱",
+   "stage": 3,
+   "level": "advanced",
+   "order": 16,
+   "description": "Split a system into services, service communication and basics of API gateways.",
+   "unlocks": [
+    "jv-docker"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "jv-docker",
+   "title": "Docker and Deployment",
+   "icon": "🐳",
+   "stage": 3,
+   "level": "advanced",
+   "order": 17,
+   "description": "Containerise a Spring app and deploy it to the cloud.",
+   "unlocks": [
+    "jv-interview"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "jv-interview",
+   "title": "DSA and Interview Prep",
+   "icon": "🎯",
+   "stage": 3,
+   "level": "advanced",
+   "order": 18,
+   "description": "Data structures, algorithms, Java interview questions and projects.",
+   "unlocks": [],
+   "videos": [],
+   "reference_links": []
+  }
+ ]
+}

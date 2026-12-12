@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}My profile{% endblock %}
+{% block body %}
+<div class="card profile-head">
+  <span class="avatar big">{{ me.name[0]|upper }}</span>
+  <div style="flex:1">
+    <h1 style="margin:0">{{ me.name }}</h1>
+    <div class="muted">{{ me.email }}{% if stats.since %} · member since {{ stats.since }}{% endif %}</div>
+    <div style="margin-top:.4rem"><span class="lvl">Level {{ stats.level }}</span>
+      {% if role %}<span class="pill">{{ role.name }}</span>{% endif %}
+      {% if me.is_admin %}<span class="pill">Admin</span>{% endif %}</div>
+  </div>
+</div>
+<div class="card"><div class="muted">Level {{ stats.level }} → {{ stats.level + 1 }}: {{ stats.to_next }} XP to go</div>
+<div class="bar" style="margin-top:.4rem"><span style="width:{{ stats.level_pct }}%;background:var(--xp)"></span></div></div>
+<div class="grid">
+  <div class="card"><div class="muted">Total XP</div><div class="stat" style="color:var(--xp)">⭐ {{ me.xp or 0 }}</div></div>
+  <div class="card"><div class="muted">Day streak</div><div class="stat" style="color:var(--xp)">🔥 {{ me.streak or 0 }}</div></div>
+  <div class="card"><div class="muted">Topics done</div><div class="stat">{{ stats.topics }}</div></div>
+  <div class="card"><div class="muted">Tests taken</div><div class="stat">{{ stats.tests }}</div>
+    <div class="muted">{% if stats.avg is not none %}Avg {{ stats.avg }}% · Best {{ stats.best }}%{% else %}No tests yet{% endif %}</div></div>
+</div>
+<div class="grid">
+  <div class="card"><h3>Edit name</h3>
+    <form method="post" action="{{ url_for('profile_name') }}"><input type="hidden" name="_csrf" value="{{ csrf_token }}">
+      <input name="name" value="{{ me.name }}" maxlength="60" required><button class="btn small">Save</button></form></div>
+  <div class="card"><h3>Change password</h3>
+    <form method="post" action="{{ url_for('profile_password') }}"><input type="hidden" name="_csrf" value="{{ csrf_token }}">
+      <input name="old" type="password" placeholder="Current password" required>
+      <input name="new" type="password" placeholder="New password (8+ characters)" minlength="8" required>
+      <button class="btn small">Change</button></form></div>
+</div>
+{% endblock %}

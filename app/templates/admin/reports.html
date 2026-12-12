@@ -1,0 +1,23 @@
+{% extends "admin/layout.html" %}
+{% from "admin/_pager.html" import pager %}
+{% block title %}Admin · Reports{% endblock %}
+{% block ahead %}Reports and feedback{% endblock %}
+{% block aactions %}
+<div class="tabs"><a class="{{ 'on' if status == 'open' }}" href="?status=open">Open ({{ counts.open }})</a><a class="{{ 'on' if status == 'resolved' }}" href="?status=resolved">Resolved ({{ counts.resolved }})</a><a class="{{ 'on' if status == 'all' }}" href="?status=all">All</a></div>
+{% endblock %}
+{% block admin %}
+{% for r in rows %}
+<div class="card">
+  <div class="trow-head"><div><span class="pill">{{ {'question':'🚩 Question','bug':'🐞 Bug','idea':'💡 Idea','feedback':'💬 Feedback'}[r.kind] }}</span>
+    <span class="pill {{ 'ok' if r.status == 'resolved' else 'warn' }}">{{ r.status }}</span>
+    <span class="muted"> {{ r.user_name }} · {{ (r.created or '')[:10] }}{% if r.role %} · {{ nm.get(r.role, r.role) }}{% endif %}</span></div>
+  <div class="acts">
+    {% if r.kind == 'question' and r.qid in live %}<a class="btn small" href="{{ url_for('admin_question_edit', qid=r.qid) }}">Edit question</a>{% endif %}
+    <form method="post" action="{{ url_for('admin_report_action', rid=r._id, action='reopen' if r.status == 'resolved' else 'resolve') }}"><input type="hidden" name="_csrf" value="{{ csrf_token }}"><button class="btn ghost small">{{ 'Reopen' if r.status == 'resolved' else 'Mark resolved' }}</button></form>
+    <form method="post" action="{{ url_for('admin_report_action', rid=r._id, action='delete') }}"><input type="hidden" name="_csrf" value="{{ csrf_token }}"><button class="btn ghost danger small" onclick="return confirm('Delete this report?')">Delete</button></form></div></div>
+  {% if r.question %}<p style="margin:.6rem 0 .2rem"><strong>{{ r.question }}</strong>{% if r.qid not in live %} <span class="pill bad">question deleted</span>{% endif %}</p>{% endif %}
+  <p style="margin:.2rem 0 0">{{ r.text }}</p>
+</div>
+{% else %}<div class="card muted">🎉 Nothing here.</div>{% endfor %}
+{{ pager(page, pages) }}
+{% endblock %}

@@ -1,0 +1,275 @@
+{
+ "role": "Technical Support Engineer",
+ "slug": "technical-support-engineer",
+ "category": "Testing & Operations",
+ "source": "Written by us (own words).",
+ "stages": [
+  {
+   "number": 1,
+   "name": "Stage 1: Fundamentals",
+   "level": "fundamentals"
+  },
+  {
+   "number": 2,
+   "name": "Stage 2: Core Skills",
+   "level": "intermediate"
+  },
+  {
+   "number": 3,
+   "name": "Stage 3: Advanced and Job-ready",
+   "level": "advanced"
+  }
+ ],
+ "topics": [
+  {
+   "id": "ts-hardware",
+   "title": "Computer Hardware and OS Basics",
+   "icon": "🖥️",
+   "stage": 1,
+   "level": "fundamentals",
+   "order": 1,
+   "description": "Main parts of a computer and how an operating system works.",
+   "unlocks": [
+    "ts-winlinux"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "ts-winlinux",
+   "title": "Windows and Linux Basics",
+   "icon": "🪟",
+   "stage": 1,
+   "level": "fundamentals",
+   "order": 2,
+   "description": "Everyday administration tasks on Windows and Linux.",
+   "unlocks": [
+    "ts-netbasics"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "ts-netbasics",
+   "title": "Networking Basics for Support",
+   "icon": "🌐",
+   "stage": 1,
+   "level": "fundamentals",
+   "order": 3,
+   "description": "IP, DNS, Wi-Fi and the checks that solve most connection problems.",
+   "unlocks": [
+    "ts-troubleshooting"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "ts-troubleshooting",
+   "title": "Troubleshooting Method",
+   "icon": "🔧",
+   "stage": 1,
+   "level": "fundamentals",
+   "order": 4,
+   "description": "Identify, test, fix and document a problem step by step.",
+   "unlocks": [
+    "ts-communication"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "ts-communication",
+   "title": "Customer Communication",
+   "icon": "💬",
+   "stage": 1,
+   "level": "fundamentals",
+   "order": 5,
+   "description": "Listen well, explain simply and stay calm with upset users.",
+   "unlocks": [
+    "ts-ticketing"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "ts-ticketing",
+   "title": "Ticketing Systems and ITSM",
+   "icon": "🎫",
+   "stage": 1,
+   "level": "fundamentals",
+   "order": 6,
+   "description": "Log, prioritise and close tickets in tools like Jira Service Management.",
+   "unlocks": [
+    "ts-ad"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "ts-ad",
+   "title": "Active Directory and User Management",
+   "icon": "👥",
+   "stage": 2,
+   "level": "intermediate",
+   "order": 7,
+   "description": "Create users, reset passwords and manage groups.",
+   "unlocks": [
+    "ts-remote"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "ts-remote",
+   "title": "Software Installation and Remote Support",
+   "icon": "🖱️",
+   "stage": 2,
+   "level": "intermediate",
+   "order": 8,
+   "description": "Install software and help users with remote tools.",
+   "unlocks": [
+    "ts-office365"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "ts-office365",
+   "title": "Email and Microsoft 365 Support",
+   "icon": "📧",
+   "stage": 2,
+   "level": "intermediate",
+   "order": 9,
+   "description": "Common mailbox, Teams and Office problems.",
+   "unlocks": [
+    "ts-scripting"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "ts-scripting",
+   "title": "Basic Scripting: PowerShell and Bash",
+   "icon": "⌨️",
+   "stage": 2,
+   "level": "intermediate",
+   "order": 10,
+   "description": "Automate repeated support tasks.",
+   "unlocks": [
+    "ts-security"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "ts-security",
+   "title": "Security Basics: Malware, Phishing and MFA",
+   "icon": "🛡️",
+   "stage": 2,
+   "level": "intermediate",
+   "order": 11,
+   "description": "Recognise attacks and help users stay safe.",
+   "unlocks": [
+    "ts-backup"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "ts-backup",
+   "title": "Backup and Data Recovery",
+   "icon": "💾",
+   "stage": 2,
+   "level": "intermediate",
+   "order": 12,
+   "description": "Back up data and recover files after a failure.",
+   "unlocks": [
+    "ts-cloud"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "ts-cloud",
+   "title": "Cloud and SaaS Support",
+   "icon": "☁️",
+   "stage": 3,
+   "level": "advanced",
+   "order": 13,
+   "description": "Support cloud tools and understand how they differ from local software.",
+   "unlocks": [
+    "ts-incident"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "ts-incident",
+   "title": "Incident and Problem Management",
+   "icon": "🚨",
+   "stage": 3,
+   "level": "advanced",
+   "order": 14,
+   "description": "Handle outages and find the root cause.",
+   "unlocks": [
+    "ts-sla"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "ts-sla",
+   "title": "SLAs and Escalation",
+   "icon": "⏱️",
+   "stage": 3,
+   "level": "advanced",
+   "order": 15,
+   "description": "Meet response targets and escalate the right way.",
+   "unlocks": [
+    "ts-kb"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "ts-kb",
+   "title": "Knowledge Base Writing",
+   "icon": "📚",
+   "stage": 3,
+   "level": "advanced",
+   "order": 16,
+   "description": "Write clear help articles that reduce repeat tickets.",
+   "unlocks": [
+    "ts-itil"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "ts-itil",
+   "title": "ITIL and CompTIA A+ Basics",
+   "icon": "📘",
+   "stage": 3,
+   "level": "advanced",
+   "order": 17,
+   "description": "Common frameworks and entry certification topics.",
+   "unlocks": [
+    "ts-interview"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "ts-interview",
+   "title": "Interview and Soft Skills",
+   "icon": "🎯",
+   "stage": 3,
+   "level": "advanced",
+   "order": 18,
+   "description": "Prepare for support interviews and scenario questions.",
+   "unlocks": [],
+   "videos": [],
+   "reference_links": []
+  }
+ ]
+}

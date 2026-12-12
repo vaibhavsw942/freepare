@@ -1,0 +1,32 @@
+{% extends "admin/layout.html" %}
+{% block title %}Admin · Overview{% endblock %}
+{% block ahead %}Overview{% endblock %}
+{% block admin %}
+<div class="kpis">
+  <div class="card kpi"><span class="muted">Users</span><b>{{ s.users }}</b><small>+{{ s.new7 }} this week</small></div>
+  <div class="card kpi"><span class="muted">Active today</span><b>{{ s.today }}</b><small>{{ s.active7 }} in 7 days</small></div>
+  <div class="card kpi"><span class="muted">Tests taken</span><b>{{ s.tests }}</b><small>{% if s.avg is not none %}avg {{ s.avg }}%{% else %}no tests yet{% endif %}</small></div>
+  <div class="card kpi"><span class="muted">Topics completed</span><b>{{ s.done }}</b><small>by all users</small></div>
+  <div class="card kpi"><span class="muted">Questions</span><b>{{ s.questions }}</b><small>in the bank</small></div>
+  <div class="card kpi"><span class="muted">Videos ready</span><b>{{ s.videos }}/{{ s.topics }}</b><small>{{ (100 * s.videos // s.topics) if s.topics else 0 }}% of topics</small></div>
+</div>
+<div class="two">
+  <div class="card"><h3>Users per role</h3>
+    {% for name, n in role_bars %}<div class="hbar"><span>{{ name }}</span><div class="bar"><span style="width:{{ (100 * n // role_bars[0][1]) }}%;background:var(--primary)"></span></div><b>{{ n }}</b></div>
+    {% else %}<p class="muted">No users have picked a role yet.</p>{% endfor %}</div>
+  <div class="card"><h3>Open reports <a class="small-link" href="{{ url_for('admin_reports') }}">view all</a></h3>
+    {% for r in reports %}<div class="rep-row"><span class="pill">{{ r.kind }}</span> {{ (r.question or r.text)[:70] }}<div class="muted">{{ r.user_name }}</div></div>
+    {% else %}<p class="muted">🎉 Nothing waiting.</p>{% endfor %}</div>
+</div>
+<div class="card"><h3>Content coverage</h3>
+<div class="table-wrap"><table>
+<tr><th>Role</th><th>Videos</th><th>Questions</th><th>Topics without questions</th><th></th></tr>
+{% for c in coverage %}<tr><td>{{ c.name }}</td>
+<td><div class="mini"><span style="width:{{ 100 * c.videos // c.topics }}%"></span></div> {{ c.videos }}/{{ c.topics }}</td>
+<td>{{ c.questions }}</td><td>{% if c.no_q %}<span class="pill warn">{{ c.no_q }}</span>{% else %}<span class="pill ok">0</span>{% endif %}</td>
+<td><a href="{{ url_for('admin_content', role=c.slug) }}">Manage</a></td></tr>{% endfor %}
+</table></div></div>
+<div class="card"><h3>Newest users <a class="small-link" href="{{ url_for('admin_users') }}">all users</a></h3>
+<div class="table-wrap"><table><tr><th>Name</th><th>Email</th><th>Role</th><th>Joined</th></tr>
+{% for u in recent_users %}<tr><td>{{ u.name }}</td><td>{{ u.email }}</td><td>{{ nm.get(u.role, '—') if u.role else '—' }}</td><td>{{ (u.created or '')[:10] }}</td></tr>{% endfor %}</table></div></div>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "admin/layout.html" %}
+{% from "admin/_pager.html" import pager %}
+{% block title %}Admin · Users{% endblock %}
+{% block ahead %}Users <span class="muted">({{ total }})</span>{% endblock %}
+{% block aactions %}<form method="get" class="searchbar"><input name="q" value="{{ q }}" placeholder="Search name or email"><button class="btn small">Search</button></form>{% endblock %}
+{% block admin %}
+<div class="card"><div class="table-wrap"><table>
+<tr><th>User</th><th>Role</th><th>XP</th><th>Streak</th><th>Last active</th><th>Status</th><th>Actions</th></tr>
+{% for u in users %}<tr>
+<td><strong>{{ u.name }}</strong><div class="muted">{{ u.email }}</div></td>
+<td>{{ nm.get(u.role, '—') if u.role else '—' }}</td><td>{{ u.xp or 0 }}</td><td>{{ u.streak or 0 }}</td><td>{{ u.last_active or '—' }}</td>
+<td>{% if u.blocked %}<span class="pill bad">Blocked</span>{% elif u.email == owner_email %}<span class="pill">👑 Host</span>{% elif u.is_admin %}<span class="pill">Admin</span>{% else %}<span class="pill ok">Active</span>{% endif %}</td>
+<td class="acts">
+{% macro act(name, label, cls='ghost', confirm='') %}<form method="post" action="{{ url_for('admin_user_action', uid=u._id, action=name) }}"><input type="hidden" name="_csrf" value="{{ csrf_token }}"><button class="btn {{ cls }} small" {% if confirm %}onclick="return confirm('{{ confirm }}')"{% endif %}>{{ label }}</button></form>{% endmacro %}
+{% if u._id != me._id and u.email != owner_email %}
+  {% if u.blocked %}{{ act('unblock','Unblock') }}{% else %}{{ act('block','Block','ghost danger','Block this user?') }}{% endif %}
+  {% if me.is_owner %}<details class="pw"><summary class="btn ghost small">Set password</summary><form method="post" action="{{ url_for('admin_user_action', uid=u._id, action='set_password') }}"><input type="hidden" name="_csrf" value="{{ csrf_token }}"><input name="password" type="text" minlength="8" placeholder="New password (8+)" required><button class="btn small">Save</button></form></details>{{ act('reset','Reset password','ghost','Create a temporary password for this user?') }}{% endif %}
+  {{ act('delete','Delete','ghost danger','Delete this user and all their progress and test history? This cannot be undone.') }}
+  {% if me.is_owner %}{% if u.is_admin %}{{ act('remove_admin','Remove admin') }}{% else %}{{ act('make_admin','Make admin','ghost','Give admin access to this user?') }}{% endif %}{% endif %}
+{% elif u._id == me._id %}<span class="muted">(you)</span>{% elif u.email == owner_email %}<span class="muted">Host account</span>{% endif %}
+</td></tr>
+{% else %}<tr><td colspan="7" class="muted">No users found.</td></tr>{% endfor %}
+</table></div>{{ pager(page, pages) }}</div>
+{% endblock %}

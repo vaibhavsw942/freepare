@@ -1,0 +1,15 @@
+{% extends "admin/layout.html" %}
+{% block title %}ATS data{% endblock %}
+{% block ahead %}🎯 ATS data{% endblock %}
+{% block aactions %}<a class="btn ghost" href="{{ url_for('admin_ats_download') }}">Download keywords CSV</a>{% endblock %}
+{% block admin %}
+<div class="card"><p class="muted">{{ checks }} checks done by users so far.</p>
+<div class="tablewrap"><table><tr><th>Role</th><th>Keywords</th><th>Resumes learned</th><th>Typical match</th></tr>
+{% for r in rows %}<tr><td>{{ r.name }}</td><td>{{ r.kw }}</td><td>{{ r.bench.n if r.bench else '—' }}</td><td>{{ ((r.bench.median*100)|round|int ~ '%') if r.bench else '—' }}</td></tr>{% endfor %}</table></div></div>
+<div class="card"><h3>1. Upload keywords CSV</h3>
+<p class="muted">Columns: <code>role,keyword,weight,aliases</code>. Role = role slug (e.g. <code>data-analyst</code>), weight 1-5, aliases separated by <code>|</code>. Replaces keywords of the roles in the file.</p>
+<form method="post" action="{{ url_for('admin_ats_keywords') }}" enctype="multipart/form-data"><input type="hidden" name="_csrf" value="{{ csrf_token }}"><input type="file" name="file" accept=".csv" required> <button class="btn">Upload</button></form></div>
+<div class="card"><h3>2. Upload sample resumes</h3>
+<p class="muted">A <b>.zip</b> of PDF/DOCX/TXT files named <code>role-slug__name.pdf</code> (or inside role-named folders), or a <b>.csv</b> with columns <code>role,text</code>. The app learns the typical keyword match of good resumes per role and scores users against that.</p>
+<form method="post" action="{{ url_for('admin_ats_resumes') }}" enctype="multipart/form-data"><input type="hidden" name="_csrf" value="{{ csrf_token }}"><input type="file" name="file" accept=".zip,.csv" required> <button class="btn">Upload</button></form></div>
+{% endblock %}

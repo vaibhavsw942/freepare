@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>{{ a.label }} result</h1>
+{% if a.timed_out %}<div class="card" style="border-color:var(--weak)">⏰ <strong>Time was over.</strong> Answers given after the timer ended were not counted.</div>{% endif %}
+<div class="card"><div class="stat">{{ a.correct }}/{{ a.total }} · {{ a.percent }}%</div>
+<div class="bar"><span style="width:{{ a.percent }}%"></span></div></div>
+{% for it in a['items'] %}
+<div class="card"><strong>{{ loop.index }}. {{ it.question }}</strong>
+{% for o in it.options %}
+  <div class="opt {{ 'right' if o.id == it.correct_id else 'wrong' if o.id == it.answer_id else '' }}">{{ o.text }}{% if o.id == it.answer_id %} <span class="muted">(your answer)</span>{% endif %}</div>
+{% endfor %}
+{% if not it.answer_id %}<p class="muted">Not answered.</p>{% endif %}
+{% if it.explanation %}<p class="muted">💡 {{ it.explanation }}</p>{% endif %}
+<details class="report"><summary class="muted">🚩 Report this question</summary>
+<form method="post" action="{{ url_for('report_question') }}"><input type="hidden" name="_csrf" value="{{ csrf_token }}">
+<input type="hidden" name="aid" value="{{ a._id }}"><input type="hidden" name="qid" value="{{ it.qid }}">
+<select name="reason"><option>Wrong answer is marked correct</option><option>Question is unclear</option><option>Spelling or typo</option><option>Other</option></select>
+<button class="btn ghost small">Send report</button></form></details></div>
+{% endfor %}
+<a class="btn" href="{{ url_for('tests') }}">Back to tests</a>
+{% endblock %}

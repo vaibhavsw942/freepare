@@ -1,0 +1,275 @@
+{
+ "role": "Data Analyst",
+ "slug": "data-analyst",
+ "category": "Data & AI",
+ "source": "Written by us (own words).",
+ "stages": [
+  {
+   "number": 1,
+   "name": "Stage 1: Fundamentals",
+   "level": "fundamentals"
+  },
+  {
+   "number": 2,
+   "name": "Stage 2: Core Skills",
+   "level": "intermediate"
+  },
+  {
+   "number": 3,
+   "name": "Stage 3: Advanced and Job-ready",
+   "level": "advanced"
+  }
+ ],
+ "topics": [
+  {
+   "id": "da-excel",
+   "title": "Excel and Google Sheets",
+   "icon": "📊",
+   "stage": 1,
+   "level": "fundamentals",
+   "order": 1,
+   "description": "Formulas, lookups, PivotTables and charts for quick analysis.",
+   "unlocks": [
+    "da-sql"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "da-sql",
+   "title": "SQL Basics",
+   "icon": "🗃️",
+   "stage": 1,
+   "level": "fundamentals",
+   "order": 2,
+   "description": "SELECT, WHERE, GROUP BY and JOINs to pull data from databases.",
+   "unlocks": [
+    "da-stats"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "da-stats",
+   "title": "Statistics Basics",
+   "icon": "📐",
+   "stage": 1,
+   "level": "fundamentals",
+   "order": 3,
+   "description": "Mean, median, spread, distributions and correlation.",
+   "unlocks": [
+    "da-python"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "da-python",
+   "title": "Python for Analysis",
+   "icon": "🐍",
+   "stage": 1,
+   "level": "fundamentals",
+   "order": 4,
+   "description": "Python basics needed to work with data.",
+   "unlocks": [
+    "da-pandas"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "da-pandas",
+   "title": "Pandas and NumPy",
+   "icon": "🐼",
+   "stage": 1,
+   "level": "fundamentals",
+   "order": 5,
+   "description": "Load, filter, group and combine data in tables.",
+   "unlocks": [
+    "da-cleaning"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "da-cleaning",
+   "title": "Data Cleaning",
+   "icon": "🧹",
+   "stage": 1,
+   "level": "fundamentals",
+   "order": 6,
+   "description": "Handle missing values, duplicates, wrong types and outliers.",
+   "unlocks": [
+    "da-advsql"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "da-advsql",
+   "title": "Advanced SQL",
+   "icon": "🧠",
+   "stage": 2,
+   "level": "intermediate",
+   "order": 7,
+   "description": "Window functions, CTEs and subqueries.",
+   "unlocks": [
+    "da-vizprinciples"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "da-vizprinciples",
+   "title": "Data Visualization Principles",
+   "icon": "🎨",
+   "stage": 2,
+   "level": "intermediate",
+   "order": 8,
+   "description": "Pick the right chart and avoid misleading visuals.",
+   "unlocks": [
+    "da-bi"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "da-bi",
+   "title": "Power BI or Tableau",
+   "icon": "📈",
+   "stage": 2,
+   "level": "intermediate",
+   "order": 9,
+   "description": "Build interactive reports and dashboards with a BI tool.",
+   "unlocks": [
+    "da-eda"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "da-eda",
+   "title": "Exploratory Data Analysis",
+   "icon": "🔍",
+   "stage": 2,
+   "level": "intermediate",
+   "order": 10,
+   "description": "Explore a dataset to find patterns, problems and questions worth asking.",
+   "unlocks": [
+    "da-abtesting"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "da-abtesting",
+   "title": "Hypothesis Testing and A/B Tests",
+   "icon": "🧪",
+   "stage": 2,
+   "level": "intermediate",
+   "order": 11,
+   "description": "Test ideas with data and read p-values and confidence intervals.",
+   "unlocks": [
+    "da-kpis"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "da-kpis",
+   "title": "Dashboards and KPIs",
+   "icon": "🎯",
+   "stage": 2,
+   "level": "intermediate",
+   "order": 12,
+   "description": "Choose the right metrics and design dashboards people actually use.",
+   "unlocks": [
+    "da-storytelling"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "da-storytelling",
+   "title": "Data Storytelling and Reporting",
+   "icon": "🗣️",
+   "stage": 3,
+   "level": "advanced",
+   "order": 13,
+   "description": "Turn numbers into a clear story for non-technical people.",
+   "unlocks": [
+    "da-business"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "da-business",
+   "title": "Business Metrics and Domain Knowledge",
+   "icon": "💼",
+   "stage": 3,
+   "level": "advanced",
+   "order": 14,
+   "description": "Understand revenue, retention, funnels and your industry.",
+   "unlocks": [
+    "da-automation"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "da-automation",
+   "title": "Automating Reports",
+   "icon": "⚙️",
+   "stage": 3,
+   "level": "advanced",
+   "order": 15,
+   "description": "Automate repeated work with Python scripts, SQL jobs and spreadsheets.",
+   "unlocks": [
+    "da-ml"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "da-ml",
+   "title": "Intro to ML for Analysts",
+   "icon": "🤖",
+   "stage": 3,
+   "level": "advanced",
+   "order": 16,
+   "description": "Basic prediction models and when they are useful.",
+   "unlocks": [
+    "da-portfolio"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "da-portfolio",
+   "title": "Portfolio Projects",
+   "icon": "🗂️",
+   "stage": 3,
+   "level": "advanced",
+   "order": 17,
+   "description": "Build 3 end-to-end analysis projects and publish them.",
+   "unlocks": [
+    "da-interview"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "da-interview",
+   "title": "Interview and Case Studies",
+   "icon": "🎯",
+   "stage": 3,
+   "level": "advanced",
+   "order": 18,
+   "description": "SQL practice, case questions and explaining your analysis.",
+   "unlocks": [],
+   "videos": [],
+   "reference_links": []
+  }
+ ]
+}

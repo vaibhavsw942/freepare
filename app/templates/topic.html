@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ t.title }}{% endblock %}
+{% block body %}
+<a href="{{ url_for('roadmap') }}">← Roadmap</a>
+<h1>{{ t.icon }} {{ t.title }}</h1>
+<p class="muted">{{ t.description }}</p>
+{% for v in videos %}
+  <h3>{{ v.title }}</h3>
+  <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{{ v.yt }}" title="{{ v.title }}" allowfullscreen loading="lazy"></iframe></div>
+{% else %}
+  <div class="card"><strong>Video lessons coming soon.</strong><p class="muted" style="margin:0">You can still mark this topic complete to move on.</p></div>
+{% endfor %}
+{% if state == 'open' %}
+<form method="post" action="{{ url_for('complete', tid=t.id) }}"><input type="hidden" name="_csrf" value="{{ csrf_token }}"><button class="btn">Mark complete (+10 XP)</button></form>
+{% else %}<span class="pill">✅ Completed</span>{% endif %}
+{% endblock %}

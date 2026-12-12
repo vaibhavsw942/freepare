@@ -1,0 +1,275 @@
+{
+ "role": "Database Administrator (DBA)",
+ "slug": "database-administrator",
+ "category": "Testing & Operations",
+ "source": "Written by us (own words).",
+ "stages": [
+  {
+   "number": 1,
+   "name": "Stage 1: Fundamentals",
+   "level": "fundamentals"
+  },
+  {
+   "number": 2,
+   "name": "Stage 2: Core Skills",
+   "level": "intermediate"
+  },
+  {
+   "number": 3,
+   "name": "Stage 3: Advanced and Job-ready",
+   "level": "advanced"
+  }
+ ],
+ "topics": [
+  {
+   "id": "dba-fundamentals",
+   "title": "Database Fundamentals",
+   "icon": "🗄️",
+   "stage": 1,
+   "level": "fundamentals",
+   "order": 1,
+   "description": "What databases are, relational vs non-relational, and how data is stored.",
+   "unlocks": [
+    "dba-sql"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "dba-sql",
+   "title": "SQL Essentials",
+   "icon": "📝",
+   "stage": 1,
+   "level": "fundamentals",
+   "order": 2,
+   "description": "Queries, joins, inserts, updates and deletes.",
+   "unlocks": [
+    "dba-design"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "dba-design",
+   "title": "Relational Design and Normalization",
+   "icon": "📐",
+   "stage": 1,
+   "level": "fundamentals",
+   "order": 3,
+   "description": "Tables, keys, relationships and normal forms.",
+   "unlocks": [
+    "dba-install"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "dba-install",
+   "title": "Installing and Configuring MySQL or PostgreSQL",
+   "icon": "💾",
+   "stage": 1,
+   "level": "fundamentals",
+   "order": 4,
+   "description": "Set up a database server and understand its main settings.",
+   "unlocks": [
+    "dba-users"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "dba-users",
+   "title": "Users, Roles and Permissions",
+   "icon": "👤",
+   "stage": 1,
+   "level": "fundamentals",
+   "order": 5,
+   "description": "Create accounts and give the least access needed.",
+   "unlocks": [
+    "dba-linux"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "dba-linux",
+   "title": "Linux Basics for DBAs",
+   "icon": "🐧",
+   "stage": 1,
+   "level": "fundamentals",
+   "order": 6,
+   "description": "Files, services, permissions and shell commands used on database servers.",
+   "unlocks": [
+    "dba-indexing"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "dba-indexing",
+   "title": "Indexing and Query Tuning",
+   "icon": "⚡",
+   "stage": 2,
+   "level": "intermediate",
+   "order": 7,
+   "description": "Indexes, query plans and fixing slow queries.",
+   "unlocks": [
+    "dba-transactions"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "dba-transactions",
+   "title": "Transactions and Locking",
+   "icon": "🔒",
+   "stage": 2,
+   "level": "intermediate",
+   "order": 8,
+   "description": "ACID, isolation levels, locks and deadlocks.",
+   "unlocks": [
+    "dba-backup"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "dba-backup",
+   "title": "Backup and Restore",
+   "icon": "🛟",
+   "stage": 2,
+   "level": "intermediate",
+   "order": 9,
+   "description": "Full and incremental backups, and testing that restores work.",
+   "unlocks": [
+    "dba-monitoring"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "dba-monitoring",
+   "title": "Monitoring and Logs",
+   "icon": "📡",
+   "stage": 2,
+   "level": "intermediate",
+   "order": 10,
+   "description": "Watch performance, disk and connections, and read database logs.",
+   "unlocks": [
+    "dba-programmability"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "dba-programmability",
+   "title": "Views, Stored Procedures and Triggers",
+   "icon": "🧱",
+   "stage": 2,
+   "level": "intermediate",
+   "order": 11,
+   "description": "Reusable database logic and when to avoid it.",
+   "unlocks": [
+    "dba-security"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "dba-security",
+   "title": "Database Security",
+   "icon": "🔐",
+   "stage": 2,
+   "level": "intermediate",
+   "order": 12,
+   "description": "Encryption, auditing, SQL injection defence and secure configuration.",
+   "unlocks": [
+    "dba-replication"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "dba-replication",
+   "title": "Replication and High Availability",
+   "icon": "🔁",
+   "stage": 3,
+   "level": "advanced",
+   "order": 13,
+   "description": "Primary and replica setups, failover and keeping the database up.",
+   "unlocks": [
+    "dba-scaling"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "dba-scaling",
+   "title": "Partitioning and Scaling",
+   "icon": "📈",
+   "stage": 3,
+   "level": "advanced",
+   "order": 14,
+   "description": "Split big tables, read replicas and scaling choices.",
+   "unlocks": [
+    "dba-recovery"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "dba-recovery",
+   "title": "Disaster Recovery",
+   "icon": "🚨",
+   "stage": 3,
+   "level": "advanced",
+   "order": 15,
+   "description": "Recovery plans, RPO and RTO, and practising recovery.",
+   "unlocks": [
+    "dba-cloud"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "dba-cloud",
+   "title": "Cloud Databases",
+   "icon": "☁️",
+   "stage": 3,
+   "level": "advanced",
+   "order": 16,
+   "description": "Managed databases like RDS and Cloud SQL, and what you still manage.",
+   "unlocks": [
+    "dba-nosql"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "dba-nosql",
+   "title": "NoSQL Basics: MongoDB and Redis",
+   "icon": "🍃",
+   "stage": 3,
+   "level": "advanced",
+   "order": 17,
+   "description": "Document and key-value stores and when to use them.",
+   "unlocks": [
+    "dba-automation"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "dba-automation",
+   "title": "Automation and Interview Prep",
+   "icon": "🎯",
+   "stage": 3,
+   "level": "advanced",
+   "order": 18,
+   "description": "Script routine tasks and prepare for DBA interviews.",
+   "unlocks": [],
+   "videos": [],
+   "reference_links": []
+  }
+ ]
+}

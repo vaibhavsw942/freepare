@@ -1,0 +1,275 @@
+{
+ "role": "UI/UX Designer",
+ "slug": "ui-ux-designer",
+ "category": "Security, Design & Others",
+ "source": "Written by us (own words).",
+ "stages": [
+  {
+   "number": 1,
+   "name": "Stage 1: Fundamentals",
+   "level": "fundamentals"
+  },
+  {
+   "number": 2,
+   "name": "Stage 2: Core Skills",
+   "level": "intermediate"
+  },
+  {
+   "number": 3,
+   "name": "Stage 3: Advanced and Job-ready",
+   "level": "advanced"
+  }
+ ],
+ "topics": [
+  {
+   "id": "ux-principles",
+   "title": "Design Principles",
+   "icon": "📐",
+   "stage": 1,
+   "level": "fundamentals",
+   "order": 1,
+   "description": "Hierarchy, contrast, alignment, spacing and balance.",
+   "unlocks": [
+    "ux-colortype"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "ux-colortype",
+   "title": "Color and Typography",
+   "icon": "🎨",
+   "stage": 1,
+   "level": "fundamentals",
+   "order": 2,
+   "description": "Choose color palettes and readable fonts.",
+   "unlocks": [
+    "ux-fundamentals"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "ux-fundamentals",
+   "title": "UX Fundamentals",
+   "icon": "🧭",
+   "stage": 1,
+   "level": "fundamentals",
+   "order": 3,
+   "description": "What UX is, usability heuristics and how it differs from UI.",
+   "unlocks": [
+    "ux-research"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "ux-research",
+   "title": "User Research Basics",
+   "icon": "🔎",
+   "stage": 1,
+   "level": "fundamentals",
+   "order": 4,
+   "description": "Interviews, surveys and observing real users.",
+   "unlocks": [
+    "ux-process"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "ux-process",
+   "title": "Design Thinking Process",
+   "icon": "💡",
+   "stage": 1,
+   "level": "fundamentals",
+   "order": 5,
+   "description": "Empathise, define, ideate, prototype and test.",
+   "unlocks": [
+    "ux-figma"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "ux-figma",
+   "title": "Figma Basics",
+   "icon": "🖌️",
+   "stage": 1,
+   "level": "fundamentals",
+   "order": 6,
+   "description": "Frames, components, auto layout and sharing designs.",
+   "unlocks": [
+    "ux-personas"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "ux-personas",
+   "title": "Personas and User Journeys",
+   "icon": "🧑‍🤝‍🧑",
+   "stage": 2,
+   "level": "intermediate",
+   "order": 7,
+   "description": "Turn research into personas, journey maps and user flows.",
+   "unlocks": [
+    "ux-wireframes"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "ux-wireframes",
+   "title": "Information Architecture and Wireframes",
+   "icon": "🗺️",
+   "stage": 2,
+   "level": "intermediate",
+   "order": 8,
+   "description": "Organise content and sketch low-fidelity screens.",
+   "unlocks": [
+    "ux-prototyping"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "ux-prototyping",
+   "title": "Prototyping in Figma",
+   "icon": "🧪",
+   "stage": 2,
+   "level": "intermediate",
+   "order": 9,
+   "description": "Build clickable prototypes to test ideas.",
+   "unlocks": [
+    "ux-designsystems"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "ux-designsystems",
+   "title": "Design Systems and Components",
+   "icon": "🧱",
+   "stage": 2,
+   "level": "intermediate",
+   "order": 10,
+   "description": "Reusable styles and components for consistent design.",
+   "unlocks": [
+    "ux-responsive"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "ux-responsive",
+   "title": "Responsive and Mobile Design",
+   "icon": "📱",
+   "stage": 2,
+   "level": "intermediate",
+   "order": 11,
+   "description": "Design for phones, tablets and desktops.",
+   "unlocks": [
+    "ux-usability"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "ux-usability",
+   "title": "Usability Testing",
+   "icon": "✅",
+   "stage": 2,
+   "level": "intermediate",
+   "order": 12,
+   "description": "Plan tests, watch users and fix what confuses them.",
+   "unlocks": [
+    "ux-interaction"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "ux-interaction",
+   "title": "Interaction and Micro-animation",
+   "icon": "✨",
+   "stage": 3,
+   "level": "advanced",
+   "order": 13,
+   "description": "Motion, feedback and states that make interfaces feel alive.",
+   "unlocks": [
+    "ux-accessibility"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "ux-accessibility",
+   "title": "Accessibility (WCAG)",
+   "icon": "♿",
+   "stage": 3,
+   "level": "advanced",
+   "order": 14,
+   "description": "Contrast, keyboard use, screen readers and inclusive design.",
+   "unlocks": [
+    "ux-handoff"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "ux-handoff",
+   "title": "Developer Handoff",
+   "icon": "🤝",
+   "stage": 3,
+   "level": "advanced",
+   "order": 15,
+   "description": "Specs, assets and working smoothly with developers.",
+   "unlocks": [
+    "ux-uxwriting"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "ux-uxwriting",
+   "title": "UX Writing",
+   "icon": "✍️",
+   "stage": 3,
+   "level": "advanced",
+   "order": 16,
+   "description": "Clear button labels, error messages and microcopy.",
+   "unlocks": [
+    "ux-portfolio"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "ux-portfolio",
+   "title": "Portfolio and Case Studies",
+   "icon": "🗂️",
+   "stage": 3,
+   "level": "advanced",
+   "order": 17,
+   "description": "Tell the story of 3 projects, from problem to result.",
+   "unlocks": [
+    "ux-interview"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "ux-interview",
+   "title": "Interview and Design Challenges",
+   "icon": "🎯",
+   "stage": 3,
+   "level": "advanced",
+   "order": 18,
+   "description": "Prepare for portfolio reviews and live design tasks.",
+   "unlocks": [],
+   "videos": [],
+   "reference_links": []
+  }
+ ]
+}

@@ -1,0 +1,554 @@
+{
+  "role": "Software Tester (QA)",
+  "slug": "software-tester-qa",
+  "category": "Testing & Operations",
+  "source": "Adapted from DevRoadmaps (qa-engineer.json), MIT License. See THIRD_PARTY_NOTICES.md",
+  "stages": [
+    {
+      "number": 1,
+      "name": "Stage 1: Fundamentals",
+      "level": "fundamentals"
+    },
+    {
+      "number": 2,
+      "name": "Stage 2: Core Skills",
+      "level": "intermediate"
+    },
+    {
+      "number": 3,
+      "name": "Stage 3: Advanced and Job-ready",
+      "level": "advanced"
+    }
+  ],
+  "topics": [
+    {
+      "id": "qa-testing-fundamentals",
+      "title": "Testing Fundamentals",
+      "icon": "📖",
+      "stage": 1,
+      "level": "fundamentals",
+      "order": 1,
+      "description": "Why we test, testing principles, the testing pyramid, and quality mindset.",
+      "unlocks": [
+        "qa-test-types"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "ISTQB Foundation Guide",
+          "url": "https://www.istqb.org/",
+          "type": "docs"
+        },
+        {
+          "title": "Software Testing Course — freeCodeCamp",
+          "url": "https://www.freecodecamp.org/news/software-testing-beginner-course/",
+          "type": "video"
+        },
+        {
+          "title": "Ministry of Testing",
+          "url": "https://www.ministryoftesting.com/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "qa-test-types",
+      "title": "Types of Testing",
+      "icon": "📋",
+      "stage": 1,
+      "level": "fundamentals",
+      "order": 2,
+      "description": "Unit, Integration, E2E, Smoke, Regression, Sanity, and other test types.",
+      "unlocks": [
+        "qa-test-design"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Testing Types Explained — Guru99",
+          "url": "https://www.guru99.com/types-of-software-testing.html",
+          "type": "docs"
+        },
+        {
+          "title": "Test Automation University",
+          "url": "https://testautomationu.applitools.com/",
+          "type": "course"
+        },
+        {
+          "title": "The Testing Pyramid — Martin Fowler",
+          "url": "https://martinfowler.com/articles/practical-test-pyramid.html",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "qa-test-design",
+      "title": "Test Design Techniques",
+      "icon": "📐",
+      "stage": 1,
+      "level": "fundamentals",
+      "order": 3,
+      "description": "Equivalence partitioning, boundary value analysis, decision tables, state transitions.",
+      "unlocks": [
+        "qa-test-planning"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Test Design Techniques — ISTQB",
+          "url": "https://www.istqb.org/",
+          "type": "docs"
+        },
+        {
+          "title": "Test Design by Example",
+          "url": "https://www.youtube.com/watch?v=bASyGbGotZY",
+          "type": "video"
+        },
+        {
+          "title": "BBST Test Design Course",
+          "url": "https://www.bbst.info/",
+          "type": "course"
+        }
+      ]
+    },
+    {
+      "id": "qa-test-planning",
+      "title": "Test Planning & Strategy",
+      "icon": "🗺️",
+      "stage": 1,
+      "level": "fundamentals",
+      "order": 4,
+      "description": "Create test plans, define scope, estimate effort, and manage test cycles.",
+      "unlocks": [
+        "qa-python-testing"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Test Plan Template — Atlassian",
+          "url": "https://www.atlassian.com/software/testing/test-plans",
+          "type": "docs"
+        },
+        {
+          "title": "Test Strategy Guide",
+          "url": "https://www.guru99.com/test-strategy.html",
+          "type": "docs"
+        },
+        {
+          "title": "Agile Testing — Lisa Crispin",
+          "url": "https://www.youtube.com/watch?v=ZaYQcOLpM2E",
+          "type": "video"
+        }
+      ]
+    },
+    {
+      "id": "qa-bug-tracking",
+      "title": "Bug Tracking & Reporting",
+      "icon": "🐛",
+      "stage": 1,
+      "level": "fundamentals",
+      "order": 5,
+      "description": "Write effective bug reports, triage, and track defects.",
+      "unlocks": [
+        "qa-agile-testing"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "How to Write Bug Reports",
+          "url": "https://www.atlassian.com/agile/project-management/bug-tracking",
+          "type": "docs"
+        },
+        {
+          "title": "Jira Bug Tracking",
+          "url": "https://www.atlassian.com/software/jira",
+          "type": "tool"
+        },
+        {
+          "title": "Bug Report Template",
+          "url": "https://github.com/avocado-framework/avocado/issues",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "qa-agile-testing",
+      "title": "Agile Testing",
+      "icon": "🏃",
+      "stage": 1,
+      "level": "fundamentals",
+      "order": 6,
+      "description": "Testing in agile: sprints, standups, user stories, acceptance criteria.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Agile Testing — Atlassian",
+          "url": "https://www.atlassian.com/agile",
+          "type": "docs"
+        },
+        {
+          "title": "Agile Testing Quadrants",
+          "url": "https://katalon.com/resources-center/blog/agile-testing-quadrants",
+          "type": "docs"
+        },
+        {
+          "title": "Testing in Scrum",
+          "url": "https://www.scrum.org/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "qa-python-testing",
+      "title": "Python for Testing",
+      "icon": "🐍",
+      "stage": 2,
+      "level": "intermediate",
+      "order": 7,
+      "description": "Python basics for writing test scripts and automation.",
+      "unlocks": [
+        "qa-selenium"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Python for Testers — freeCodeCamp",
+          "url": "https://www.freecodecamp.org/news/python-for-testers/",
+          "type": "video"
+        },
+        {
+          "title": "Python Official Tutorial",
+          "url": "https://docs.python.org/3/tutorial/",
+          "type": "docs"
+        },
+        {
+          "title": "Automate the Boring Stuff",
+          "url": "https://automatetheboringstuff.com/",
+          "type": "course"
+        }
+      ]
+    },
+    {
+      "id": "qa-selenium",
+      "title": "Selenium WebDriver",
+      "icon": "🌐",
+      "stage": 2,
+      "level": "intermediate",
+      "order": 8,
+      "description": "Browser automation with Selenium — the industry standard for web testing.",
+      "unlocks": [
+        "qa-playwright"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Selenium Documentation",
+          "url": "https://www.selenium.dev/documentation/",
+          "type": "docs"
+        },
+        {
+          "title": "Selenium Tutorial — Guru99",
+          "url": "https://www.guru99.com/selenium-tutorial.html",
+          "type": "docs"
+        },
+        {
+          "title": "Selenium with Python — freeCodeCamp",
+          "url": "https://www.freecodecamp.org/news/selenium-python-tutorial/",
+          "type": "video"
+        }
+      ]
+    },
+    {
+      "id": "qa-playwright",
+      "title": "Playwright",
+      "icon": "🎭",
+      "stage": 2,
+      "level": "intermediate",
+      "order": 9,
+      "description": "Modern browser automation by Microsoft — faster, more reliable than Selenium.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Playwright Documentation",
+          "url": "https://playwright.dev/",
+          "type": "docs"
+        },
+        {
+          "title": "Playwright Tutorial — freeCodeCamp",
+          "url": "https://www.freecodecamp.org/news/playwright-tutorial/",
+          "type": "video"
+        },
+        {
+          "title": "Playwright Course — TAU",
+          "url": "https://testautomationu.applitools.com/playwright-python/",
+          "type": "course"
+        }
+      ]
+    },
+    {
+      "id": "qa-api-testing",
+      "title": "API Testing",
+      "icon": "🔗",
+      "stage": 2,
+      "level": "intermediate",
+      "order": 10,
+      "description": "Test REST APIs with Postman, REST Assured, and HTTP clients.",
+      "unlocks": [
+        "qa-performance-testing"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Postman Learning",
+          "url": "https://learning.postman.com/",
+          "type": "docs"
+        },
+        {
+          "title": "REST Assured — GitHub",
+          "url": "https://github.com/rest-assured/rest-assured",
+          "type": "tool"
+        },
+        {
+          "title": "API Testing Tutorial — Guru99",
+          "url": "https://www.guru99.com/api-testing.html",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "qa-bdd",
+      "title": "BDD — Behavior-Driven Development",
+      "icon": "🥒",
+      "stage": 2,
+      "level": "intermediate",
+      "order": 11,
+      "description": "Write tests in natural language with Cucumber, Behave, and SpecFlow.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Cucumber Documentation",
+          "url": "https://cucumber.io/docs",
+          "type": "docs"
+        },
+        {
+          "title": "Behave — Python BDD",
+          "url": "https://behave.readthedocs.io/",
+          "type": "tool"
+        },
+        {
+          "title": "BDD Tutorial — freeCodeCamp",
+          "url": "https://www.freecodecamp.org/news/behavior-driven-development/",
+          "type": "video"
+        }
+      ]
+    },
+    {
+      "id": "qa-test-reporting",
+      "title": "Test Reporting",
+      "icon": "📊",
+      "stage": 2,
+      "level": "intermediate",
+      "order": 12,
+      "description": "Generate beautiful test reports with Allure, ExtentReports, and pytest-html.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Allure Report",
+          "url": "https://docs.qameta.io/allure/",
+          "type": "tool"
+        },
+        {
+          "title": "ExtentReports",
+          "url": "https://extentreports.com/",
+          "type": "tool"
+        },
+        {
+          "title": "pytest-html",
+          "url": "https://pytest-html.readthedocs.io/",
+          "type": "tool"
+        }
+      ]
+    },
+    {
+      "id": "qa-automation-framework",
+      "title": "Test Automation Framework",
+      "icon": "🏗️",
+      "stage": 3,
+      "level": "advanced",
+      "order": 13,
+      "description": "Design and build scalable, maintainable test automation frameworks.",
+      "unlocks": [
+        "qa-bdd"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Pytest Documentation",
+          "url": "https://docs.pytest.org/",
+          "type": "docs"
+        },
+        {
+          "title": "Test Automation Architecture",
+          "url": "https://martinfowler.com/articles/practical-test-pyramid.html",
+          "type": "docs"
+        },
+        {
+          "title": "Page Object Model",
+          "url": "https://www.selenium.dev/documentation/test_practices/encouraged/page_object_models/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "qa-cicd-testing",
+      "title": "CI/CD Integration for Tests",
+      "icon": "🔄",
+      "stage": 3,
+      "level": "advanced",
+      "order": 14,
+      "description": "Run automated tests in CI/CD: GitHub Actions, Jenkins, GitLab CI.",
+      "unlocks": [
+        "qa-test-reporting"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Testing in GitHub Actions",
+          "url": "https://docs.github.com/en/actions/quickstart",
+          "type": "docs"
+        },
+        {
+          "title": "CI/CD Testing Best Practices",
+          "url": "https://www.atlassian.com/continuous-delivery/software-testing",
+          "type": "docs"
+        },
+        {
+          "title": "Parallel Test Execution",
+          "url": "https://docs.pytest.org/en/stable/how-to/parallel.html",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "qa-performance-testing",
+      "title": "Performance Testing",
+      "icon": "⚡",
+      "stage": 3,
+      "level": "advanced",
+      "order": 15,
+      "description": "Measure application performance with JMeter, k6, and Gatling.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "JMeter Documentation",
+          "url": "https://jmeter.apache.org/usermanual/index.html",
+          "type": "docs"
+        },
+        {
+          "title": "k6 — Grafana",
+          "url": "https://k6.io/",
+          "type": "tool"
+        },
+        {
+          "title": "Gatling",
+          "url": "https://gatling.io/",
+          "type": "tool"
+        },
+        {
+          "title": "k6 Tutorial — freeCodeCamp",
+          "url": "https://www.freecodecamp.org/news/k6-load-testing-tutorial/",
+          "type": "video"
+        }
+      ]
+    },
+    {
+      "id": "qa-security-testing",
+      "title": "Security Testing Basics",
+      "icon": "🔒",
+      "stage": 3,
+      "level": "advanced",
+      "order": 16,
+      "description": "Basic security testing: OWASP Top 10, input validation, auth testing.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "OWASP Testing Guide",
+          "url": "https://owasp.org/www-project-web-security-testing-guide/",
+          "type": "docs"
+        },
+        {
+          "title": "PortSwigger Web Security Academy",
+          "url": "https://portswigger.net/web-security",
+          "type": "course"
+        },
+        {
+          "title": "Burp Suite Community",
+          "url": "https://portswigger.net/burp",
+          "type": "tool"
+        }
+      ]
+    },
+    {
+      "id": "qa-mobile-testing-basics",
+      "title": "Mobile Testing Fundamentals",
+      "icon": "📲",
+      "stage": 3,
+      "level": "advanced",
+      "order": 17,
+      "description": "Mobile-specific testing: gestures, orientations, permissions, interrupts.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Mobile Testing Guide",
+          "url": "https://www.guru99.com/mobile-testing.html",
+          "type": "docs"
+        },
+        {
+          "title": "Android Testing Guide",
+          "url": "https://developer.android.com/training/testing",
+          "type": "docs"
+        },
+        {
+          "title": "iOS Testing — Apple",
+          "url": "https://developer.apple.com/documentation/xcode",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "qa-quality-metrics",
+      "title": "Quality Metrics & KPIs",
+      "icon": "📈",
+      "stage": 3,
+      "level": "advanced",
+      "order": 18,
+      "description": "Track test coverage, defect density, pass rates, and release quality.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Software Quality Metrics",
+          "url": "https://www.guru99.com/software-quality-metrics.html",
+          "type": "docs"
+        },
+        {
+          "title": "Code Coverage Guide",
+          "url": "https://docs.pytest.org/en/stable/how-to/usage.html#measure-coverage",
+          "type": "docs"
+        },
+        {
+          "title": "SonarQube",
+          "url": "https://www.sonarqube.org/",
+          "type": "tool"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{% extends "admin/layout.html" %}
+{% block title %}Admin · Backup{% endblock %}
+{% block ahead %}Backup{% endblock %}
+{% block admin %}
+<div class="card"><h3>Download all data</h3>
+<p class="muted">One JSON file with everything below. Password hashes are left out for safety. Keep this file private.</p>
+<a class="btn" href="{{ url_for('admin_backup_json') }}">💾 Download backup (.json)</a></div>
+<div class="card"><h3>What is inside</h3><div class="table-wrap"><table>
+{% for name, n in counts.items() %}<tr><td>{{ name }}</td><td>{{ n }} records</td></tr>{% endfor %}</table></div></div>
+<div class="card"><h3>Local database file</h3><p class="muted">If you use the local file database, you can also copy <code>data/local_db.json</code> to a safe place. That is a full copy including logins.</p></div>
+{% endblock %}

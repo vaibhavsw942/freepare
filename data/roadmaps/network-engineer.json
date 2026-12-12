@@ -1,0 +1,275 @@
+{
+ "role": "Network Engineer",
+ "slug": "network-engineer",
+ "category": "Testing & Operations",
+ "source": "Written by us (own words).",
+ "stages": [
+  {
+   "number": 1,
+   "name": "Stage 1: Fundamentals",
+   "level": "fundamentals"
+  },
+  {
+   "number": 2,
+   "name": "Stage 2: Core Skills",
+   "level": "intermediate"
+  },
+  {
+   "number": 3,
+   "name": "Stage 3: Advanced and Job-ready",
+   "level": "advanced"
+  }
+ ],
+ "topics": [
+  {
+   "id": "ne-osi",
+   "title": "Networking Basics: OSI and TCP/IP",
+   "icon": "🌐",
+   "stage": 1,
+   "level": "fundamentals",
+   "order": 1,
+   "description": "The layers of the OSI and TCP/IP models and what each does.",
+   "unlocks": [
+    "ne-subnetting"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "ne-subnetting",
+   "title": "IP Addressing and Subnetting",
+   "icon": "🔢",
+   "stage": 1,
+   "level": "fundamentals",
+   "order": 2,
+   "description": "IPv4, IPv6, subnet masks and CIDR.",
+   "unlocks": [
+    "ne-switching"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "ne-switching",
+   "title": "Ethernet, Switching and VLANs",
+   "icon": "🔌",
+   "stage": 1,
+   "level": "fundamentals",
+   "order": 3,
+   "description": "How switches forward frames and how VLANs separate networks.",
+   "unlocks": [
+    "ne-routing"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "ne-routing",
+   "title": "Routing Basics",
+   "icon": "🧭",
+   "stage": 1,
+   "level": "fundamentals",
+   "order": 4,
+   "description": "Routers, routing tables, static and default routes.",
+   "unlocks": [
+    "ne-dns"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "ne-dns",
+   "title": "DNS, DHCP and Common Protocols",
+   "icon": "📡",
+   "stage": 1,
+   "level": "fundamentals",
+   "order": 5,
+   "description": "How DNS, DHCP, HTTP, SSH and others work.",
+   "unlocks": [
+    "ne-tools"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "ne-tools",
+   "title": "Network Tools: ping, traceroute, nslookup",
+   "icon": "🧰",
+   "stage": 1,
+   "level": "fundamentals",
+   "order": 6,
+   "description": "Basic commands to test and diagnose a network.",
+   "unlocks": [
+    "ne-dynrouting"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "ne-dynrouting",
+   "title": "Routing Protocols: OSPF and BGP",
+   "icon": "🔀",
+   "stage": 2,
+   "level": "intermediate",
+   "order": 7,
+   "description": "Dynamic routing inside and between networks.",
+   "unlocks": [
+    "ne-cli"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "ne-cli",
+   "title": "Configuring Network Devices (Cisco CLI)",
+   "icon": "⌨️",
+   "stage": 2,
+   "level": "intermediate",
+   "order": 8,
+   "description": "Configure routers and switches through the command line.",
+   "unlocks": [
+    "ne-firewalls"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "ne-firewalls",
+   "title": "Firewalls and ACLs",
+   "icon": "🧱",
+   "stage": 2,
+   "level": "intermediate",
+   "order": 9,
+   "description": "Allow and block traffic with rules.",
+   "unlocks": [
+    "ne-nat-vpn"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "ne-nat-vpn",
+   "title": "NAT and VPNs",
+   "icon": "🕳️",
+   "stage": 2,
+   "level": "intermediate",
+   "order": 10,
+   "description": "Share addresses with NAT and connect sites securely with VPNs.",
+   "unlocks": [
+    "ne-wireless"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "ne-wireless",
+   "title": "Wireless Networking",
+   "icon": "📶",
+   "stage": 2,
+   "level": "intermediate",
+   "order": 11,
+   "description": "Wi-Fi standards, channels, security and planning coverage.",
+   "unlocks": [
+    "ne-monitoring"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "ne-monitoring",
+   "title": "Network Monitoring: SNMP and Wireshark",
+   "icon": "🔍",
+   "stage": 2,
+   "level": "intermediate",
+   "order": 12,
+   "description": "Watch network health and inspect packets.",
+   "unlocks": [
+    "ne-netsecurity"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "ne-netsecurity",
+   "title": "Network Security",
+   "icon": "🔐",
+   "stage": 3,
+   "level": "advanced",
+   "order": 13,
+   "description": "Common attacks, segmentation, IDS/IPS and hardening.",
+   "unlocks": [
+    "ne-automation"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "ne-automation",
+   "title": "Network Automation: Python and Ansible",
+   "icon": "🤖",
+   "stage": 3,
+   "level": "advanced",
+   "order": 14,
+   "description": "Automate configuration and checks across many devices.",
+   "unlocks": [
+    "ne-cloudnet"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "ne-cloudnet",
+   "title": "Cloud Networking",
+   "icon": "☁️",
+   "stage": 3,
+   "level": "advanced",
+   "order": 15,
+   "description": "VPCs, subnets, gateways and hybrid connectivity.",
+   "unlocks": [
+    "ne-troubleshooting"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "ne-troubleshooting",
+   "title": "Troubleshooting Methodology",
+   "icon": "🛠️",
+   "stage": 3,
+   "level": "advanced",
+   "order": 16,
+   "description": "A step-by-step way to find and fix network faults.",
+   "unlocks": [
+    "ne-ccna"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "ne-ccna",
+   "title": "CCNA Preparation",
+   "icon": "📘",
+   "stage": 3,
+   "level": "advanced",
+   "order": 17,
+   "description": "Cover the CCNA topics and practise labs.",
+   "unlocks": [
+    "ne-interview"
+   ],
+   "videos": [],
+   "reference_links": []
+  },
+  {
+   "id": "ne-interview",
+   "title": "Network Design and Interview Prep",
+   "icon": "🎯",
+   "stage": 3,
+   "level": "advanced",
+   "order": 18,
+   "description": "Design small and medium networks and prepare for interviews.",
+   "unlocks": [],
+   "videos": [],
+   "reference_links": []
+  }
+ ]
+}

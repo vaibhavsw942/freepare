@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Choose your job role</h1>
+{% for cat, rs in cats.items() %}
+<h3 class="muted" style="margin-top:1.2rem">{{ cat }}</h3>
+<div class="grid">
+{% for r in rs %}
+  <div class="card">
+    <h3>{{ r.name }}</h3>
+    {% if r.ready %}
+      <form method="post" action="{{ url_for('select_role', slug=r.slug) }}"><input type="hidden" name="_csrf" value="{{ csrf_token }}">
+        <button class="btn small">{{ 'Continue' if me.role == r.slug else 'Select' }}</button></form>
+    {% else %}<span class="pill">Coming soon</span>{% endif %}
+  </div>
+{% endfor %}
+</div>
+{% endfor %}
+{% endblock %}

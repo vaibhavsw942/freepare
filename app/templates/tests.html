@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Mock tests</h1>
+<p class="muted">{{ total }} questions in your role's bank.</p>
+{% macro start(kind, label, topic=None, pack=None) %}
+<form method="post" action="{{ url_for('start_test') }}" style="display:inline"><input type="hidden" name="_csrf" value="{{ csrf_token }}">
+<input type="hidden" name="kind" value="{{ kind }}">{% if topic %}<input type="hidden" name="topic_id" value="{{ topic }}">{% endif %}{% if pack %}<input type="hidden" name="pack" value="{{ pack }}">{% endif %}
+<button class="btn small">{{ label }}</button></form>
+{% endmacro %}
+<div class="grid">
+  <div class="card"><h3>⚡ Quick Test</h3><p class="muted">10 random questions · ⏱️ 10 min.</p>{{ start('quick', 'Start') }}</div>
+  <div class="card"><h3>🏆 Full Mock</h3><p class="muted">Packs of up to {{ full_size }} questions · ⏱️ 1 min per question.</p>
+    {% for p in range(1, packs + 1) %}{{ start('full', 'Pack ' ~ p, pack=p) }} {% else %}<span class="muted">No questions yet</span>{% endfor %}</div>
+</div>
+<h2 style="margin-top:1.5rem">Topic-wise</h2>
+<div class="card"><table>
+{% for t in topics %}<tr><td>{{ t.icon }} {{ t.title }}</td><td class="muted">{{ t.count }} q</td><td>{% if t.count %}{{ start('topic', 'Start', topic=t.id) }}{% endif %}</td></tr>{% endfor %}
+</table></div>
+{% if recent %}<h2>Recent</h2><div class="card"><table>
+{% for a in recent %}<tr><td>{{ a.label }}</td><td>{{ a.correct }}/{{ a.total }} ({{ a.percent }}%)</td><td><a href="{{ url_for('result', aid=a._id) }}">Review</a></td></tr>{% endfor %}</table></div>{% endif %}
+{% endblock %}

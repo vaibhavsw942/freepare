@@ -1,0 +1,454 @@
+{
+  "role": "AI Engineer",
+  "slug": "ai-engineer",
+  "category": "Data & AI",
+  "source": "15 topics adapted from DevRoadmaps (ml-ai.json), MIT License; 3 topics written by us (origin: original). See THIRD_PARTY_NOTICES.md",
+  "stages": [
+    {
+      "number": 1,
+      "name": "Stage 1: Fundamentals",
+      "level": "fundamentals"
+    },
+    {
+      "number": 2,
+      "name": "Stage 2: Core Skills",
+      "level": "intermediate"
+    },
+    {
+      "number": 3,
+      "name": "Stage 3: Advanced and Job-ready",
+      "level": "advanced"
+    }
+  ],
+  "topics": [
+    {
+      "id": "ml-python",
+      "title": "Python for ML",
+      "icon": "🐍",
+      "stage": 1,
+      "level": "fundamentals",
+      "order": 1,
+      "description": "Python essentials for data science and ML.",
+      "unlocks": [
+        "ml-numpy"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Python Docs",
+          "url": "https://docs.python.org/3/",
+          "type": "docs"
+        },
+        {
+          "title": "freeCodeCamp Python",
+          "url": "https://www.freecodecamp.org/learn/scientific-computing-with-python/",
+          "type": "docs"
+        }
+      ],
+      "origin": "devroadmaps"
+    },
+    {
+      "id": "ml-numpy",
+      "title": "NumPy",
+      "icon": "🔢",
+      "stage": 1,
+      "level": "fundamentals",
+      "order": 2,
+      "description": "Numerical computing with arrays and linear algebra.",
+      "unlocks": [
+        "ml-pandas"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "NumPy Docs",
+          "url": "https://numpy.org/doc/stable/",
+          "type": "docs"
+        },
+        {
+          "title": "NumPy Tutorial",
+          "url": "https://www.youtube.com/watch?v=QUT1VHiLmmI",
+          "type": "docs"
+        }
+      ],
+      "origin": "devroadmaps"
+    },
+    {
+      "id": "ml-pandas",
+      "title": "Pandas",
+      "icon": "🐼",
+      "stage": 1,
+      "level": "fundamentals",
+      "order": 3,
+      "description": "Data manipulation and analysis with DataFrames.",
+      "unlocks": [
+        "ml-math"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Pandas Docs",
+          "url": "https://pandas.pydata.org/docs/",
+          "type": "docs"
+        },
+        {
+          "title": "Pandas Tutorial",
+          "url": "https://www.youtube.com/watch?v=vmEHCJofslg",
+          "type": "docs"
+        }
+      ],
+      "origin": "devroadmaps"
+    },
+    {
+      "id": "ml-math",
+      "title": "Math for ML",
+      "icon": "📐",
+      "stage": 1,
+      "level": "fundamentals",
+      "order": 4,
+      "description": "Linear algebra, calculus, statistics, and probability.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Khan Academy Linear Algebra",
+          "url": "https://www.khanacademy.org/math/linear-algebra",
+          "type": "docs"
+        },
+        {
+          "title": "3Blue1Brown Essence of Linear Algebra",
+          "url": "https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab",
+          "type": "docs"
+        },
+        {
+          "title": "Khan Academy Statistics",
+          "url": "https://www.khanacademy.org/math/statistics-probability",
+          "type": "docs"
+        }
+      ],
+      "origin": "devroadmaps"
+    },
+    {
+      "id": "ml-sklearn",
+      "title": "Scikit-learn",
+      "icon": "🧪",
+      "stage": 1,
+      "level": "fundamentals",
+      "order": 5,
+      "description": "Classic ML algorithms and pipelines.",
+      "unlocks": [
+        "ml-supervised"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Scikit-learn Docs",
+          "url": "https://scikit-learn.org/stable/",
+          "type": "docs"
+        },
+        {
+          "title": "Scikit-learn Tutorial",
+          "url": "https://scikit-learn.org/stable/tutorial/index.html",
+          "type": "docs"
+        }
+      ],
+      "origin": "devroadmaps"
+    },
+    {
+      "id": "ml-supervised",
+      "title": "Supervised Learning",
+      "icon": "📋",
+      "stage": 1,
+      "level": "fundamentals",
+      "order": 6,
+      "description": "Regression, classification, and evaluation metrics.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Scikit-learn Supervised",
+          "url": "https://scikit-learn.org/stable/supervised_learning.html",
+          "type": "docs"
+        },
+        {
+          "title": "Kaggle ML Course",
+          "url": "https://www.kaggle.com/learn/intro-to-machine-learning",
+          "type": "docs"
+        }
+      ],
+      "origin": "devroadmaps"
+    },
+    {
+      "id": "ml-deep-learning",
+      "title": "Deep Learning Basics",
+      "icon": "🧠",
+      "stage": 2,
+      "level": "intermediate",
+      "order": 7,
+      "description": "Neural networks, activation functions, and backpropagation.",
+      "unlocks": [
+        "ml-pytorch"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "3Blue1Brown Neural Networks",
+          "url": "https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi",
+          "type": "docs"
+        },
+        {
+          "title": "Deep Learning AI Course",
+          "url": "https://www.deeplearning.ai/courses/deep-learning-specialization/",
+          "type": "docs"
+        }
+      ],
+      "origin": "devroadmaps"
+    },
+    {
+      "id": "ml-pytorch",
+      "title": "PyTorch",
+      "icon": "🔥",
+      "stage": 2,
+      "level": "intermediate",
+      "order": 8,
+      "description": "Dynamic computation graphs and GPU acceleration.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "PyTorch Docs",
+          "url": "https://pytorch.org/docs/",
+          "type": "docs"
+        },
+        {
+          "title": "PyTorch Tutorials",
+          "url": "https://pytorch.org/tutorials/",
+          "type": "docs"
+        },
+        {
+          "title": "PyTorch Crash Course",
+          "url": "https://www.youtube.com/watch?v=V_xro1bcAuA",
+          "type": "docs"
+        }
+      ],
+      "origin": "devroadmaps"
+    },
+    {
+      "id": "ml-transformers",
+      "title": "Transformers",
+      "icon": "🤖",
+      "stage": 2,
+      "level": "intermediate",
+      "order": 9,
+      "description": "Attention mechanism and transformer architecture.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "The Illustrated Transformer",
+          "url": "https://jalammar.github.io/illustrated-transformer/",
+          "type": "docs"
+        },
+        {
+          "title": "Hugging Face Course",
+          "url": "https://huggingface.co/learn/nlp-course",
+          "type": "docs"
+        }
+      ],
+      "origin": "devroadmaps"
+    },
+    {
+      "id": "ml-hf",
+      "title": "Hugging Face",
+      "icon": "🤗",
+      "stage": 2,
+      "level": "intermediate",
+      "order": 10,
+      "description": "Pre-trained models and NLP libraries.",
+      "unlocks": [
+        "ml-llms"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Hugging Face Docs",
+          "url": "https://huggingface.co/docs",
+          "type": "docs"
+        },
+        {
+          "title": "Hugging Face Course",
+          "url": "https://huggingface.co/learn/nlp-course",
+          "type": "docs"
+        }
+      ],
+      "origin": "devroadmaps"
+    },
+    {
+      "id": "ml-llms",
+      "title": "Large Language Models",
+      "icon": "📝",
+      "stage": 2,
+      "level": "intermediate",
+      "order": 11,
+      "description": "LLMs, fine-tuning, and prompt engineering.",
+      "unlocks": [
+        "ml-rag"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "OpenAI API Docs",
+          "url": "https://platform.openai.com/docs",
+          "type": "docs"
+        },
+        {
+          "title": "Prompt Engineering Guide",
+          "url": "https://www.promptingguide.ai/",
+          "type": "docs"
+        }
+      ],
+      "origin": "devroadmaps"
+    },
+    {
+      "id": "ai-prompt-engineering",
+      "title": "Prompt Engineering",
+      "icon": "💬",
+      "stage": 2,
+      "level": "intermediate",
+      "order": 12,
+      "description": "Writing clear instructions for language models: roles, examples, structured output and step-by-step reasoning, and testing prompts so results stay consistent.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [],
+      "origin": "original"
+    },
+    {
+      "id": "ml-rag",
+      "title": "RAG Systems",
+      "icon": "📚",
+      "stage": 3,
+      "level": "advanced",
+      "order": 13,
+      "description": "Retrieval Augmented Generation with vector databases.",
+      "unlocks": [
+        "ml-vectordb"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "LangChain Docs",
+          "url": "https://docs.langchain.com/",
+          "type": "docs"
+        },
+        {
+          "title": "Pinecone Docs",
+          "url": "https://docs.pinecone.io/",
+          "type": "docs"
+        }
+      ],
+      "origin": "devroadmaps"
+    },
+    {
+      "id": "ml-vectordb",
+      "title": "Vector Databases",
+      "icon": "🗄️",
+      "stage": 3,
+      "level": "advanced",
+      "order": 14,
+      "description": "Pinecone, Chroma, Weaviate for embeddings.",
+      "unlocks": [
+        "ml-ethics"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Pinecone Docs",
+          "url": "https://docs.pinecone.io/",
+          "type": "docs"
+        },
+        {
+          "title": "Chroma DB",
+          "url": "https://www.trychroma.com/",
+          "type": "docs"
+        }
+      ],
+      "origin": "devroadmaps"
+    },
+    {
+      "id": "ai-agents",
+      "title": "AI Agents and Tool Use",
+      "icon": "🤖",
+      "stage": 3,
+      "level": "advanced",
+      "order": 15,
+      "description": "Building programs where a language model plans steps, calls tools and functions, and uses the results, including when to keep a human in the loop.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [],
+      "origin": "original"
+    },
+    {
+      "id": "ai-llm-evaluation",
+      "title": "LLM Evaluation",
+      "icon": "📏",
+      "stage": 3,
+      "level": "advanced",
+      "order": 16,
+      "description": "Measuring whether an LLM app works: test sets, automated and human checks, and regression tests when prompts or models change.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [],
+      "origin": "original"
+    },
+    {
+      "id": "ml-deployment",
+      "title": "Model Deployment",
+      "icon": "🚀",
+      "stage": 3,
+      "level": "advanced",
+      "order": 17,
+      "description": "Serving models with FastAPI, Docker, and cloud.",
+      "unlocks": [
+        "ml-hf"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "TF Serving",
+          "url": "https://www.tensorflow.org/tfx/guide/serving",
+          "type": "docs"
+        },
+        {
+          "title": "FastAPI ML",
+          "url": "https://fastapi.tiangolo.com/",
+          "type": "docs"
+        }
+      ],
+      "origin": "devroadmaps"
+    },
+    {
+      "id": "ml-ethics",
+      "title": "AI Ethics",
+      "icon": "⚖️",
+      "stage": 3,
+      "level": "advanced",
+      "order": 18,
+      "description": "Bias, fairness, interpretability, and responsibility.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Google AI Ethics",
+          "url": "https://ai.google/responsibility/",
+          "type": "docs"
+        },
+        {
+          "title": "ML Fairness",
+          "url": "https://fairlearn.org/",
+          "type": "docs"
+        }
+      ],
+      "origin": "devroadmaps"
+    }
+  ]
+}

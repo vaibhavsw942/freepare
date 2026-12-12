@@ -1,0 +1,461 @@
+{
+  "role": "App Developer (Android/iOS)",
+  "slug": "app-developer",
+  "category": "Development",
+  "source": "Adapted from DevRoadmaps (mobile.json), MIT License. See THIRD_PARTY_NOTICES.md",
+  "stages": [
+    {
+      "number": 1,
+      "name": "Stage 1: Fundamentals",
+      "level": "fundamentals"
+    },
+    {
+      "number": 2,
+      "name": "Stage 2: Core Skills",
+      "level": "intermediate"
+    },
+    {
+      "number": 3,
+      "name": "Stage 3: Advanced and Job-ready",
+      "level": "advanced"
+    }
+  ],
+  "topics": [
+    {
+      "id": "mob-dart",
+      "title": "Dart Basics",
+      "icon": "🎯",
+      "stage": 1,
+      "level": "fundamentals",
+      "order": 1,
+      "description": "Dart language fundamentals for Flutter.",
+      "unlocks": [
+        "mob-flutter"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Dart Docs",
+          "url": "https://dart.dev/guides",
+          "type": "docs"
+        },
+        {
+          "title": "Dart Tutorial",
+          "url": "https://dart.dev/language/tour",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "mob-flutter",
+      "title": "Flutter Fundamentals",
+      "icon": "💙",
+      "stage": 1,
+      "level": "fundamentals",
+      "order": 2,
+      "description": "Widgets, layouts, and navigation in Flutter.",
+      "unlocks": [
+        "mob-swift"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Flutter Docs",
+          "url": "https://docs.flutter.dev/",
+          "type": "docs"
+        },
+        {
+          "title": "Flutter Crash Course",
+          "url": "https://www.youtube.com/watch?v=VPvVD8t02U8",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "mob-kotlin",
+      "title": "Kotlin Basics",
+      "icon": "🟣",
+      "stage": 1,
+      "level": "fundamentals",
+      "order": 3,
+      "description": "Modern language for Android development.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Kotlin Docs",
+          "url": "https://kotlinlang.org/docs/home.html",
+          "type": "docs"
+        },
+        {
+          "title": "Kotlin Koans",
+          "url": "https://play.kotlinlang.org/koans/overview",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "mob-swift",
+      "title": "Swift Basics",
+      "icon": "🍎",
+      "stage": 1,
+      "level": "fundamentals",
+      "order": 4,
+      "description": "Swift language for iOS development.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Swift Docs",
+          "url": "https://docs.swift.org/",
+          "type": "docs"
+        },
+        {
+          "title": "Swift Playgrounds",
+          "url": "https://www.apple.com/swift/playgrounds/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "mob-navigation",
+      "title": "Navigation",
+      "icon": "🧭",
+      "stage": 1,
+      "level": "fundamentals",
+      "order": 5,
+      "description": "Screen navigation and deep linking.",
+      "unlocks": [
+        "mob-state"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Flutter Navigation",
+          "url": "https://docs.flutter.dev/ui/navigation",
+          "type": "docs"
+        },
+        {
+          "title": "React Navigation",
+          "url": "https://reactnavigation.org/docs/getting-started",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "mob-state",
+      "title": "State Management",
+      "icon": "🗄️",
+      "stage": 1,
+      "level": "fundamentals",
+      "order": 6,
+      "description": "Provider, Riverpod, Bloc, and Redux.",
+      "unlocks": [
+        "mob-rest"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Riverpod Docs",
+          "url": "https://riverpod.dev/",
+          "type": "docs"
+        },
+        {
+          "title": "Bloc Library",
+          "url": "https://bloclibrary.dev/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "mob-rest",
+      "title": "REST API Integration",
+      "icon": "🔗",
+      "stage": 2,
+      "level": "intermediate",
+      "order": 7,
+      "description": "HTTP requests and API consumption.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Retrofit Docs",
+          "url": "https://square.github.io/retrofit/",
+          "type": "docs"
+        },
+        {
+          "title": "Dio Package",
+          "url": "https://pub.dev/packages/dio",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "mob-storage",
+      "title": "Local Storage",
+      "icon": "💾",
+      "stage": 2,
+      "level": "intermediate",
+      "order": 8,
+      "description": "SharedPreferences, SQLite, and Hive.",
+      "unlocks": [
+        "mob-push"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Shared Preferences",
+          "url": "https://developer.android.com/training/data-storage/shared-preferences",
+          "type": "docs"
+        },
+        {
+          "title": "sqflite",
+          "url": "https://pub.dev/packages/sqflite",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "mob-firebase",
+      "title": "Firebase",
+      "icon": "🔥",
+      "stage": 2,
+      "level": "intermediate",
+      "order": 9,
+      "description": "Auth, Firestore, Storage, and Analytics.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Firebase Docs",
+          "url": "https://firebase.google.com/docs",
+          "type": "docs"
+        },
+        {
+          "title": "FlutterFire",
+          "url": "https://firebase.flutter.dev/docs/overview",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "mob-push",
+      "title": "Push Notifications",
+      "icon": "🔔",
+      "stage": 2,
+      "level": "intermediate",
+      "order": 10,
+      "description": "Firebase Cloud Messaging and APNs.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "FCM Docs",
+          "url": "https://firebase.google.com/docs/cloud-messaging",
+          "type": "docs"
+        },
+        {
+          "title": "OneSignal Docs",
+          "url": "https://documentation.onesignal.com/docs",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "mob-camera",
+      "title": "Camera & Gallery",
+      "icon": "📷",
+      "stage": 2,
+      "level": "intermediate",
+      "order": 11,
+      "description": "Image capture and gallery integration.",
+      "unlocks": [
+        "mob-maps"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Camera Plugin",
+          "url": "https://pub.dev/packages/camera",
+          "type": "docs"
+        },
+        {
+          "title": "image_picker",
+          "url": "https://pub.dev/packages/image_picker",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "mob-maps",
+      "title": "Maps & Location",
+      "icon": "🗺️",
+      "stage": 2,
+      "level": "intermediate",
+      "order": 12,
+      "description": "Google Maps and geolocation.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Google Maps Flutter",
+          "url": "https://pub.dev/packages/google_maps_flutter",
+          "type": "docs"
+        },
+        {
+          "title": "MapKit Docs",
+          "url": "https://developer.apple.com/documentation/mapkit",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "mob-testing-mobile",
+      "title": "Mobile Testing",
+      "icon": "🧪",
+      "stage": 3,
+      "level": "advanced",
+      "order": 13,
+      "description": "Unit, widget, and integration testing.",
+      "unlocks": [
+        "mob-cicd-mobile"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Flutter Testing",
+          "url": "https://docs.flutter.dev/testing",
+          "type": "docs"
+        },
+        {
+          "title": "Detox Docs",
+          "url": "https://wix.github.io/Detox/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "mob-perf-mobile",
+      "title": "Performance",
+      "icon": "⚡",
+      "stage": 3,
+      "level": "advanced",
+      "order": 14,
+      "description": "Profiling, optimization, and smooth animations.",
+      "unlocks": [
+        "mob-security-mobile"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Flutter Performance",
+          "url": "https://docs.flutter.dev/perf",
+          "type": "docs"
+        },
+        {
+          "title": "Android Profiler",
+          "url": "https://developer.android.com/studio/profile",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "mob-security-mobile",
+      "title": "Mobile Security",
+      "icon": "🔒",
+      "stage": 3,
+      "level": "advanced",
+      "order": 15,
+      "description": "App security, code obfuscation, and SSL pinning.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "OWASP Mobile",
+          "url": "https://owasp.org/www-project-mobile-security-testing-guide/",
+          "type": "docs"
+        },
+        {
+          "title": "Flutter Security",
+          "url": "https://docs.flutter.dev/security",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "mob-cicd-mobile",
+      "title": "CI/CD for Mobile",
+      "icon": "🔄",
+      "stage": 3,
+      "level": "advanced",
+      "order": 16,
+      "description": "Fastlane, GitHub Actions, and app distribution.",
+      "unlocks": [
+        "mob-appstore"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Fastlane Docs",
+          "url": "https://docs.fastlane.tools/",
+          "type": "docs"
+        },
+        {
+          "title": "GitHub Actions Mobile",
+          "url": "https://docs.github.com/en/actions",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "mob-playstore",
+      "title": "Play Store Publishing",
+      "icon": "🤖",
+      "stage": 3,
+      "level": "advanced",
+      "order": 17,
+      "description": "Google Play Store submission.",
+      "unlocks": [
+        "mob-perf-mobile"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Play Console",
+          "url": "https://play.google.com/console",
+          "type": "docs"
+        },
+        {
+          "title": "Play Store Guidelines",
+          "url": "https://play.google.com/console/about/developer-content-policies/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "mob-appstore",
+      "title": "App Store Publishing",
+      "icon": "🍎",
+      "stage": 3,
+      "level": "advanced",
+      "order": 18,
+      "description": "iOS App Store submission and review.",
+      "unlocks": [
+        "mob-playstore"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "App Store Guidelines",
+          "url": "https://developer.apple.com/app-store/review/guidelines/",
+          "type": "docs"
+        },
+        {
+          "title": "App Store Connect",
+          "url": "https://appstoreconnect.apple.com/",
+          "type": "docs"
+        }
+      ]
+    }
+  ]
+}

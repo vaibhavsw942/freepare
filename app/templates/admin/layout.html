@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block mainclass %}wide{% endblock %}
+{% block body %}
+{% set ep = request.endpoint or '' %}
+<div class="admin">
+  <aside class="side">
+    <div class="side-title">Admin panel</div>
+    <a class="{{ 'on' if ep == 'admin' }}" href="{{ url_for('admin') }}"><i>📊</i><span>Overview</span></a>
+    <a class="{{ 'on' if ep in ('admin_users',) }}" href="{{ url_for('admin_users') }}"><i>👥</i><span>Users</span></a>
+    <a class="{{ 'on' if ep == 'admin_content' }}" href="{{ url_for('admin_content') }}"><i>🎬</i><span>Content</span></a>
+    <a class="{{ 'on' if ep in ('admin_questions','admin_question_edit') }}" href="{{ url_for('admin_questions') }}"><i>❓</i><span>Questions</span></a>
+    <a class="{{ 'on' if ep == 'admin_reports' }}" href="{{ url_for('admin_reports') }}"><i>🚩</i><span>Reports</span>{% if open_reports %}<b class="dot">{{ open_reports }}</b>{% endif %}</a>
+    <a class="{{ 'on' if ep == 'admin_ats' }}" href="{{ url_for('admin_ats') }}"><i>🎯</i><span>ATS data</span></a>
+    {% if me.is_owner %}<a class="{{ 'on' if ep == 'admin_backup' }}" href="{{ url_for('admin_backup') }}"><i>💾</i><span>Backup</span></a>{% endif %}
+  </aside>
+  <section class="admin-main">
+    <header class="page-head"><h1>{% block ahead %}{% endblock %}</h1><div>{% block aactions %}{% endblock %}</div></header>
+    {% block admin %}{% endblock %}
+  </section>
+</div>
+{% endblock %}

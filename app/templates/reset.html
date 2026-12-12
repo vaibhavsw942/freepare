@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Verify OTP{% endblock %}
+{% block body %}
+<div class="card" style="max-width:420px;margin:2rem auto">
+  <h2>Enter OTP</h2>
+  <p class="muted">OTP sent to <strong>{{ email }}</strong>. Valid for 10 minutes.</p>
+  <form method="post"><input type="hidden" name="_csrf" value="{{ csrf_token }}">
+    <label>6-digit OTP</label><input name="otp" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required autofocus>
+    <button class="btn" style="width:100%">Verify OTP</button>
+  </form>
+  <p class="muted"><a href="{{ url_for('forgot') }}">Send a new OTP</a></p>
+</div>
+{% endblock %}

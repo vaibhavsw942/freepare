@@ -1,0 +1,29 @@
+{% extends "admin/layout.html" %}
+{% from "admin/_pager.html" import pager %}
+{% block title %}Admin · Questions{% endblock %}
+{% block ahead %}Questions <span class="muted">({{ bank }} total)</span>{% endblock %}
+{% block aactions %}<a class="btn small" href="{{ url_for('admin_question_edit') }}">+ Add question</a>{% endblock %}
+{% block admin %}
+<div class="card"><form method="get" class="filters">
+  <select name="role" onchange="this.form.topic.value='';this.form.submit()"><option value="">All roles</option>{% for r in roles %}<option value="{{ r.slug }}" {{ 'selected' if r.slug == role }}>{{ r.name }}</option>{% endfor %}</select>
+  <select name="topic" onchange="this.form.submit()"><option value="">All topics</option>{% for t in topics %}<option value="{{ t.id }}" {{ 'selected' if t.id == topic }}>{{ t.title }}</option>{% endfor %}</select>
+  <select name="flag" onchange="this.form.submit()"><option value="">All questions</option><option value="reported" {{ 'selected' if flag == 'reported' }}>🚩 Reported</option><option value="hard" {{ 'selected' if flag == 'hard' }}>🔥 Hard (under 50%)</option></select>
+  <input name="q" value="{{ q }}" placeholder="Search text"><button class="btn small">Filter</button>
+</form></div>
+<div class="card"><div class="muted" style="margin-bottom:.5rem">{{ total }} matching</div>
+<div class="table-wrap"><table>
+<tr><th>Question</th><th>Role / topic</th><th>Accuracy</th><th></th></tr>
+{% for x in rows %}<tr>
+<td>{{ x.question[:110] }}{% if x.reports %} <span class="pill bad">🚩 {{ x.reports }}</span>{% endif %}</td>
+<td><div>{{ nm.get(x.role, x.role) }}</div><div class="muted">{{ x.topic_id }}</div></td>
+<td>{% if x.acc is none %}<span class="muted">—</span>{% else %}<span class="pill {{ 'bad' if x.acc < 50 else 'ok' }}">{{ x.acc }}%</span> <span class="muted">({{ x.tries }})</span>{% endif %}</td>
+<td class="acts"><a class="btn ghost small" href="{{ url_for('admin_question_edit', qid=x._id) }}">Edit</a>
+<form method="post" action="{{ url_for('admin_question_delete', qid=x._id) }}"><input type="hidden" name="_csrf" value="{{ csrf_token }}"><button class="btn ghost danger small" onclick="return confirm('Delete this question?')">Delete</button></form></td></tr>
+{% else %}<tr><td colspan="4" class="muted">No questions match.</td></tr>{% endfor %}
+</table></div>{{ pager(page, pages) }}</div>
+<div class="card"><h3>Upload questions (CSV)</h3>
+<p class="muted">Columns: <code>{{ columns|join(', ') }}</code>. <code>correct</code> is A, B, C or D. All rows are checked first; if one is wrong nothing is saved.</p>
+<form method="post" action="{{ url_for('admin_question_upload') }}" enctype="multipart/form-data" class="inline-form"><input type="hidden" name="_csrf" value="{{ csrf_token }}">
+<input type="file" name="file" accept=".csv" required><button class="btn small">Upload</button>
+<a class="btn ghost small" href="{{ url_for('admin_sample') }}">⬇ Download sample CSV</a></form></div>
+{% endblock %}

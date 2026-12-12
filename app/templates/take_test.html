@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}{{ a.label }}{% endblock %}
+{% block body %}
+{% if left is not none %}<div id="timerbar" class="timerbar"><span>⏱️ Time left</span><b id="timer">--:--</b></div>{% endif %}
+<h1>{{ a.label }}</h1>
+<form id="testform" method="post" action="{{ url_for('submit_test', aid=a._id) }}"><input type="hidden" name="_csrf" value="{{ csrf_token }}">
+{% for it in items %}
+  <div class="card"><strong>{{ loop.index }}. {{ it.question }}</strong>
+  {% for o in it.options %}<label class="opt"><input type="radio" name="q_{{ it.qid }}" value="{{ o.id }}"> {{ o.text }}</label>{% endfor %}</div>
+{% endfor %}
+<button class="btn" id="submitBtn" type="submit">Submit</button>
+</form>
+<script>
+(function(){
+  var form=document.getElementById('testform'), key='ztq_{{ a._id }}', submitting=false;
+  // keep answers if the page is refreshed
+  try{var d=JSON.parse(localStorage.getItem(key)||'{}');
+    Object.keys(d).forEach(function(n){var r=form.querySelector('input[name="'+n+'"][value="'+d[n]+'"]'); if(r) r.checked=true;});}catch(e){}
+  form.addEventListener('change',function(e){try{var d=JSON.parse(localStorage.getItem(key)||'{}'); d[e.target.name]=e.target.value; localStorage.setItem(key,JSON.stringify(d));}catch(x){}});
+  form.addEventListener('submit',function(e){
+    if(!submitting && !confirm('Submit the test?')){e.preventDefault();return;}
+    try{localStorage.removeItem(key);}catch(x){}
+  });
+  {% if left is not none %}
+  var end=Date.now()+{{ left }}*1000, el=document.getElementById('timer'), bar=document.getElementById('timerbar');
+  function tick(){
+    var s=Math.max(0,Math.round((end-Date.now())/1000)), m=Math.floor(s/60), r=s%60;
+    el.textContent=(m<10?'0':'')+m+':'+(r<10?'0':'')+r;
+    if(s<=60) bar.classList.add('low');
+    if(s<=0){submitting=true; clearInterval(t); form.submit(); return;}
+  }
+  var t=setInterval(tick,500); tick();
+  {% endif %}
+})();
+</script>
+{% endblock %}

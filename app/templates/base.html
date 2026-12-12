@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}ZeroToHero Prep{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='brand/favicon-32.png') }}">
+<link rel="shortcut icon" href="{{ url_for('static', filename='favicon.ico') }}">
+<link rel="apple-touch-icon" href="{{ url_for('static', filename='brand/apple-touch-icon.png') }}">
+<meta name="theme-color" content="#5B4FE5">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script>try{var t=localStorage.getItem("z2h-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head><body>
+{% set ep = request.endpoint or '' %}
+<nav><div class="wrap navbar">
+  <a class="brand" href="/"><img class="logo" src="{{ url_for('static', filename='brand/logo-48.png') }}" alt="" width="32" height="32"> ZeroToHero<span class="brand-sub"> Prep</span></a>
+  {% if me %}
+  <div class="links">
+    {% if me.role %}
+    <a class="{{ 'on' if ep == 'dashboard' }}" href="{{ url_for('dashboard') }}"><i>🏠</i><span>Dashboard</span></a>
+    <a class="{{ 'on' if ep in ('roadmap','topic','complete') }}" href="{{ url_for('roadmap') }}"><i>🗺️</i><span>Roadmap</span></a>
+    <a class="{{ 'on' if ep in ('tests','take_test','result','start_test','submit_test') }}" href="{{ url_for('tests') }}"><i>📝</i><span>Mock Tests</span></a>
+    <a class="{{ 'on' if ep in ('ats_check','jd_match','interview') }}" href="{{ url_for('ats_check') }}"><i>🎯</i><span>Career</span></a>
+    {% endif %}
+    {% if me.is_admin %}<a class="{{ 'on' if ep == 'admin' }}" href="{{ url_for('admin') }}"><i>🛠️</i><span>Admin</span>{% if open_reports %}<b class="dot">{{ open_reports }}</b>{% endif %}</a>{% endif %}
+  </div>
+  <div class="right">
+    <span class="chip streak" title="Day streak">🔥 {{ me.streak or 0 }}</span>
+    <span class="chip xp" title="Total XP">⭐ {{ me.xp or 0 }}</span>
+    <button id="themeBtn" class="icon-btn" type="button" aria-label="Toggle dark mode" title="Light / dark mode"><span class="t-moon">🌙</span><span class="t-sun">☀️</span></button>
+    <details class="menu">
+      <summary aria-label="Account menu"><span class="avatar">{{ (me.name or '?')[0]|upper }}</span></summary>
+      <div class="dropdown">
+        <div class="who"><strong>{{ me.name }}</strong><span class="muted">{{ me.email }}</span></div>
+        <a href="{{ url_for('profile') }}">👤 My profile</a>
+        <a href="{{ url_for('roles') }}">🔄 Change role</a>
+        <a href="{{ url_for('feedback') }}">💬 Send feedback</a>
+        <form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="_csrf" value="{{ csrf_token }}"><button type="submit">🚪 Log out</button></form>
+      </div>
+    </details>
+  </div>
+  {% else %}
+  <div class="right">
+    <a href="{{ url_for('login') }}">Log in</a><a class="btn small" href="{{ url_for('register') }}">Sign up</a>
+    <button id="themeBtn" class="icon-btn" type="button" aria-label="Toggle dark mode" title="Light / dark mode"><span class="t-moon">🌙</span><span class="t-sun">☀️</span></button>
+  </div>
+  {% endif %}
+</div></nav>
+<main class="wrap {% block mainclass %}{% endblock %}">
+{% with msgs = get_flashed_messages(with_categories=true) %}{% for c, m in msgs %}<div class="flash {{ c }}">{{ m }}</div>{% endfor %}{% endwith %}
+{% block body %}{% endblock %}
+</main>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body></html>

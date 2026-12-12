@@ -1,0 +1,457 @@
+{
+  "role": "Cybersecurity Analyst",
+  "slug": "cybersecurity-analyst",
+  "category": "Security, Design & Others",
+  "source": "Adapted from DevRoadmaps (cybersecurity.json), MIT License. See THIRD_PARTY_NOTICES.md",
+  "stages": [
+    {
+      "number": 1,
+      "name": "Stage 1: Fundamentals",
+      "level": "fundamentals"
+    },
+    {
+      "number": 2,
+      "name": "Stage 2: Core Skills",
+      "level": "intermediate"
+    },
+    {
+      "number": 3,
+      "name": "Stage 3: Advanced and Job-ready",
+      "level": "advanced"
+    }
+  ],
+  "topics": [
+    {
+      "id": "sec-networking",
+      "title": "Networking Fundamentals",
+      "icon": "🌐",
+      "stage": 1,
+      "level": "fundamentals",
+      "order": 1,
+      "description": "TCP/IP, OSI model, DNS, and packet analysis.",
+      "unlocks": [
+        "sec-linux"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Computer Networking Course",
+          "url": "https://www.youtube.com/watch?v=IPvYjXCsTg8",
+          "type": "docs"
+        },
+        {
+          "title": "Network+ Guide",
+          "url": "https://www.professormesser.com/network-plus/n10-008/n10-008-video/sy0-701-802-comptia-network-/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "sec-linux",
+      "title": "Linux for Security",
+      "icon": "🐧",
+      "stage": 1,
+      "level": "fundamentals",
+      "order": 2,
+      "description": "Linux administration for security professionals.",
+      "unlocks": [
+        "sec-python"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Linux Journey",
+          "url": "https://linuxcommand.org/lc3_learning_the_shell.php",
+          "type": "docs"
+        },
+        {
+          "title": "OverTheWire",
+          "url": "https://overthewire.org/wargames/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "sec-python",
+      "title": "Python for Security",
+      "icon": "🐍",
+      "stage": 1,
+      "level": "fundamentals",
+      "order": 3,
+      "description": "Python scripting for security tools.",
+      "unlocks": [
+        "sec-web-fundamentals"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Python for Hackers",
+          "url": "https://www.youtube.com/watch?v=s_YfEh8SjuI",
+          "type": "docs"
+        },
+        {
+          "title": "Automate the Boring Stuff",
+          "url": "https://automatetheboringstuff.com/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "sec-web-fundamentals",
+      "title": "Web Fundamentals",
+      "icon": "🕸️",
+      "stage": 1,
+      "level": "fundamentals",
+      "order": 4,
+      "description": "HTTP, cookies, sessions, and web architecture.",
+      "unlocks": [
+        "sec-owasp"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "MDN HTTP",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP",
+          "type": "docs"
+        },
+        {
+          "title": "PortSwigger Web Security",
+          "url": "https://portswigger.net/web-security",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "sec-owasp",
+      "title": "OWASP Top 10",
+      "icon": "🛡️",
+      "stage": 1,
+      "level": "fundamentals",
+      "order": 5,
+      "description": "Top 10 web application security risks.",
+      "unlocks": [
+        "sec-sqli"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "OWASP Top 10",
+          "url": "https://owasp.org/www-project-top-ten/",
+          "type": "docs"
+        },
+        {
+          "title": "PortSwigger Top 10",
+          "url": "https://portswigger.net/web-security/learn",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "sec-crypto",
+      "title": "Cryptography",
+      "icon": "🔐",
+      "stage": 1,
+      "level": "fundamentals",
+      "order": 6,
+      "description": "Symmetric, asymmetric, hashing, and encryption.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Practical Cryptography",
+          "url": "https://www.youtube.com/watch?v=ZaHdrD0Ewsw",
+          "type": "docs"
+        },
+        {
+          "title": "Crypto 101",
+          "url": "https://www.crypto101.io/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "sec-sqli",
+      "title": "SQL Injection",
+      "icon": "💉",
+      "stage": 2,
+      "level": "intermediate",
+      "order": 7,
+      "description": "Exploiting and preventing SQL injection.",
+      "unlocks": [
+        "sec-xss"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "PortSwigger SQLi",
+          "url": "https://portswigger.net/web-security/sql-injection",
+          "type": "docs"
+        },
+        {
+          "title": "SQL Injection Guide",
+          "url": "https://owasp.org/www-community/attacks/SQL_Injection",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "sec-xss",
+      "title": "Cross-Site Scripting",
+      "icon": "📜",
+      "stage": 2,
+      "level": "intermediate",
+      "order": 8,
+      "description": "XSS types, exploitation, and prevention.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "PortSwigger XSS",
+          "url": "https://portswigger.net/web-security/cross-site-scripting",
+          "type": "docs"
+        },
+        {
+          "title": "XSS Cheatsheet",
+          "url": "https://portswigger.net/web-security/cross-site-scripting/cheat-sheet",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "sec-auth-attacks",
+      "title": "Authentication Attacks",
+      "icon": "🔓",
+      "stage": 2,
+      "level": "intermediate",
+      "order": 9,
+      "description": "Brute force, credential stuffing, and bypasses.",
+      "unlocks": [
+        "sec-crypto"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Auth Attacks Guide",
+          "url": "https://owasp.org/www-project-web-security-testing-guide/",
+          "type": "docs"
+        },
+        {
+          "title": "PortSwigger Auth",
+          "url": "https://portswigger.net/web-security/authentication",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "sec-nmap",
+      "title": "Nmap",
+      "icon": "🗺️",
+      "stage": 2,
+      "level": "intermediate",
+      "order": 10,
+      "description": "Network scanning and discovery.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Nmap Docs",
+          "url": "https://nmap.org/docs.html",
+          "type": "docs"
+        },
+        {
+          "title": "Nmap Book",
+          "url": "https://nmap.org/book/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "sec-threat-model",
+      "title": "Threat Modeling",
+      "icon": "🎯",
+      "stage": 2,
+      "level": "intermediate",
+      "order": 11,
+      "description": "STRIDE and risk assessment.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Threat Modeling",
+          "url": "https://owasp.org/www-community/Threat_Modeling",
+          "type": "docs"
+        },
+        {
+          "title": "STRIDE",
+          "url": "https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "sec-vuln-assess",
+      "title": "Vulnerability Assessment",
+      "icon": "📋",
+      "stage": 2,
+      "level": "intermediate",
+      "order": 12,
+      "description": "Scanning and CVEs.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Nessus",
+          "url": "https://docs.tenable.com/nessus/",
+          "type": "docs"
+        },
+        {
+          "title": "CVE",
+          "url": "https://cve.mitre.org/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "sec-pentest",
+      "title": "Penetration Testing",
+      "icon": "🎯",
+      "stage": 3,
+      "level": "advanced",
+      "order": 13,
+      "description": "Methodology, tools, and reporting.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Pentest Methodology",
+          "url": "https://www.hackerone.com/knowledge-center/what-is-penetration-testing",
+          "type": "docs"
+        },
+        {
+          "title": "Pentesting Checklist",
+          "url": "https://sushant747.gitbooks.io/total-osint-guide/content/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "sec-burp",
+      "title": "Burp Suite",
+      "icon": "🕷️",
+      "stage": 3,
+      "level": "advanced",
+      "order": 14,
+      "description": "Web application security testing.",
+      "unlocks": [
+        "sec-nmap"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Burp Suite Docs",
+          "url": "https://portswigger.net/burp/documentation",
+          "type": "docs"
+        },
+        {
+          "title": "Burp Suite Community",
+          "url": "https://portswigger.net/burp/communitydownload",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "sec-incident-response",
+      "title": "Incident Response",
+      "icon": "🚨",
+      "stage": 3,
+      "level": "advanced",
+      "order": 15,
+      "description": "Handling and responding to security incidents.",
+      "unlocks": [
+        "sec-siem"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "NIST IR Guide",
+          "url": "https://www.nist.gov/publications/guide-incident-handling",
+          "type": "docs"
+        },
+        {
+          "title": "SANS IR",
+          "url": "https://www.sans.org/white-papers/incident-handlers-handbook/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "sec-siem",
+      "title": "SIEM",
+      "icon": "📊",
+      "stage": 3,
+      "level": "advanced",
+      "order": 16,
+      "description": "Security information and event management.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Splunk Docs",
+          "url": "https://docs.splunk.com/",
+          "type": "docs"
+        },
+        {
+          "title": "Wazuh Docs",
+          "url": "https://documentation.wazuh.com/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "sec-wireshark",
+      "title": "Wireshark",
+      "icon": "🦈",
+      "stage": 3,
+      "level": "advanced",
+      "order": 17,
+      "description": "Network protocol analyzer.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Wireshark Docs",
+          "url": "https://www.wireshark.org/docs/",
+          "type": "docs"
+        },
+        {
+          "title": "Wireshark Tutorial",
+          "url": "https://www.wireshark.org/#learnWS",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "sec-cloud-sec",
+      "title": "Cloud Security",
+      "icon": "☁️",
+      "stage": 3,
+      "level": "advanced",
+      "order": 18,
+      "description": "AWS, Azure, GCP security configurations.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "AWS Security Docs",
+          "url": "https://docs.aws.amazon.com/security/",
+          "type": "docs"
+        },
+        {
+          "title": "CIS Benchmarks",
+          "url": "https://www.cisecurity.org/cis-benchmarks/",
+          "type": "docs"
+        }
+      ]
+    }
+  ]
+}

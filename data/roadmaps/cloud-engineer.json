@@ -1,0 +1,499 @@
+{
+  "role": "Cloud Engineer",
+  "slug": "cloud-engineer",
+  "category": "Testing & Operations",
+  "source": "Adapted from DevRoadmaps (cloud-architect.json), MIT License. See THIRD_PARTY_NOTICES.md",
+  "stages": [
+    {
+      "number": 1,
+      "name": "Stage 1: Fundamentals",
+      "level": "fundamentals"
+    },
+    {
+      "number": 2,
+      "name": "Stage 2: Core Skills",
+      "level": "intermediate"
+    },
+    {
+      "number": 3,
+      "name": "Stage 3: Advanced and Job-ready",
+      "level": "advanced"
+    }
+  ],
+  "topics": [
+    {
+      "id": "cloud-fundamentals",
+      "title": "Cloud Fundamentals",
+      "icon": "☁️",
+      "stage": 1,
+      "level": "fundamentals",
+      "order": 1,
+      "description": "Cloud computing basics, service models, deployment models, and shared responsibility.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "AWS Cloud Practitioner Essentials",
+          "url": "https://aws.amazon.com/training/digital/aws-cloud-practitioner-essentials/",
+          "type": "course"
+        },
+        {
+          "title": "NIST Cloud Computing",
+          "url": "https://csrc.nist.gov/pubs/final/nist.sp.800-145",
+          "type": "docs"
+        },
+        {
+          "title": "Cloud Computing Explained",
+          "url": "https://www.youtube.com/watch?v=M988_fsOSWo",
+          "type": "video"
+        }
+      ]
+    },
+    {
+      "id": "cloud-iaas-paas-saas",
+      "title": "IaaS / PaaS / SaaS",
+      "icon": "📊",
+      "stage": 1,
+      "level": "fundamentals",
+      "order": 2,
+      "description": "Understand Infrastructure, Platform, and Software as a Service models and when to use each.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "IaaS vs PaaS vs SaaS",
+          "url": "https://aws.amazon.com/what-is-cloud/iaas-paas-saas/",
+          "type": "docs"
+        },
+        {
+          "title": "Service Models Explained",
+          "url": "https://www.youtube.com/watch?v=uacZ5-80T_c",
+          "type": "video"
+        }
+      ]
+    },
+    {
+      "id": "cloud-aws-core",
+      "title": "AWS Core Services",
+      "icon": "🔶",
+      "stage": 1,
+      "level": "fundamentals",
+      "order": 3,
+      "description": "EC2, S3, VPC, IAM, Lambda, RDS, CloudFront, Route53, SNS, SQS — the foundation of AWS.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "AWS Well-Architected Labs",
+          "url": "https://www.wellarchitectedlabs.com/",
+          "type": "tutorial"
+        },
+        {
+          "title": "AWS SAA-C03 Study Guide",
+          "url": "https://docs.aws.amazon.com/solutions/latest/developerperspective/welcome.html",
+          "type": "docs"
+        },
+        {
+          "title": "AWS Core Services Playlist",
+          "url": "https://www.youtube.com/playlist?list=PLhr1KZdCE7aZc9WMM4jOoE0gArKRWuWY-",
+          "type": "video"
+        }
+      ]
+    },
+    {
+      "id": "cloud-networking",
+      "title": "Cloud Networking",
+      "icon": "🕸️",
+      "stage": 1,
+      "level": "fundamentals",
+      "order": 4,
+      "description": "VPC design, subnets, Transit Gateway, VPN, Direct Connect, DNS, load balancing.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "AWS VPC Docs",
+          "url": "https://docs.aws.amazon.com/vpc/",
+          "type": "docs"
+        },
+        {
+          "title": "Cloud Networking Fundamentals",
+          "url": "https://www.youtube.com/watch?v=QCJ1DjS5JOY",
+          "type": "video"
+        },
+        {
+          "title": "AWS Networking Specialty",
+          "url": "https://aws.amazon.com/certification/certified-advanced-networking-specialty/",
+          "type": "course"
+        }
+      ]
+    },
+    {
+      "id": "cloud-identity",
+      "title": "Identity & Access",
+      "icon": "🔑",
+      "stage": 1,
+      "level": "fundamentals",
+      "order": 5,
+      "description": "IAM policies, roles, federation, SSO, OIDC/SAML, least privilege principles.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "AWS IAM Best Practices",
+          "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html",
+          "type": "docs"
+        },
+        {
+          "title": "Azure AD Docs",
+          "url": "https://learn.microsoft.com/en-us/azure/active-directory/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "cloud-storage",
+      "title": "Storage Architecture",
+      "icon": "💾",
+      "stage": 1,
+      "level": "fundamentals",
+      "order": 6,
+      "description": "Object storage (S3), block storage (EBS), file storage (EFS), lifecycle policies, data lakes.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "AWS Storage Services",
+          "url": "https://aws.amazon.com/products/storage/",
+          "type": "docs"
+        },
+        {
+          "title": "S3 Best Practices",
+          "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/best-practices.html",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "cloud-gcp",
+      "title": "Google Cloud Platform",
+      "icon": "🔵",
+      "stage": 2,
+      "level": "intermediate",
+      "order": 7,
+      "description": "Compute Engine, Cloud Storage, BigQuery, Dataflow, Pub/Sub, and GCP networking.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "GCP Architecture Framework",
+          "url": "https://cloud.google.com/architecture/framework",
+          "type": "docs"
+        },
+        {
+          "title": "GCP Skills Boost",
+          "url": "https://www.cloudskillsboost.google/",
+          "type": "course"
+        },
+        {
+          "title": "GCP BigQuery Tutorial",
+          "url": "https://cloud.google.com/bigquery/docs/tutorials",
+          "type": "tutorial"
+        }
+      ]
+    },
+    {
+      "id": "cloud-azure",
+      "title": "Microsoft Azure",
+      "icon": "🔷",
+      "stage": 2,
+      "level": "intermediate",
+      "order": 8,
+      "description": "Azure VMs, Blob Storage, Azure Functions, CosmosDB, and Azure networking fundamentals.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Azure Architecture Center",
+          "url": "https://learn.microsoft.com/en-us/azure/architecture/",
+          "type": "docs"
+        },
+        {
+          "title": "Azure Fundamentals (AZ-900)",
+          "url": "https://learn.microsoft.com/en-us/training/paths/microsoft-azure-fundamentals-describe-cloud-concepts/",
+          "type": "course"
+        },
+        {
+          "title": "Azure Docs",
+          "url": "https://learn.microsoft.com/en-us/azure/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "cloud-iac",
+      "title": "Infrastructure as Code",
+      "icon": "📝",
+      "stage": 2,
+      "level": "intermediate",
+      "order": 9,
+      "description": "Terraform, CloudFormation, Pulumi — managing cloud infrastructure declaratively.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Terraform Docs",
+          "url": "https://developer.hashicorp.com/terraform/docs",
+          "type": "docs"
+        },
+        {
+          "title": "AWS CloudFormation Docs",
+          "url": "https://docs.aws.amazon.com/cloudformation/",
+          "type": "docs"
+        },
+        {
+          "title": "Terraform Tutorial",
+          "url": "https://developer.hashicorp.com/terraform/tutorials",
+          "type": "tutorial"
+        },
+        {
+          "title": "Pulumi Learn",
+          "url": "https://www.pulumi.com/learn/",
+          "type": "course"
+        }
+      ]
+    },
+    {
+      "id": "cloud-serverless",
+      "title": "Serverless Architecture",
+      "icon": "⚡",
+      "stage": 2,
+      "level": "intermediate",
+      "order": 10,
+      "description": "AWS Lambda, Azure Functions, GCP Cloud Functions — event-driven, stateless compute.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "AWS Lambda Docs",
+          "url": "https://docs.aws.amazon.com/lambda/",
+          "type": "docs"
+        },
+        {
+          "title": "Serverless Framework",
+          "url": "https://www.serverless.com/framework/docs/",
+          "type": "tool"
+        },
+        {
+          "title": "Serverless Best Practices",
+          "url": "https://docs.aws.amazon.com/lambda/latest/dg/best-practices.html",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "cloud-monitoring",
+      "title": "Monitoring & Observability",
+      "icon": "👁️",
+      "stage": 2,
+      "level": "intermediate",
+      "order": 11,
+      "description": "CloudWatch, Stackdriver, Azure Monitor — metrics, logs, traces, and alerting.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "AWS CloudWatch Docs",
+          "url": "https://docs.aws.amazon.com/cloudwatch/",
+          "type": "docs"
+        },
+        {
+          "title": "Observability Best Practices",
+          "url": "https://docs.aws.amazon.com/whitepapers/latest/observability-best-practices/welcome.html",
+          "type": "docs"
+        },
+        {
+          "title": "GCP Cloud Monitoring",
+          "url": "https://cloud.google.com/monitoring/docs",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "cloud-cost",
+      "title": "Cloud Cost Management",
+      "icon": "💰",
+      "stage": 2,
+      "level": "intermediate",
+      "order": 12,
+      "description": "Cost optimization strategies, reserved instances, spot instances, cost monitoring, right-sizing.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "AWS Cost Explorer",
+          "url": "https://aws.amazon.com/aws-cost-management/aws-cost-explorer/",
+          "type": "tool"
+        },
+        {
+          "title": "Cost Optimization Whitepaper",
+          "url": "https://docs.aws.amazon.com/whitepapers/latest/cost-optimization/welcome.html",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "cloud-security",
+      "title": "Cloud Security",
+      "icon": "🔐",
+      "stage": 3,
+      "level": "advanced",
+      "order": 13,
+      "description": "IAM, KMS, GuardDuty, WAF, Shield, Secrets Manager, security best practices.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "AWS Security Best Practices",
+          "url": "https://docs.aws.amazon.com/security/",
+          "type": "docs"
+        },
+        {
+          "title": "AWS IAM Docs",
+          "url": "https://docs.aws.amazon.com/iam/",
+          "type": "docs"
+        },
+        {
+          "title": "Cloud Security Playlist",
+          "url": "https://www.youtube.com/watch?v=hM_fSEzIYpQ",
+          "type": "video"
+        }
+      ]
+    },
+    {
+      "id": "cloud-containers",
+      "title": "Container Orchestration",
+      "icon": "📦",
+      "stage": 3,
+      "level": "advanced",
+      "order": 14,
+      "description": "EKS, GKE, AKS — managed Kubernetes on major cloud providers, Helm charts, service mesh.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "AWS EKS Docs",
+          "url": "https://docs.aws.amazon.com/eks/",
+          "type": "docs"
+        },
+        {
+          "title": "Kubernetes Basics",
+          "url": "https://kubernetes.io/docs/tutorials/",
+          "type": "tutorial"
+        },
+        {
+          "title": "GKE Docs",
+          "url": "https://cloud.google.com/kubernetes-engine/docs",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "cloud-ha",
+      "title": "High Availability",
+      "icon": "🔄",
+      "stage": 3,
+      "level": "advanced",
+      "order": 15,
+      "description": "Multi-AZ, auto-scaling, load balancing, health checks, fault-tolerant design patterns.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "AWS HA Architecture",
+          "url": "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/welcome.html",
+          "type": "docs"
+        },
+        {
+          "title": "Auto Scaling Docs",
+          "url": "https://docs.aws.amazon.com/autoscaling/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "cloud-dr",
+      "title": "Disaster Recovery",
+      "icon": "🛡️",
+      "stage": 3,
+      "level": "advanced",
+      "order": 16,
+      "description": "DR strategies: backup & restore, pilot light, warm standby, multi-region active-active.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "AWS DR Whitepaper",
+          "url": "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/welcome.html",
+          "type": "docs"
+        },
+        {
+          "title": "Azure Site Recovery",
+          "url": "https://learn.microsoft.com/en-us/azure/site-recovery/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "cloud-migration",
+      "title": "Cloud Migration",
+      "icon": "🚚",
+      "stage": 3,
+      "level": "advanced",
+      "order": 17,
+      "description": "6 Rs of migration (Rehost, Replatform, Repurchase, Refactor, Retain, Retire), migration strategies.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "AWS Migration Guide",
+          "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/migration-strategy/welcome.html",
+          "type": "docs"
+        },
+        {
+          "title": "AWS MGN (Migration)",
+          "url": "https://docs.aws.amazon.com/mgn/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "cloud-well-architected",
+      "title": "Well-Architected Framework",
+      "icon": "📐",
+      "stage": 3,
+      "level": "advanced",
+      "order": 18,
+      "description": "AWS 5 pillars: Operational Excellence, Security, Reliability, Performance Efficiency, Cost Optimization.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "AWS Well-Architected Framework",
+          "url": "https://docs.aws.amazon.com/wellarchitected/",
+          "type": "docs"
+        },
+        {
+          "title": "Well-Architected Tool",
+          "url": "https://aws.amazon.com/well-architected-tool/",
+          "type": "tool"
+        },
+        {
+          "title": "WAF Review Guide",
+          "url": "https://www.wellarchitectedlabs.com/",
+          "type": "tutorial"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,501 @@
+role,keyword,weight,aliases
+frontend-developer,HTML,3,HTML5
+frontend-developer,CSS,3,CSS3
+frontend-developer,JavaScript,3,JS
+frontend-developer,React,3,React.js|ReactJS
+frontend-developer,TypeScript,3,
+frontend-developer,Responsive Design,3,
+frontend-developer,Git,3,
+frontend-developer,REST API,3,RESTful
+frontend-developer,Flexbox,2,
+frontend-developer,CSS Grid,2,
+frontend-developer,Redux,2,
+frontend-developer,Next.js,2,
+frontend-developer,Tailwind CSS,2,Tailwind
+frontend-developer,Bootstrap,2,
+frontend-developer,Webpack,2,Vite
+frontend-developer,Accessibility,2,WCAG
+frontend-developer,Jest,2,Testing Library
+frontend-developer,Cross-browser,1,
+frontend-developer,Performance Optimization,1,
+frontend-developer,SASS,1,SCSS
+frontend-developer,Figma,1,
+frontend-developer,npm,1,
+frontend-developer,Agile,1,
+frontend-developer,Unit Testing,1,
+frontend-developer,Web Vitals,1,Lighthouse
+backend-developer,Python,3,
+backend-developer,Java,3,
+backend-developer,Node.js,3,NodeJS
+backend-developer,REST API,3,RESTful
+backend-developer,SQL,3,
+backend-developer,PostgreSQL,3,Postgres
+backend-developer,MySQL,3,
+backend-developer,MongoDB,3,
+backend-developer,Docker,2,
+backend-developer,Authentication,2,OAuth
+backend-developer,JWT,2,
+backend-developer,Microservices,2,
+backend-developer,Redis,2,
+backend-developer,Git,2,
+backend-developer,CI/CD,2,
+backend-developer,API Design,2,
+backend-developer,Caching,2,
+backend-developer,Message Queue,1,RabbitMQ|Kafka
+backend-developer,ORM,1,SQLAlchemy|Hibernate
+backend-developer,Unit Testing,1,
+backend-developer,AWS,1,
+backend-developer,Linux,1,
+backend-developer,GraphQL,1,
+backend-developer,Scalability,1,
+backend-developer,Django,1,Flask|Spring Boot|Express
+full-stack-developer,JavaScript,3,JS
+full-stack-developer,React,3,ReactJS
+full-stack-developer,Node.js,3,NodeJS
+full-stack-developer,Express,3,Express.js
+full-stack-developer,MongoDB,3,
+full-stack-developer,SQL,3,
+full-stack-developer,REST API,3,RESTful
+full-stack-developer,HTML,3,HTML5
+full-stack-developer,CSS,2,CSS3
+full-stack-developer,TypeScript,2,
+full-stack-developer,Git,2,
+full-stack-developer,Docker,2,
+full-stack-developer,Authentication,2,JWT
+full-stack-developer,Redux,2,
+full-stack-developer,GraphQL,2,
+full-stack-developer,Next.js,2,
+full-stack-developer,PostgreSQL,2,MySQL
+full-stack-developer,CI/CD,1,
+full-stack-developer,AWS,1,
+full-stack-developer,Agile,1,
+full-stack-developer,Responsive Design,1,
+full-stack-developer,Unit Testing,1,
+full-stack-developer,Microservices,1,
+full-stack-developer,Tailwind CSS,1,
+full-stack-developer,Deployment,1,
+app-developer,Android,3,
+app-developer,iOS,3,
+app-developer,Kotlin,3,
+app-developer,Swift,3,
+app-developer,Flutter,3,
+app-developer,React Native,3,
+app-developer,Dart,3,
+app-developer,Java,3,
+app-developer,Firebase,2,
+app-developer,REST API,2,
+app-developer,Jetpack Compose,2,
+app-developer,SwiftUI,2,
+app-developer,Mobile UI,2,UI Design
+app-developer,Play Store,2,App Store
+app-developer,Git,2,
+app-developer,SQLite,2,Room
+app-developer,MVVM,2,
+app-developer,Push Notifications,1,
+app-developer,Unit Testing,1,
+app-developer,Xcode,1,
+app-developer,Android Studio,1,
+app-developer,API Integration,1,
+app-developer,Agile,1,
+app-developer,Performance Optimization,1,
+app-developer,Dependency Injection,1,Hilt|Dagger
+game-developer,Unity,3,
+game-developer,C#,3,
+game-developer,Unreal Engine,3,Unreal
+game-developer,C++,3,
+game-developer,Game Design,3,
+game-developer,Gameplay Programming,3,
+game-developer,3D Math,3,Vectors
+game-developer,Physics,3,
+game-developer,Shaders,2,
+game-developer,Game Loop,2,
+game-developer,Animation,2,
+game-developer,Pathfinding,2,AI Pathfinding
+game-developer,Multiplayer,2,Networking
+game-developer,Optimization,2,
+game-developer,Blender,2,
+game-developer,Git,2,
+game-developer,Level Design,2,
+game-developer,UI Systems,1,
+game-developer,Debugging,1,
+game-developer,Profiling,1,
+game-developer,Unity Editor,1,
+game-developer,Prototyping,1,
+game-developer,Game Engines,1,Game Engine
+game-developer,Audio Integration,1,
+game-developer,Mobile Games,1,
+machine-learning-engineer,Python,3,
+machine-learning-engineer,Machine Learning,3,ML
+machine-learning-engineer,TensorFlow,3,
+machine-learning-engineer,PyTorch,3,
+machine-learning-engineer,scikit-learn,3,sklearn
+machine-learning-engineer,Deep Learning,3,
+machine-learning-engineer,NumPy,3,
+machine-learning-engineer,Pandas,3,
+machine-learning-engineer,Neural Networks,2,
+machine-learning-engineer,Feature Engineering,2,
+machine-learning-engineer,Model Deployment,2,
+machine-learning-engineer,MLOps,2,
+machine-learning-engineer,Docker,2,
+machine-learning-engineer,SQL,2,
+machine-learning-engineer,Computer Vision,2,
+machine-learning-engineer,NLP,2,Natural Language Processing
+machine-learning-engineer,Model Evaluation,2,
+machine-learning-engineer,Hyperparameter Tuning,1,
+machine-learning-engineer,Git,1,
+machine-learning-engineer,AWS,1,
+machine-learning-engineer,Data Preprocessing,1,
+machine-learning-engineer,Statistics,1,
+machine-learning-engineer,Jupyter,1,
+machine-learning-engineer,CI/CD,1,
+machine-learning-engineer,Optimization,1,
+data-engineer,SQL,3,
+data-engineer,Python,3,
+data-engineer,ETL,3,ELT
+data-engineer,Apache Spark,3,Spark|PySpark
+data-engineer,Airflow,3,
+data-engineer,Kafka,3,
+data-engineer,Data Warehouse,3,
+data-engineer,Data Modeling,3,
+data-engineer,AWS,2,
+data-engineer,Snowflake,2,BigQuery|Redshift
+data-engineer,Hadoop,2,
+data-engineer,Data Pipelines,2,Data Pipeline
+data-engineer,Docker,2,
+data-engineer,Git,2,
+data-engineer,NoSQL,2,
+data-engineer,dbt,2,
+data-engineer,Data Lake,2,
+data-engineer,Batch Processing,1,
+data-engineer,Streaming,1,
+data-engineer,CI/CD,1,
+data-engineer,PostgreSQL,1,
+data-engineer,Scala,1,
+data-engineer,Data Quality,1,
+data-engineer,Orchestration,1,
+data-engineer,Linux,1,
+software-tester-qa,Manual Testing,3,
+software-tester-qa,Test Cases,3,
+software-tester-qa,Selenium,3,
+software-tester-qa,Automation Testing,3,Test Automation
+software-tester-qa,Test Plan,3,
+software-tester-qa,Bug Tracking,3,Defect Tracking
+software-tester-qa,JIRA,3,
+software-tester-qa,API Testing,3,
+software-tester-qa,Postman,2,
+software-tester-qa,Regression Testing,2,
+software-tester-qa,Agile,2,
+software-tester-qa,Smoke Testing,2,
+software-tester-qa,SQL,2,
+software-tester-qa,Test Automation Framework,2,
+software-tester-qa,TestNG,2,JUnit|pytest
+software-tester-qa,Cypress,2,Playwright
+software-tester-qa,CI/CD,2,
+software-tester-qa,Performance Testing,1,JMeter
+software-tester-qa,Black Box Testing,1,
+software-tester-qa,Git,1,
+software-tester-qa,Test Scenarios,1,
+software-tester-qa,STLC,1,
+software-tester-qa,UAT,1,
+software-tester-qa,Mobile Testing,1,
+software-tester-qa,Cucumber,1,BDD
+devops-engineer,Docker,3,
+devops-engineer,Kubernetes,3,K8s
+devops-engineer,CI/CD,3,
+devops-engineer,Jenkins,3,
+devops-engineer,Terraform,3,
+devops-engineer,AWS,3,
+devops-engineer,Linux,3,
+devops-engineer,Git,3,
+devops-engineer,Ansible,2,
+devops-engineer,Bash,2,Shell Scripting
+devops-engineer,Monitoring,2,
+devops-engineer,Prometheus,2,
+devops-engineer,Grafana,2,
+devops-engineer,GitHub Actions,2,GitLab CI
+devops-engineer,Infrastructure as Code,2,IaC
+devops-engineer,Python,2,
+devops-engineer,Azure,2,
+devops-engineer,Helm,1,
+devops-engineer,Nginx,1,
+devops-engineer,Logging,1,ELK
+devops-engineer,Networking,1,
+devops-engineer,Security,1,
+devops-engineer,Automation,1,
+devops-engineer,Load Balancing,1,
+devops-engineer,Incident Response,1,
+cloud-engineer,AWS,3,
+cloud-engineer,Azure,3,
+cloud-engineer,GCP,3,Google Cloud
+cloud-engineer,EC2,3,
+cloud-engineer,S3,3,
+cloud-engineer,VPC,3,
+cloud-engineer,IAM,3,
+cloud-engineer,Lambda,3,Serverless
+cloud-engineer,Terraform,2,
+cloud-engineer,Kubernetes,2,
+cloud-engineer,Docker,2,
+cloud-engineer,Cloud Architecture,2,
+cloud-engineer,Load Balancer,2,
+cloud-engineer,CloudFormation,2,
+cloud-engineer,Networking,2,
+cloud-engineer,Cost Optimization,2,
+cloud-engineer,Linux,2,
+cloud-engineer,Monitoring,1,CloudWatch
+cloud-engineer,High Availability,1,
+cloud-engineer,Disaster Recovery,1,
+cloud-engineer,Security,1,
+cloud-engineer,Auto Scaling,1,
+cloud-engineer,CI/CD,1,
+cloud-engineer,Python,1,
+cloud-engineer,Storage,1,
+cybersecurity-analyst,Network Security,3,
+cybersecurity-analyst,SIEM,3,
+cybersecurity-analyst,Incident Response,3,
+cybersecurity-analyst,Vulnerability Assessment,3,
+cybersecurity-analyst,Penetration Testing,3,Pentesting
+cybersecurity-analyst,Firewall,3,
+cybersecurity-analyst,OWASP,3,
+cybersecurity-analyst,Threat Detection,3,Threat Hunting
+cybersecurity-analyst,Splunk,2,
+cybersecurity-analyst,Wireshark,2,
+cybersecurity-analyst,IDS,2,IPS
+cybersecurity-analyst,Malware Analysis,2,
+cybersecurity-analyst,Linux,2,
+cybersecurity-analyst,Risk Assessment,2,
+cybersecurity-analyst,Encryption,2,
+cybersecurity-analyst,Nmap,2,
+cybersecurity-analyst,SOC,2,
+cybersecurity-analyst,Compliance,1,ISO 27001
+cybersecurity-analyst,Identity and Access Management,1,IAM
+cybersecurity-analyst,Security Audits,1,
+cybersecurity-analyst,TCP/IP,1,
+cybersecurity-analyst,Python,1,
+cybersecurity-analyst,Phishing,1,
+cybersecurity-analyst,Endpoint Security,1,
+cybersecurity-analyst,MITRE ATT&CK,1,
+ai-engineer,Python,3,
+ai-engineer,LLM,3,Large Language Models
+ai-engineer,Prompt Engineering,3,
+ai-engineer,RAG,3,Retrieval Augmented Generation
+ai-engineer,Transformers,3,
+ai-engineer,PyTorch,3,
+ai-engineer,Hugging Face,3,
+ai-engineer,LangChain,3,
+ai-engineer,Vector Database,2,Pinecone|FAISS
+ai-engineer,Embeddings,2,
+ai-engineer,Fine-tuning,2,
+ai-engineer,OpenAI,2,Claude
+ai-engineer,APIs,2,REST API
+ai-engineer,Docker,2,
+ai-engineer,Model Deployment,2,
+ai-engineer,NLP,2,
+ai-engineer,TensorFlow,2,
+ai-engineer,Evaluation,1,
+ai-engineer,AI Agents,1,
+ai-engineer,FastAPI,1,
+ai-engineer,Git,1,
+ai-engineer,MLOps,1,
+ai-engineer,SQL,1,
+ai-engineer,Machine Learning,1,
+ai-engineer,Cloud,1,
+data-scientist,Python,3,
+data-scientist,Machine Learning,3,
+data-scientist,Statistics,3,
+data-scientist,SQL,3,
+data-scientist,Pandas,3,
+data-scientist,NumPy,3,
+data-scientist,scikit-learn,3,sklearn
+data-scientist,Data Visualization,3,
+data-scientist,Hypothesis Testing,2,
+data-scientist,A/B Testing,2,
+data-scientist,Feature Engineering,2,
+data-scientist,Regression,2,
+data-scientist,Classification,2,
+data-scientist,Deep Learning,2,
+data-scientist,Jupyter,2,
+data-scientist,TensorFlow,2,PyTorch
+data-scientist,Matplotlib,2,Seaborn
+data-scientist,Tableau,1,Power BI
+data-scientist,Data Cleaning,1,
+data-scientist,Time Series,1,
+data-scientist,Clustering,1,
+data-scientist,Predictive Modeling,1,
+data-scientist,R,1,
+data-scientist,Git,1,
+data-scientist,Storytelling,1,Communication
+python-developer,Python,3,
+python-developer,Django,3,
+python-developer,Flask,3,
+python-developer,FastAPI,3,
+python-developer,REST API,3,RESTful
+python-developer,SQL,3,
+python-developer,PostgreSQL,3,
+python-developer,Git,3,
+python-developer,OOP,2,Object-Oriented
+python-developer,pytest,2,Unit Testing
+python-developer,Docker,2,
+python-developer,SQLAlchemy,2,ORM
+python-developer,Celery,2,
+python-developer,Redis,2,
+python-developer,Linux,2,
+python-developer,AWS,2,
+python-developer,CI/CD,2,
+python-developer,Pandas,1,
+python-developer,Async,1,asyncio
+python-developer,Decorators,1,
+python-developer,JSON,1,
+python-developer,Virtual Environments,1,venv
+python-developer,Algorithms,1,
+python-developer,Data Structures,1,
+python-developer,Agile,1,
+java-developer,Java,3,
+java-developer,Spring Boot,3,Spring
+java-developer,Hibernate,3,JPA
+java-developer,REST API,3,RESTful
+java-developer,SQL,3,
+java-developer,Maven,3,Gradle
+java-developer,JUnit,3,
+java-developer,Microservices,3,
+java-developer,OOP,2,Object-Oriented
+java-developer,Git,2,
+java-developer,Multithreading,2,Concurrency
+java-developer,MySQL,2,PostgreSQL
+java-developer,Docker,2,
+java-developer,Collections,2,
+java-developer,Spring Security,2,
+java-developer,JWT,2,
+java-developer,Kafka,2,
+java-developer,Design Patterns,1,
+java-developer,CI/CD,1,
+java-developer,Jenkins,1,
+java-developer,AWS,1,
+java-developer,Lambda,1,Streams
+java-developer,Data Structures,1,
+java-developer,Agile,1,
+java-developer,Logging,1,
+data-analyst,SQL,3,
+data-analyst,Excel,3,
+data-analyst,Power BI,3,
+data-analyst,Tableau,3,
+data-analyst,Python,3,
+data-analyst,Data Visualization,3,
+data-analyst,Pandas,3,
+data-analyst,Statistics,3,
+data-analyst,Data Cleaning,2,
+data-analyst,Dashboards,2,
+data-analyst,KPIs,2,
+data-analyst,Reporting,2,
+data-analyst,A/B Testing,2,
+data-analyst,Google Sheets,2,Spreadsheets
+data-analyst,Pivot Tables,2,
+data-analyst,Data Analysis,2,
+data-analyst,Business Intelligence,2,BI
+data-analyst,ETL,1,
+data-analyst,Storytelling,1,Stakeholders
+data-analyst,EDA,1,Exploratory Data Analysis
+data-analyst,VLOOKUP,1,XLOOKUP
+data-analyst,R,1,
+data-analyst,Regression,1,
+data-analyst,Looker,1,Data Studio
+data-analyst,Presentation,1,
+database-administrator,SQL,3,
+database-administrator,MySQL,3,
+database-administrator,PostgreSQL,3,
+database-administrator,Oracle,3,
+database-administrator,SQL Server,3,
+database-administrator,Backup and Recovery,3,Backup
+database-administrator,Performance Tuning,3,Query Optimization
+database-administrator,Indexing,3,
+database-administrator,Replication,2,
+database-administrator,High Availability,2,
+database-administrator,Database Security,2,
+database-administrator,Stored Procedures,2,
+database-administrator,Normalization,2,
+database-administrator,Linux,2,
+database-administrator,Monitoring,2,
+database-administrator,Disaster Recovery,2,
+database-administrator,MongoDB,2,
+database-administrator,Transactions,1,
+database-administrator,Partitioning,1,
+database-administrator,Cloud Databases,1,RDS
+database-administrator,Scripting,1,Bash
+database-administrator,Capacity Planning,1,
+database-administrator,Triggers,1,
+database-administrator,Data Migration,1,
+database-administrator,User Management,1,Permissions
+ui-ux-designer,Figma,3,
+ui-ux-designer,Wireframing,3,Wireframes
+ui-ux-designer,Prototyping,3,
+ui-ux-designer,User Research,3,
+ui-ux-designer,Usability Testing,3,
+ui-ux-designer,Design Systems,3,
+ui-ux-designer,UX Design,3,
+ui-ux-designer,UI Design,3,
+ui-ux-designer,Adobe XD,2,
+ui-ux-designer,Information Architecture,2,
+ui-ux-designer,User Flows,2,
+ui-ux-designer,Personas,2,
+ui-ux-designer,Interaction Design,2,
+ui-ux-designer,Accessibility,2,WCAG
+ui-ux-designer,Responsive Design,2,
+ui-ux-designer,Typography,2,
+ui-ux-designer,Color Theory,2,
+ui-ux-designer,Sketch,1,
+ui-ux-designer,Design Thinking,1,
+ui-ux-designer,A/B Testing,1,
+ui-ux-designer,Mobile Design,1,
+ui-ux-designer,Style Guide,1,
+ui-ux-designer,Developer Handoff,1,
+ui-ux-designer,Portfolio,1,
+ui-ux-designer,Microinteractions,1,
+network-engineer,TCP/IP,3,
+network-engineer,Routing,3,
+network-engineer,Switching,3,
+network-engineer,VLAN,3,
+network-engineer,OSPF,3,
+network-engineer,BGP,3,
+network-engineer,Cisco,3,
+network-engineer,CCNA,3,
+network-engineer,Firewall,2,
+network-engineer,DNS,2,
+network-engineer,DHCP,2,
+network-engineer,VPN,2,
+network-engineer,Subnetting,2,
+network-engineer,LAN,2,
+network-engineer,WAN,2,
+network-engineer,Wireshark,2,
+network-engineer,Network Troubleshooting,2,Troubleshooting
+network-engineer,Network Security,1,
+network-engineer,Wireless,1,Wi-Fi
+network-engineer,SNMP,1,Network Monitoring
+network-engineer,NAT,1,
+network-engineer,ACL,1,
+network-engineer,Load Balancing,1,
+network-engineer,Network Automation,1,Ansible
+network-engineer,QoS,1,
+technical-support-engineer,Troubleshooting,3,
+technical-support-engineer,Windows,3,
+technical-support-engineer,Linux,3,
+technical-support-engineer,Active Directory,3,
+technical-support-engineer,Ticketing System,3,Ticketing
+technical-support-engineer,ITIL,3,
+technical-support-engineer,Customer Support,3,Customer Service
+technical-support-engineer,Remote Support,3,
+technical-support-engineer,Networking,2,
+technical-support-engineer,Microsoft 365,2,Office 365
+technical-support-engineer,Help Desk,2,
+technical-support-engineer,Hardware,2,
+technical-support-engineer,Incident Management,2,
+technical-support-engineer,SLA,2,
+technical-support-engineer,Documentation,2,Knowledge Base
+technical-support-engineer,Email Support,2,
+technical-support-engineer,ServiceNow,2,Jira Service Desk
+technical-support-engineer,Technical Support,1,
+technical-support-engineer,Communication,1,
+technical-support-engineer,Backup,1,
+technical-support-engineer,Security,1,
+technical-support-engineer,PowerShell,1,
+technical-support-engineer,VPN,1,
+technical-support-engineer,Printer,1,
+technical-support-engineer,Root Cause Analysis,1,

@@ -1,0 +1,198 @@
+import csv
+import glob
+import io
+import json
+import os
+import random
+import uuid
+from datetime import date, datetime, timedelta
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROADMAP_DIR = os.path.join(HERE, "..", "data", "roadmaps")
+
+# Roles that have no roadmap file yet: (slug, name, category). All 20 roles have one now.
+PENDING_ROLES = []
+SECONDS_PER_QUESTION = 60   # timed tests: 1 minute per question
+GRACE_SECONDS = 60           # network slack after the timer ends
+LOGIN_MAX_FAILS = 5          # wrong passwords allowed ...
+LOGIN_WINDOW_MIN = 15        # ... within this many minutes, then locked for as long
+XP_TOPIC = 10
+FULL_MOCK_SIZE = 50
+QUICK_SIZE = 10
+TOPIC_TEST_SIZE = 10
+
+
+# ---------- seeding ----------
+def seed(db):
+    """Load roadmap JSON files into the database. Safe to run again: videos already
+    saved in the database are never overwritten."""
+    for path in sorted(glob.glob(os.path.join(ROADMAP_DIR, "*.json"))):
+        with open(path, encoding="utf-8") as f:
+            r = json.load(f)
+        db["job_roles"].update_one(
+            {"slug": r["slug"]},
+            {"$set": {"name": r["role"], "category": r["category"], "ready": True, "stages": r["stages"]}},
+            upsert=True)
+        for t in r["topics"]:
+            existing = db["topics"].find_one({"role": r["slug"], "id": t["id"]})
+            doc = {k: t[k] for k in ("title", "icon", "stage", "level", "order", "description", "unlocks")}
+            doc["videos"] = (existing or {}).get("videos") or t.get("videos", [])
+            if (existing or {}).get("edited"):      # admin changed the text: keep it
+                doc["title"], doc["description"] = existing["title"], existing["description"]
+            db["topics"].update_one({"role": r["slug"], "id": t["id"]}, {"$set": doc}, upsert=True)
+    for slug, name, cat in PENDING_ROLES:
+        if not db["job_roles"].find_one({"slug": slug}):
+            db["job_roles"].update_one({"slug": slug}, {"$set": {"name": name, "category": cat, "ready": False, "stages": []}}, upsert=True)
+    sample = os.path.join(HERE, "..", "data", "questions_sample.csv")
+    if os.path.exists(sample) and db["mock_questions"].count_documents({}) == 0:
+        with open(sample, encoding="utf-8") as f:
+            import_questions(db, f.read())
+
+
+# ---------- roadmap ----------
+def topic_states(topics, done_ids):
+    """Return {topic_id: 'done'|'open'|'locked'}.
+    Finishing a topic opens (a) the topics in its `unlocks` list and (b) the next topic
+    by `order`. (b) guarantees no topic is ever stuck behind a dead end. Topic 1 is always open."""
+    ordered = sorted(topics, key=lambda t: t["order"])
+    nxt = {a["id"]: b["id"] for a, b in zip(ordered, ordered[1:])}
+    opened = {ordered[0]["id"]} if ordered else set()
+    for t in ordered:
+        if t["id"] in done_ids:
+            opened.update(t.get("unlocks") or [])
+            if t["id"] in nxt:
+                opened.add(nxt[t["id"]])
+    return {t["id"]: ("done" if t["id"] in done_ids else "open" if t["id"] in opened else "locked") for t in ordered}
+
+
+def youtube_id(url):
+    from urllib.parse import urlparse, parse_qs
+    u = urlparse(url or "")
+    if u.netloc.endswith("youtu.be"):
+        return u.path.strip("/") or None
+    if "youtube.com" in u.netloc:
+        if u.path.startswith(("/embed/", "/shorts/")):
+            return u.path.split("/")[2]
+        return (parse_qs(u.query).get("v") or [None])[0]
+    return None
+
+
+# ---------- XP / streak ----------
+def touch_activity(db, user, xp=0):
+    today = date.today()
+    last = date.fromisoformat(user["last_active"]) if user.get("last_active") else None
+    streak = user.get("streak", 0)
+    if last != today:
+        streak = streak + 1 if last == today - timedelta(days=1) else 1
+    db["users"].update_one({"_id": user["_id"]},
+                           {"$set": {"last_active": today.isoformat(), "streak": streak,
+                                     "xp": user.get("xp", 0) + xp}})
+
+
+# ---------- questions ----------
+CSV_COLUMNS = ["role", "topic_id", "question", "option_a", "option_b", "option_c", "option_d", "correct", "explanation"]
+
+
+def import_questions(db, text):
+    """Validate and import a CSV. Returns (imported, errors). Nothing is saved if a row is bad."""
+    reader = csv.DictReader(io.StringIO(text))
+    missing = [c for c in CSV_COLUMNS if c not in (reader.fieldnames or [])]
+    if missing:
+        return 0, [f"Missing columns: {', '.join(missing)}"]
+    rows, errors = [], []
+    roles = {r["slug"] for r in db["job_roles"].find()}
+    topic_ids = {}
+    for t in db["topics"].find():
+        topic_ids.setdefault(t["role"], set()).add(t["id"])
+    seen = {(q["role"], q["question"].strip().lower()) for q in db["mock_questions"].find()}
+    for n, row in enumerate(reader, start=2):
+        row = {k: (v or "").strip() for k, v in row.items()}
+        if row["role"] not in roles:
+            errors.append(f"Row {n}: unknown role '{row['role']}'")
+            continue
+        if row["topic_id"] not in topic_ids.get(row["role"], set()):
+            errors.append(f"Row {n}: topic '{row['topic_id']}' is not in {row['role']}")
+            continue
+        opts = [row[f"option_{c}"] for c in "abcd"]
+        if not row["question"] or not all(opts):
+            errors.append(f"Row {n}: question and all 4 options are required")
+            continue
+        if len(set(o.lower() for o in opts)) < 4:
+            errors.append(f"Row {n}: options must be different")
+            continue
+        if row["correct"].upper() not in list("ABCD"):
+            errors.append(f"Row {n}: correct must be A, B, C or D")
+            continue
+        key = (row["role"], row["question"].lower())
+        if key in seen:
+            errors.append(f"Row {n}: duplicate question")
+            continue
+        seen.add(key)
+        ids = [f"o{i}" for i in range(1, 5)]
+        rows.append({"role": row["role"], "topic_id": row["topic_id"], "question": row["question"],
+                     "options": [{"id": i, "text": t} for i, t in zip(ids, opts)],
+                     "correct_id": ids["ABCD".index(row["correct"].upper())],
+                     "explanation": row["explanation"]})
+    if errors:
+        return 0, errors
+    db["mock_questions"].insert_many(rows)
+    return len(rows), []
+
+
+# ---------- mock tests ----------
+def build_test(db, role, kind, topic_id=None, pack=1):
+    """Pick questions, shuffle questions and options. Correct answer is an option id, so shuffling is safe."""
+    bank = db["mock_questions"].find({"role": role})
+    if kind == "topic":
+        bank = [q for q in bank if q["topic_id"] == topic_id]
+        size = TOPIC_TEST_SIZE
+    elif kind == "full":
+        bank.sort(key=lambda q: q["_id"])
+        size = FULL_MOCK_SIZE
+        bank = bank[(pack - 1) * size: pack * size]
+    else:
+        size = QUICK_SIZE
+    random.shuffle(bank)
+    picked = bank[:size]
+    items = []
+    for q in picked:
+        opts = list(q["options"])
+        random.shuffle(opts)
+        items.append({"qid": q["_id"], "topic_id": q["topic_id"], "question": q["question"],
+                      "options": opts, "correct_id": q["correct_id"], "explanation": q.get("explanation", ""),
+                      "answer_id": None, "is_correct": None})
+    return items
+
+
+def grade(items, answers):
+    correct = 0
+    for it in items:
+        it["answer_id"] = answers.get(it["qid"])
+        it["is_correct"] = it["answer_id"] == it["correct_id"]
+        correct += it["is_correct"]
+    return correct
+
+
+def weak_topics(db, user_id, role, limit=5):
+    """Topics where accuracy is below 60%, from all answers the user has given."""
+    stats = {}
+    for a in db["test_attempts"].find({"user_id": user_id, "role": role}):
+        for it in a["items"]:
+            s = stats.setdefault(it["topic_id"], [0, 0])
+            s[1] += 1
+            s[0] += bool(it["is_correct"])
+    titles = {t["id"]: t["title"] for t in db["topics"].find({"role": role})}
+    out = [{"topic_id": k, "title": titles.get(k, k), "accuracy": round(100 * c / n), "answered": n}
+           for k, (c, n) in stats.items() if n >= 2 and c / n < 0.6]
+    return sorted(out, key=lambda x: x["accuracy"])[:limit]
+
+
+def question_stats(db):
+    """{question_id: [correct, total]} from all finished attempts."""
+    stats = {}
+    for a in db["test_attempts"].find({"status": "done"}):
+        for it in a["items"]:
+            st = stats.setdefault(it["qid"], [0, 0])
+            st[1] += 1
+            st[0] += bool(it["is_correct"])
+    return stats

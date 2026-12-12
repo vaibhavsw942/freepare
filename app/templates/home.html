@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block body %}
+<section class="hero">
+  <h1>From zero to job-ready.</h1>
+  <p class="muted">Pick a job role, follow a step-by-step roadmap with videos, practise with mock tests and see your weak areas.</p>
+  <a class="btn" href="{{ url_for('register') }}">Start free</a>
+</section>
+<div class="grid">
+  <div class="card"><h3>🗺️ Roadmap</h3><p class="muted">Topics unlock one by one, with video lessons.</p></div>
+  <div class="card"><h3>📝 Mock tests</h3><p class="muted">Quick, topic-wise and full mock packs. Questions and options shuffle every time.</p></div>
+  <div class="card"><h3>📊 Analysis</h3><p class="muted">XP, streak, progress and weak topics in one dashboard.</p></div>
+</div>
+{% endblock %}

@@ -1,0 +1,466 @@
+{
+  "role": "Game Developer",
+  "slug": "game-developer",
+  "category": "Development",
+  "source": "Adapted from DevRoadmaps (game-dev.json), MIT License. See THIRD_PARTY_NOTICES.md",
+  "stages": [
+    {
+      "number": 1,
+      "name": "Stage 1: Fundamentals",
+      "level": "fundamentals"
+    },
+    {
+      "number": 2,
+      "name": "Stage 2: Core Skills",
+      "level": "intermediate"
+    },
+    {
+      "number": 3,
+      "name": "Stage 3: Advanced and Job-ready",
+      "level": "advanced"
+    }
+  ],
+  "topics": [
+    {
+      "id": "gd-design",
+      "title": "Game Design Fundamentals",
+      "icon": "🎮",
+      "stage": 1,
+      "level": "fundamentals",
+      "order": 1,
+      "description": "Game loops, mechanics, and player experience.",
+      "unlocks": [
+        "gd-unity"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Game Design Guide",
+          "url": "https://learn.unity.com/tutorials/game-design-fundamentals",
+          "type": "docs"
+        },
+        {
+          "title": "Brackeys Game Dev",
+          "url": "https://www.youtube.com/c/Brackeys",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "gd-engine-sel",
+      "title": "Engine Selection",
+      "icon": "⚖️",
+      "stage": 1,
+      "level": "fundamentals",
+      "order": 2,
+      "description": "Choosing the right engine.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Engine Comparison",
+          "url": "https://www.gamedeveloper.com/tools/game-engine-comparison",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "gd-unity",
+      "title": "Unity",
+      "icon": "🎯",
+      "stage": 1,
+      "level": "fundamentals",
+      "order": 3,
+      "description": "Game engine for 2D and 3D games.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Unity Learn",
+          "url": "https://learn.unity.com/",
+          "type": "docs"
+        },
+        {
+          "title": "Unity Docs",
+          "url": "https://docs.unity3d.com/",
+          "type": "docs"
+        },
+        {
+          "title": "Brackeys Unity",
+          "url": "https://www.youtube.com/playlist?list=PLPV2KyIb3jz4tKvY2wX2-dJasUyDgVEkP",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "gd-csharp",
+      "title": "C# for Games",
+      "icon": "🔷",
+      "stage": 1,
+      "level": "fundamentals",
+      "order": 4,
+      "description": "C# programming for Unity.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "C# Docs",
+          "url": "https://learn.microsoft.com/en-us/dotnet/csharp/",
+          "type": "docs"
+        },
+        {
+          "title": "C# Yellow Book",
+          "url": "https://www.robmiles.com/c-yellow-book",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "gd-2d",
+      "title": "2D Physics & Games",
+      "icon": "🕹️",
+      "stage": 1,
+      "level": "fundamentals",
+      "order": 5,
+      "description": "2D colliders, rigidbodies, and sprites.",
+      "unlocks": [
+        "gd-3d-math"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Unity 2D",
+          "url": "https://docs.unity3d.com/Manual/2D.html",
+          "type": "docs"
+        },
+        {
+          "title": "Godot 2D Docs",
+          "url": "https://docs.godotengine.org/en/stable/tutorials/2d/index.html",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "gd-input",
+      "title": "Input Systems",
+      "icon": "🎮",
+      "stage": 1,
+      "level": "fundamentals",
+      "order": 6,
+      "description": "Keyboard, gamepad, and touch input.",
+      "unlocks": [
+        "gd-level-design"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Unity Input System",
+          "url": "https://docs.unity3d.com/Packages/com.unity.inputsystem@latest",
+          "type": "docs"
+        },
+        {
+          "title": "Godot Input",
+          "url": "https://docs.godotengine.org/en/stable/tutorials/inputs/input_examples.html",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "gd-3d-math",
+      "title": "3D Math",
+      "icon": "📐",
+      "stage": 2,
+      "level": "intermediate",
+      "order": 7,
+      "description": "Vectors, matrices, quaternions.",
+      "unlocks": [
+        "gd-shaders"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "3D Math Primer",
+          "url": "https://www.3dkingdoms.com/weekly/weekly.php?a=2",
+          "type": "docs"
+        },
+        {
+          "title": "Math for Game Devs",
+          "url": "https://www.youtube.com/c/FreyaHolm%C3%A9r",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "gd-animation",
+      "title": "Animation",
+      "icon": "🏃",
+      "stage": 2,
+      "level": "intermediate",
+      "order": 8,
+      "description": "Keyframe, skeletal, and procedural animation.",
+      "unlocks": [
+        "gd-ui"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Unity Animation",
+          "url": "https://docs.unity3d.com/Manual/AnimationSection.html",
+          "type": "docs"
+        },
+        {
+          "title": "Mixamo",
+          "url": "https://www.mixamo.com/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "gd-audio",
+      "title": "Game Audio",
+      "icon": "🔊",
+      "stage": 2,
+      "level": "intermediate",
+      "order": 9,
+      "description": "Sound effects, music, and spatial audio.",
+      "unlocks": [
+        "gd-animation"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "FMOD Docs",
+          "url": "https://www.fmod.com/docs/",
+          "type": "docs"
+        },
+        {
+          "title": "Unity Audio",
+          "url": "https://docs.unity3d.com/Manual/Audio.html",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "gd-ui",
+      "title": "Game UI/UX",
+      "icon": "🖥️",
+      "stage": 2,
+      "level": "intermediate",
+      "order": 10,
+      "description": "Menus, HUDs, and user experience.",
+      "unlocks": [
+        "gd-ai"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Unity UI",
+          "url": "https://docs.unity3d.com/Manual/UICanvas.html",
+          "type": "docs"
+        },
+        {
+          "title": "Godot UI",
+          "url": "https://docs.godotengine.org/en/stable/tutorials/ui/index.html",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "gd-level-design",
+      "title": "Level Design",
+      "icon": "🗺️",
+      "stage": 2,
+      "level": "intermediate",
+      "order": 11,
+      "description": "Designing engaging game levels.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Level Design Guide",
+          "url": "https://www.gamedeveloper.com/programming/introduction-to-level-design",
+          "type": "docs"
+        },
+        {
+          "title": "Unity Level Design",
+          "url": "https://learn.unity.com/tutorial/creating-a-simple-level",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "gd-save",
+      "title": "Save Systems",
+      "icon": "💾",
+      "stage": 2,
+      "level": "intermediate",
+      "order": 12,
+      "description": "Save/load game state.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Unity PlayerPrefs",
+          "url": "https://docs.unity3d.com/ScriptReference/PlayerPrefs.html",
+          "type": "docs"
+        },
+        {
+          "title": "Godot Save",
+          "url": "https://docs.godotengine.org/en/stable/tutorials/io/saving_games.html",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "gd-shaders",
+      "title": "Shaders",
+      "icon": "🌈",
+      "stage": 3,
+      "level": "advanced",
+      "order": 13,
+      "description": "HLSL, GLSL, and shader programming.",
+      "unlocks": [
+        "gd-audio"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Shader Tutorial",
+          "url": "https://www.shadertoy.com/",
+          "type": "docs"
+        },
+        {
+          "title": "Unity Shaders",
+          "url": "https://docs.unity3d.com/Manual/shader-writing.html",
+          "type": "docs"
+        },
+        {
+          "title": "The Book of Shaders",
+          "url": "https://thebookofshaders.com/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "gd-ai",
+      "title": "Game AI",
+      "icon": "🤖",
+      "stage": 3,
+      "level": "advanced",
+      "order": 14,
+      "description": "NPC behavior, pathfinding, and decision trees.",
+      "unlocks": [
+        "gd-multiplayer"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Unity NavMesh",
+          "url": "https://docs.unity3d.com/Manual/Navigation.html",
+          "type": "docs"
+        },
+        {
+          "title": "Game AI Programming",
+          "url": "https://www.gameaipro.com/",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "gd-multiplayer",
+      "title": "Multiplayer",
+      "icon": "👥",
+      "stage": 3,
+      "level": "advanced",
+      "order": 15,
+      "description": "Networking, Netcode, and online systems.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Unity Netcode",
+          "url": "https://docs-multiplayer.unity3d.com/",
+          "type": "docs"
+        },
+        {
+          "title": "Godot Multiplayer",
+          "url": "https://docs.godotengine.org/en/stable/tutorials/networking/high_level_multiplayer.html",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "gd-optimization",
+      "title": "Optimization",
+      "icon": "⚡",
+      "stage": 3,
+      "level": "advanced",
+      "order": 16,
+      "description": "Profiling, draw calls, and memory.",
+      "unlocks": [
+        "gd-testing-games"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Unity Profiler",
+          "url": "https://docs.unity3d.com/Manual/Profiler.html",
+          "type": "docs"
+        },
+        {
+          "title": "Unity Optimization",
+          "url": "https://docs.unity3d.com/Manual/MobileOptimizationPracticalGuide.html",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "gd-testing-games",
+      "title": "Game Testing",
+      "icon": "🧪",
+      "stage": 3,
+      "level": "advanced",
+      "order": 17,
+      "description": "QA testing and bug tracking.",
+      "unlocks": [
+        "gd-publishing"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Unity Test Framework",
+          "url": "https://docs.unity3d.com/Packages/com.unity.test-framework@latest",
+          "type": "docs"
+        },
+        {
+          "title": "Game Testing Guide",
+          "url": "https://www.gamedeveloper.com/disciplines/the-guide-to-game-testing",
+          "type": "docs"
+        }
+      ]
+    },
+    {
+      "id": "gd-publishing",
+      "title": "Publishing",
+      "icon": "📤",
+      "stage": 3,
+      "level": "advanced",
+      "order": 18,
+      "description": "Releasing games on platforms.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Steamworks",
+          "url": "https://partner.steamgames.com/doc/home",
+          "type": "docs"
+        },
+        {
+          "title": "Unity Publishing",
+          "url": "https://docs.unity3d.com/Manual/Publishing.html",
+          "type": "docs"
+        }
+      ]
+    }
+  ]
+}

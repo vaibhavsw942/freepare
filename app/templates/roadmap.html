@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>{{ role.name }} roadmap</h1>
+<div class="card"><div class="bar"><span style="width:{{ pct }}%"></span></div>
+<p class="muted" style="margin:.4rem 0 0">{{ done }} of {{ total }} topics done ({{ pct }}%)</p></div>
+{% for s in stages %}
+<h2 style="margin-top:1.5rem">{{ s.stage.name }}</h2>
+<div class="map">
+{% for t in s.topics %}
+  {% if t.state == 'locked' %}<div class="node locked">{% else %}<a class="node {{ t.state }}" href="{{ url_for('topic', tid=t.id) }}">{% endif %}
+    <div class="ico">{{ '🔒' if t.state == 'locked' else '✅' if t.state == 'done' else t.icon }}</div>
+    <strong>{{ t.title }}</strong>
+    <div class="muted" style="font-size:.85rem">{{ t.level|capitalize }}{% if not t.videos %} · videos soon{% endif %}</div>
+  {% if t.state == 'locked' %}</div>{% else %}</a>{% endif %}
+{% endfor %}
+</div>
+{% endfor %}
+{% endblock %}

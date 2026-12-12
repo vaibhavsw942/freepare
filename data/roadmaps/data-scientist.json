@@ -1,0 +1,449 @@
+{
+  "role": "Data Scientist",
+  "slug": "data-scientist",
+  "category": "Data & AI",
+  "source": "15 topics adapted from DevRoadmaps (ml-ai.json), MIT License; 3 topics written by us (origin: original). See THIRD_PARTY_NOTICES.md",
+  "stages": [
+    {
+      "number": 1,
+      "name": "Stage 1: Fundamentals",
+      "level": "fundamentals"
+    },
+    {
+      "number": 2,
+      "name": "Stage 2: Core Skills",
+      "level": "intermediate"
+    },
+    {
+      "number": 3,
+      "name": "Stage 3: Advanced and Job-ready",
+      "level": "advanced"
+    }
+  ],
+  "topics": [
+    {
+      "id": "ml-python",
+      "title": "Python for ML",
+      "icon": "🐍",
+      "stage": 1,
+      "level": "fundamentals",
+      "order": 1,
+      "description": "Python essentials for data science and ML.",
+      "unlocks": [
+        "ml-numpy"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Python Docs",
+          "url": "https://docs.python.org/3/",
+          "type": "docs"
+        },
+        {
+          "title": "freeCodeCamp Python",
+          "url": "https://www.freecodecamp.org/learn/scientific-computing-with-python/",
+          "type": "docs"
+        }
+      ],
+      "origin": "devroadmaps"
+    },
+    {
+      "id": "ml-numpy",
+      "title": "NumPy",
+      "icon": "🔢",
+      "stage": 1,
+      "level": "fundamentals",
+      "order": 2,
+      "description": "Numerical computing with arrays and linear algebra.",
+      "unlocks": [
+        "ml-pandas"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "NumPy Docs",
+          "url": "https://numpy.org/doc/stable/",
+          "type": "docs"
+        },
+        {
+          "title": "NumPy Tutorial",
+          "url": "https://www.youtube.com/watch?v=QUT1VHiLmmI",
+          "type": "docs"
+        }
+      ],
+      "origin": "devroadmaps"
+    },
+    {
+      "id": "ml-pandas",
+      "title": "Pandas",
+      "icon": "🐼",
+      "stage": 1,
+      "level": "fundamentals",
+      "order": 3,
+      "description": "Data manipulation and analysis with DataFrames.",
+      "unlocks": [
+        "ml-math"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Pandas Docs",
+          "url": "https://pandas.pydata.org/docs/",
+          "type": "docs"
+        },
+        {
+          "title": "Pandas Tutorial",
+          "url": "https://www.youtube.com/watch?v=vmEHCJofslg",
+          "type": "docs"
+        }
+      ],
+      "origin": "devroadmaps"
+    },
+    {
+      "id": "ml-math",
+      "title": "Math for ML",
+      "icon": "📐",
+      "stage": 1,
+      "level": "fundamentals",
+      "order": 4,
+      "description": "Linear algebra, calculus, statistics, and probability.",
+      "unlocks": [
+        "ml-preprocessing"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Khan Academy Linear Algebra",
+          "url": "https://www.khanacademy.org/math/linear-algebra",
+          "type": "docs"
+        },
+        {
+          "title": "3Blue1Brown Essence of Linear Algebra",
+          "url": "https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab",
+          "type": "docs"
+        },
+        {
+          "title": "Khan Academy Statistics",
+          "url": "https://www.khanacademy.org/math/statistics-probability",
+          "type": "docs"
+        }
+      ],
+      "origin": "devroadmaps"
+    },
+    {
+      "id": "ds-statistics",
+      "title": "Statistics and Probability",
+      "icon": "📊",
+      "stage": 1,
+      "level": "fundamentals",
+      "order": 5,
+      "description": "Mean, variance, distributions, sampling and the central limit theorem: the basics you need to read data and judge how sure a result is.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [],
+      "origin": "original"
+    },
+    {
+      "id": "ds-sql",
+      "title": "SQL for Data Analysis",
+      "icon": "🗄️",
+      "stage": 1,
+      "level": "fundamentals",
+      "order": 6,
+      "description": "Pulling data with SELECT, filters, joins, GROUP BY and window functions so you can prepare datasets straight from a database.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [],
+      "origin": "original"
+    },
+    {
+      "id": "ml-visualization",
+      "title": "Data Visualization",
+      "icon": "📊",
+      "stage": 2,
+      "level": "intermediate",
+      "order": 7,
+      "description": "Matplotlib, Seaborn, and Plotly.",
+      "unlocks": [
+        "ml-feature-engineering"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Matplotlib Tutorial",
+          "url": "https://matplotlib.org/stable/tutorials/index.html",
+          "type": "docs"
+        },
+        {
+          "title": "Seaborn Tutorial",
+          "url": "https://seaborn.pydata.org/tutorial.html",
+          "type": "docs"
+        }
+      ],
+      "origin": "devroadmaps"
+    },
+    {
+      "id": "ml-preprocessing",
+      "title": "Data Preprocessing",
+      "icon": "🧹",
+      "stage": 2,
+      "level": "intermediate",
+      "order": 8,
+      "description": "Cleaning, transforming, and preparing data.",
+      "unlocks": [
+        "ml-visualization"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Scikit-learn Preprocessing",
+          "url": "https://scikit-learn.org/stable/modules/preprocessing.html",
+          "type": "docs"
+        },
+        {
+          "title": "Towards Data Science Guide",
+          "url": "https://towardsdatascience.com/data-preprocessing-in-ml",
+          "type": "docs"
+        }
+      ],
+      "origin": "devroadmaps"
+    },
+    {
+      "id": "ml-feature-engineering",
+      "title": "Feature Engineering",
+      "icon": "🔧",
+      "stage": 2,
+      "level": "intermediate",
+      "order": 9,
+      "description": "Creating and selecting effective features.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Feature Engineering Guide",
+          "url": "https://machinelearningmastery.com/discover-feature-engineering-how-to-engineer-features/",
+          "type": "docs"
+        },
+        {
+          "title": "Kaggle Feature Engineering",
+          "url": "https://www.kaggle.com/learn/feature-engineering",
+          "type": "docs"
+        }
+      ],
+      "origin": "devroadmaps"
+    },
+    {
+      "id": "ml-supervised",
+      "title": "Supervised Learning",
+      "icon": "📋",
+      "stage": 2,
+      "level": "intermediate",
+      "order": 10,
+      "description": "Regression, classification, and evaluation metrics.",
+      "unlocks": [
+        "ml-unsupervised"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Scikit-learn Supervised",
+          "url": "https://scikit-learn.org/stable/supervised_learning.html",
+          "type": "docs"
+        },
+        {
+          "title": "Kaggle ML Course",
+          "url": "https://www.kaggle.com/learn/intro-to-machine-learning",
+          "type": "docs"
+        }
+      ],
+      "origin": "devroadmaps"
+    },
+    {
+      "id": "ml-unsupervised",
+      "title": "Unsupervised Learning",
+      "icon": "🔍",
+      "stage": 2,
+      "level": "intermediate",
+      "order": 11,
+      "description": "Clustering, dimensionality reduction, and anomalies.",
+      "unlocks": [
+        "ml-ensemble"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Scikit-learn Clustering",
+          "url": "https://scikit-learn.org/stable/modules/clustering.html",
+          "type": "docs"
+        },
+        {
+          "title": "Kaggle Unsupervised",
+          "url": "https://www.kaggle.com/learn/unsupervised-learning",
+          "type": "docs"
+        }
+      ],
+      "origin": "devroadmaps"
+    },
+    {
+      "id": "ml-crossval",
+      "title": "Cross Validation",
+      "icon": "✂️",
+      "stage": 2,
+      "level": "intermediate",
+      "order": 12,
+      "description": "K-fold, stratified, and model validation.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Scikit-learn CV",
+          "url": "https://scikit-learn.org/stable/modules/cross_validation.html",
+          "type": "docs"
+        },
+        {
+          "title": "Cross Validation Guide",
+          "url": "https://machinelearningmastery.com/k-fold-cross-validation/",
+          "type": "docs"
+        }
+      ],
+      "origin": "devroadmaps"
+    },
+    {
+      "id": "ds-ab-testing",
+      "title": "Hypothesis Testing and A/B Testing",
+      "icon": "🧪",
+      "stage": 3,
+      "level": "advanced",
+      "order": 13,
+      "description": "Turning a question into a testable hypothesis, p-values, confidence intervals, sample size, and reading the result of an A/B experiment.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [],
+      "origin": "original"
+    },
+    {
+      "id": "ml-time-series",
+      "title": "Time Series Analysis",
+      "icon": "📈",
+      "stage": 3,
+      "level": "advanced",
+      "order": 14,
+      "description": "Forecasting and time-based data.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "TF Time Series",
+          "url": "https://www.tensorflow.org/tutorials/structured_data/time_series",
+          "type": "docs"
+        },
+        {
+          "title": "Statsmodels",
+          "url": "https://www.statsmodels.org/stable/examples/index.html#time-series-analysis",
+          "type": "docs"
+        }
+      ],
+      "origin": "devroadmaps"
+    },
+    {
+      "id": "ml-ensemble",
+      "title": "Ensemble Methods",
+      "icon": "👥",
+      "stage": 3,
+      "level": "advanced",
+      "order": 15,
+      "description": "Random forests, gradient boosting, and stacking.",
+      "unlocks": [
+        "ml-crossval"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Scikit-learn Ensemble",
+          "url": "https://scikit-learn.org/stable/modules/ensemble.html",
+          "type": "docs"
+        },
+        {
+          "title": "XGBoost Docs",
+          "url": "https://xgboost.readthedocs.io/",
+          "type": "docs"
+        }
+      ],
+      "origin": "devroadmaps"
+    },
+    {
+      "id": "ml-deep-learning",
+      "title": "Deep Learning Basics",
+      "icon": "🧠",
+      "stage": 3,
+      "level": "advanced",
+      "order": 16,
+      "description": "Neural networks, activation functions, and backpropagation.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "3Blue1Brown Neural Networks",
+          "url": "https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi",
+          "type": "docs"
+        },
+        {
+          "title": "Deep Learning AI Course",
+          "url": "https://www.deeplearning.ai/courses/deep-learning-specialization/",
+          "type": "docs"
+        }
+      ],
+      "origin": "devroadmaps"
+    },
+    {
+      "id": "ml-deployment",
+      "title": "Model Deployment",
+      "icon": "🚀",
+      "stage": 3,
+      "level": "advanced",
+      "order": 17,
+      "description": "Serving models with FastAPI, Docker, and cloud.",
+      "unlocks": [],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "TF Serving",
+          "url": "https://www.tensorflow.org/tfx/guide/serving",
+          "type": "docs"
+        },
+        {
+          "title": "FastAPI ML",
+          "url": "https://fastapi.tiangolo.com/",
+          "type": "docs"
+        }
+      ],
+      "origin": "devroadmaps"
+    },
+    {
+      "id": "ml-ethics",
+      "title": "AI Ethics",
+      "icon": "⚖️",
+      "stage": 3,
+      "level": "advanced",
+      "order": 18,
+      "description": "Bias, fairness, interpretability, and responsibility.",
+      "unlocks": [
+        "ml-time-series"
+      ],
+      "videos": [],
+      "reference_links": [
+        {
+          "title": "Google AI Ethics",
+          "url": "https://ai.google/responsibility/",
+          "type": "docs"
+        },
+        {
+          "title": "ML Fairness",
+          "url": "https://fairlearn.org/",
+          "type": "docs"
+        }
+      ],
+      "origin": "devroadmaps"
+    }
+  ]
+}

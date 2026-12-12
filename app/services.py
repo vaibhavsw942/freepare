@@ -9,6 +9,7 @@ from datetime import date, datetime, timedelta
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROADMAP_DIR = os.path.join(HERE, "..", "data", "roadmaps")
+SAMPLE_CSV = os.path.join(HERE, "..", "data", "questions_sample.csv")
 
 # Roles that have no roadmap file yet: (slug, name, category). All 20 roles have one now.
 PENDING_ROLES = []
@@ -196,3 +197,21 @@ def question_stats(db):
             st[1] += 1
             st[0] += bool(it["is_correct"])
     return stats
+
+
+def seed_if_changed(db):
+    """Run seed() only when the roadmap/question files changed since the last run.
+    Makes serverless cold starts (Vercel) fast: no 360-topic re-seed on every start."""
+    import hashlib
+    h = hashlib.sha256()
+    for path in sorted(glob.glob(os.path.join(ROADMAP_DIR, "*.json"))) + [SAMPLE_CSV]:
+        if os.path.exists(path):
+            with open(path, "rb") as f:
+                h.update(f.read())
+    fp = h.hexdigest()
+    meta = db["meta"].find_one({"key": "seed"})
+    if meta and meta.get("fp") == fp and db["job_roles"].count_documents({}):
+        return False
+    seed(db)
+    db["meta"].update_one({"key": "seed"}, {"$set": {"fp": fp}}, upsert=True)
+    return True

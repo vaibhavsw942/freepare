@@ -25,7 +25,7 @@ def create_app(config=None):
     db = connect(app)
     app.db = db
     with db.batch():
-        svc.seed(db)
+        svc.seed_if_changed(db)
 
     # ---------- helpers ----------
     @app.before_request

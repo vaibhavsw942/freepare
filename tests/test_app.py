@@ -423,3 +423,14 @@ def test_theme_toggle_has_moon_and_sun(client):
     c, _ = client
     html = c.get("/login").get_data(as_text=True)
     assert "t-moon" in html and "t-sun" in html and "ic-sun" in html and "ic-moon" in html
+
+
+def test_seed_skipped_when_unchanged_and_vercel_needs_mongo(client, monkeypatch):
+    from app import services as svc
+    c, app = client
+    assert svc.seed_if_changed(app.db) is False          # already seeded by create_app
+    monkeypatch.setenv("VERCEL", "1")
+    monkeypatch.delenv("MONGO_URI", raising=False)
+    from app.db import connect
+    with pytest.raises(RuntimeError, match="MONGO_URI"):
+        connect(app)

@@ -177,7 +177,7 @@ def connect(app):
     uri = os.environ.get("MONGO_URI", "").strip()
     if uri:
         from pymongo import MongoClient
-        client = MongoClient(uri)
+        client = MongoClient(uri, serverSelectionTimeoutMS=8000)
         db = client[os.environ.get("MONGO_DB", "zerotohero")]
         for col, keys in (("users", ["email"]), ("topics", ["role", "id"]),
                           ("user_progress", ["user_id", "role", "topic_id"]),
@@ -185,5 +185,8 @@ def connect(app):
                           ("test_attempts", ["user_id"]), ("reports", ["status"])):
             db[col].create_index([(k, 1) for k in keys])
         return MongoWrapper(db)
+    if os.environ.get("VERCEL"):
+        raise RuntimeError("MONGO_URI is not set. In Vercel: Settings -> Environment Variables -> add MONGO_URI "
+                           "(and MONGO_DB, SECRET_KEY, ADMIN_EMAIL), then Redeploy.")
     path = app.config.get("LOCAL_DB_PATH") or os.path.join(app.root_path, "..", "data", "local_db.json")
     return FileStore(os.path.abspath(path))

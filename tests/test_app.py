@@ -434,3 +434,30 @@ def test_seed_skipped_when_unchanged_and_vercel_needs_mongo(client, monkeypatch)
     from app.db import connect
     with pytest.raises(RuntimeError, match="MONGO_URI"):
         connect(app)
+
+
+def test_bulk_video_upload(client):
+    c, app = client
+    signup(c, "admin@x.com")
+    r = c.get("/admin/content/videos/template.csv?role=python-developer")
+    head = r.get_data(as_text=True).splitlines()
+    assert head[0] == "role,topic_id,topic_title,video_title,video_url" and len(head) == 19
+    csv_text = "role,topic_id,topic_title,video_title,video_url\n" \
+               "python-developer,py-basics,Python Basics,Intro,https://youtu.be/abcDEF12345\n" \
+               "python-developer,py-basics,Python Basics,Part 2,https://www.youtube.com/watch?v=zzzYYY67890\n" \
+               "python-developer,py-flow,Control flow,,\n"
+    r = post(c, "/admin/content/videos/upload", {"role": "python-developer", "text": csv_text}, token(c, "/admin/content?role=python-developer"))
+    assert "Added 2 videos" in r.get_data(as_text=True) or r.status_code == 302
+    t = app.db["topics"].find_one({"role": "python-developer", "id": "py-basics"})
+    assert len(t["videos"]) == 2
+    # pasted headerless lines: topic number, title, link; duplicate is skipped
+    r = post(c, "/admin/content/videos/upload", {"role": "python-developer",
+             "text": "1, Intro again, https://youtu.be/abcDEF12345\n2, Flow, https://youtu.be/qqqWWW00000"}, token(c, "/admin/content?role=python-developer"))
+    t = app.db["topics"].find_one({"role": "python-developer", "id": "py-basics"})
+    assert len(t["videos"]) == 2
+    assert len(app.db["topics"].find_one({"role": "python-developer", "order": 2})["videos"]) == 1
+    # one bad row: nothing saved
+    before = app.db["topics"].count_documents({})
+    post(c, "/admin/content/videos/upload", {"role": "python-developer",
+         "text": "3, Good, https://youtu.be/okokok11111\n99, Bad topic, https://youtu.be/xx\n4, Bad link, https://example.com/a"}, token(c, "/admin/content?role=python-developer"))
+    assert not app.db["topics"].find_one({"role": "python-developer", "order": 3}).get("videos")

@@ -189,6 +189,40 @@ def register(app, db, admin_required, role_topics):
         return render_template("admin/content.html", roles=roles, slug=slug, topics=topics, counts=counts,
                                ready=sum(bool(t.get("videos")) for t in topics))
 
+    @app.route("/admin/content/videos/upload", methods=["POST"])
+    @admin_required
+    def admin_videos_upload():
+        slug = request.form.get("role") or "frontend-developer"
+        f = request.files.get("file")
+        text = f.read().decode("utf-8-sig", "ignore") if f and f.filename else request.form.get("text", "")
+        added, skipped, errors = svc.import_videos(db, text, slug)
+        for e in errors:
+            flash(e, "error")
+        if errors:
+            flash("Nothing was saved. Fix the rows above and try again.", "error")
+        elif not added and not skipped:
+            flash("No video links found. Fill the video_url column (or paste lines) and try again.", "error")
+        else:
+            flash(f"Added {added} video{'s' if added != 1 else ''}" + (f" ({skipped} already existed)." if skipped else "."), "ok")
+        return redirect(url_for("admin_content", role=slug))
+
+    @app.route("/admin/content/videos/template.csv")
+    @admin_required
+    def admin_videos_template():
+        """One row per topic (existing videos included, so it doubles as a backup). Fill video_url and upload."""
+        import csv
+        import io
+        slug = request.args.get("role") or "frontend-developer"
+        out = io.StringIO()
+        w = csv.writer(out)
+        w.writerow(svc.VIDEO_COLUMNS)
+        for t in role_topics(slug):
+            vids = t.get("videos") or [{"title": "", "url": ""}]
+            for v in vids:
+                w.writerow([slug, t["id"], t["title"], v.get("title", ""), v.get("url", "")])
+        return Response(out.getvalue(), mimetype="text/csv",
+                        headers={"Content-Disposition": f"attachment; filename=videos_{slug}.csv"})
+
     # ---------- questions ----------
     def topic_choices():
         out = []

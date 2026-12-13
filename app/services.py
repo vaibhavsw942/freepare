@@ -215,3 +215,74 @@ def seed_if_changed(db):
     seed(db)
     db["meta"].update_one({"key": "seed"}, {"$set": {"fp": fp}}, upsert=True)
     return True
+
+
+# ---------- bulk YouTube videos ----------
+VIDEO_COLUMNS = ["role", "topic_id", "topic_title", "video_title", "video_url"]
+
+
+def import_videos(db, text, default_role=None):
+    """Bulk-add YouTube videos. Rows: [role,] topic, [title,] url. `topic` can be the topic id,
+    its number (order) or its exact title. All rows are checked first; if any row is bad, nothing is saved.
+    Returns (added, skipped_duplicates, errors)."""
+    import csv
+    import io
+    text = (text or "").lstrip("﻿")
+    rows = [r for r in csv.reader(io.StringIO(text)) if any(c.strip() for c in r)]
+    if not rows:
+        return 0, 0, ["The file is empty."]
+    head = [c.strip().lower() for c in rows[0]]
+    alias = {"topic": "topic", "topic_id": "topic", "topic_no": "topic", "role": "role", "title": "title",
+             "video_title": "title", "url": "url", "video_url": "url", "link": "url", "youtube": "url"}
+    if "url" in {alias.get(h) for h in head} or "video_url" in head:
+        cols = [alias.get(h) for h in head]
+        data = rows[1:]
+    else:  # no header: topic,title,url  or  role,topic,title,url
+        cols = ["role", "topic", "title", "url"] if len(rows[0]) >= 4 else ["topic", "title", "url"]
+        if len(rows[0]) == 2:
+            cols = ["topic", "url"]
+        data = rows
+    topics_by_role, errors, plan = {}, [], []
+    for n, r in enumerate(data, start=2 if data is not rows else 1):
+        rec = {c: (r[i].strip() if i < len(r) else "") for i, c in enumerate(cols) if c}
+        url = rec.get("url", "")
+        if not url and not rec.get("topic"):
+            continue
+        role = (rec.get("role") or default_role or "").lower()
+        if not url:       # template rows that are still empty are simply skipped
+            continue
+        if role not in topics_by_role:
+            topics_by_role[role] = list(db["topics"].find({"role": role}))
+        ts = topics_by_role[role]
+        key = rec.get("topic", "").lower()
+        t = next((x for x in ts if x["id"].lower() == key or str(x.get("order")) == key
+                  or x["title"].lower() == key), None)
+        if not ts:
+            errors.append(f"Row {n}: unknown role '{role}'")
+        elif not t:
+            errors.append(f"Row {n}: topic '{rec.get('topic', '')}' not found in {role}")
+        elif not youtube_id(url):
+            errors.append(f"Row {n}: not a valid YouTube link")
+        else:
+            plan.append((t, rec.get("title") or "Video", url))
+    if errors:
+        return 0, 0, errors[:10]
+    added = skipped = 0
+    with db.batch():
+        for t in {id(p[0]): p[0] for p in plan}.values():
+            current = list(db["topics"].find_one({"_id": t["_id"]}).get("videos", []))
+            have = {youtube_id(v.get("url")) for v in current}
+            new = []
+            for pt, title, url in plan:
+                if pt["_id"] != t["_id"]:
+                    continue
+                vid = youtube_id(url)
+                if vid in have:
+                    skipped += 1
+                    continue
+                have.add(vid)
+                new.append({"title": title, "url": url})
+                added += 1
+            if new:
+                db["topics"].update_one({"_id": t["_id"]}, {"$set": {"videos": current + new}})
+    return added, skipped, []

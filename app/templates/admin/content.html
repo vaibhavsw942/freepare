@@ -5,6 +5,13 @@
 {% block admin %}
 <div class="card"><strong>{{ ready }} of {{ topics|length }} topics have videos</strong>
 <div class="bar" style="margin-top:.5rem"><span style="width:{{ 100 * ready // (topics|length or 1) }}%"></span></div></div>
+<div class="card"><h3>Add many videos at once</h3>
+  <p class="muted">1) Download the sheet for <strong>{{ slug }}</strong> (one row per topic) &nbsp;2) fill <code>video_title</code> and <code>video_url</code> in Excel (more rows for the same topic = more videos) &nbsp;3) upload it. Or paste lines like <code>1, Python basics, https://youtu.be/xxxx</code> (topic number or id, title, link). Videos that already exist are skipped.</p>
+  <a class="btn ghost small" href="{{ url_for('admin_videos_template', role=slug) }}">Download sheet (CSV)</a>
+  <form method="post" action="{{ url_for('admin_videos_upload') }}" enctype="multipart/form-data" style="margin-top:.7rem"><input type="hidden" name="_csrf" value="{{ csrf_token }}"><input type="hidden" name="role" value="{{ slug }}">
+    <input type="file" name="file" accept=".csv">
+    <textarea name="text" rows="4" placeholder="or paste here: topic number, title, YouTube link (one per line)"></textarea>
+    <button class="btn">Upload videos</button></form></div>
 {% for t in topics %}
 <div class="card topic-row" id="t-{{ t.id }}">
   <div class="trow-head"><div><span class="muted">{{ t.order }}.</span> <strong>{{ t.icon }} {{ t.title }}</strong>

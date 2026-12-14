@@ -50,8 +50,12 @@ class FileCollection:
         return doc["_id"]
 
     def insert_many(self, docs):
-        for d in docs:
-            self.insert_one(d)
+        with self.store.lock:
+            for d in docs:
+                d = dict(d)
+                d.setdefault("_id", uuid.uuid4().hex)
+                self.docs[d["_id"]] = d
+            self.store.save()
 
     def update_one(self, flt, update, upsert=False):
         with self.store.lock:
@@ -157,8 +161,11 @@ class MongoCollection:
         return doc["_id"]
 
     def insert_many(self, docs):
+        docs = [dict(d) for d in docs]
         for d in docs:
-            self.insert_one(d)
+            d.setdefault("_id", uuid.uuid4().hex)
+        for i in range(0, len(docs), 2000):      # one network call per 2000 docs, not per doc
+            self.col.insert_many(docs[i:i + 2000])
 
     def update_one(self, flt, update, upsert=False):
         if upsert:

@@ -106,8 +106,9 @@ def import_questions(db, text):
     for t in db["topics"].find():
         topic_ids.setdefault(t["role"], set()).add(t["id"])
     seen = {(q["role"], q["question"].strip().lower()) for q in db["mock_questions"].find()}
+    existing = set(seen)
     for n, row in enumerate(reader, start=2):
-        row = {k: (v or "").strip() for k, v in row.items()}
+        row = {k: (v or "").strip().replace('""', '"') for k, v in row.items()}
         if row["role"] not in roles:
             errors.append(f"Row {n}: unknown role '{row['role']}'")
             continue
@@ -118,7 +119,7 @@ def import_questions(db, text):
         if not row["question"] or not all(opts):
             errors.append(f"Row {n}: question and all 4 options are required")
             continue
-        if len(set(o.lower() for o in opts)) < 4:
+        if len(set(opts)) < 4:  # case-sensitive: "tail -f" and "tail -F" differ
             errors.append(f"Row {n}: options must be different")
             continue
         if row["correct"].upper() not in list("ABCD"):
@@ -126,6 +127,8 @@ def import_questions(db, text):
             continue
         key = (row["role"], row["question"].lower())
         if key in seen:
+            if key in existing:      # already in the bank (e.g. the sample questions): just skip it
+                continue
             errors.append(f"Row {n}: duplicate question")
             continue
         seen.add(key)

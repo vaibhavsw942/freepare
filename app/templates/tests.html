@@ -1,21 +1,56 @@
 {% extends "base.html" %}
 {% block body %}
 <h1>Mock tests</h1>
-<p class="muted">{{ total }} questions in your role's bank.</p>
-{% macro start(kind, label, topic=None, pack=None) %}
-<form method="post" action="{{ url_for('start_test') }}" style="display:inline"><input type="hidden" name="_csrf" value="{{ csrf_token }}">
-<input type="hidden" name="kind" value="{{ kind }}">{% if topic %}<input type="hidden" name="topic_id" value="{{ topic }}">{% endif %}{% if pack %}<input type="hidden" name="pack" value="{{ pack }}">{% endif %}
-<button class="btn small">{{ label }}</button></form>
+<p class="muted">{{ total }} questions in your role's bank. Choose how many questions and how much time per question.</p>
+
+{% macro chips(name, values, selected, suffix='') %}
+<div class="picks">{% for v in values %}<label class="pick"><input type="radio" name="{{ name }}" value="{{ v }}" {% if v == selected %}checked{% endif %}><span>{{ v }}{{ suffix }}</span></label>{% endfor %}</div>
 {% endmacro %}
-<div class="grid">
-  <div class="card"><h3>⚡ Quick Test</h3><p class="muted">10 random questions · ⏱️ 10 min.</p>{{ start('quick', 'Start') }}</div>
-  <div class="card"><h3>🏆 Full Mock</h3><p class="muted">Packs of up to {{ full_size }} questions · ⏱️ 1 min per question.</p>
-    {% for p in range(1, packs + 1) %}{{ start('full', 'Pack ' ~ p, pack=p) }} {% else %}<span class="muted">No questions yet</span>{% endfor %}</div>
+
+<div class="tgrid">
+  <form method="post" action="{{ url_for('start_test') }}" class="card tform" data-total-q>
+    <input type="hidden" name="_csrf" value="{{ csrf_token }}"><input type="hidden" name="kind" value="quick">
+    <h3>⚡ Quick Test</h3><p class="muted">Random questions from any topic.</p>
+    <div class="lbl">Questions</div>{{ chips('size', sizes, 10) }}
+    <div class="lbl">Time per question</div>{{ chips('secs', secs, default_secs, ' s') }}
+    <div class="tsum"><b data-sum>10 questions · 10 min</b><button class="btn small">Start</button></div>
+  </form>
+
+  <form method="post" action="{{ url_for('start_test') }}" class="card tform" data-total-q>
+    <input type="hidden" name="_csrf" value="{{ csrf_token }}"><input type="hidden" name="kind" value="full">
+    <h3>🏆 Full Mock</h3><p class="muted">Spread evenly over all topics. New random questions every time.</p>
+    <div class="presets">{% for n, name in presets %}<label class="preset"><input type="radio" name="size" value="{{ n }}" {% if n == 60 %}checked{% endif %}><span><big>{{ n }}</big>{{ name }}</span></label>{% endfor %}</div>
+    <div class="lbl">Time per question</div>{{ chips('secs', secs, default_secs, ' s') }}
+    <div class="tsum"><b data-sum>60 questions · 60 min</b><button class="btn small">Start</button></div>
+  </form>
 </div>
+
 <h2 style="margin-top:1.5rem">Topic-wise</h2>
-<div class="card"><table>
-{% for t in topics %}<tr><td>{{ t.icon }} {{ t.title }}</td><td class="muted">{{ t.count }} q</td><td>{% if t.count %}{{ start('topic', 'Start', topic=t.id) }}{% endif %}</td></tr>{% endfor %}
-</table></div>
+<div class="card" id="topicbox">
+  <div class="lbl" style="margin-top:0">Time per question (for all topics below)</div>{{ chips('topic_secs', secs, default_secs, ' s') }}
+  {% for t in topics %}
+  <form method="post" action="{{ url_for('start_test') }}" class="trow">
+    <input type="hidden" name="_csrf" value="{{ csrf_token }}"><input type="hidden" name="kind" value="topic"><input type="hidden" name="topic_id" value="{{ t.id }}"><input type="hidden" name="secs" value="{{ default_secs }}">
+    <div class="tname">{{ t.icon }} {{ t.title }}<div class="muted small">{{ t.count }} q</div></div>
+    {% if t.count %}<div class="rowend"><div class="picks sm">{% for v in sizes %}{% if v <= t.count or loop.first %}<label class="pick"><input type="radio" name="size" value="{{ v }}" {% if v == 10 %}checked{% endif %}><span>{{ v }}</span></label>{% endif %}{% endfor %}</div><button class="btn small">Start</button></div>{% endif %}
+  </form>
+  {% endfor %}
+</div>
+
 {% if recent %}<h2>Recent</h2><div class="card"><table>
 {% for a in recent %}<tr><td>{{ a.label }}</td><td>{{ a.correct }}/{{ a.total }} ({{ a.percent }}%)</td><td><a href="{{ url_for('result', aid=a._id) }}">Review</a></td></tr>{% endfor %}</table></div>{% endif %}
+
+<script>
+(function(){
+  function val(f,n){var e=f.querySelector('input[name="'+n+'"]:checked');return e?parseInt(e.value,10):0;}
+  document.querySelectorAll('[data-total-q]').forEach(function(f){
+    function upd(){var q=val(f,'size'),s=val(f,'secs'),m=Math.ceil(q*s/60);f.querySelector('[data-sum]').textContent=q+' questions · '+m+' min';}
+    f.addEventListener('change',upd);upd();
+  });
+  var box=document.getElementById('topicbox');
+  box.querySelectorAll('.trow').forEach(function(f){
+    f.addEventListener('submit',function(){f.querySelector('input[name="secs"]').value=val(box,'topic_secs')||60;});
+  });
+})();
+</script>
 {% endblock %}

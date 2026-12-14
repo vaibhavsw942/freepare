@@ -13,7 +13,10 @@ SAMPLE_CSV = os.path.join(HERE, "..", "data", "questions_sample.csv")
 
 # Roles that have no roadmap file yet: (slug, name, category). All 20 roles have one now.
 PENDING_ROLES = []
-SECONDS_PER_QUESTION = 60   # timed tests: 1 minute per question
+SECONDS_PER_QUESTION = 60   # default; the student can pick one of SECONDS_CHOICES
+SECONDS_CHOICES = (15, 30, 45, 60)
+SIZE_CHOICES = (10, 30, 60, 100)
+FULL_PRESETS = ((30, "Mini"), (60, "Standard"), (100, "Full"))
 GRACE_SECONDS = 60           # network slack after the timer ends
 LOGIN_MAX_FAILS = 5          # wrong passwords allowed ...
 LOGIN_WINDOW_MIN = 15        # ... within this many minutes, then locked for as long
@@ -144,18 +147,43 @@ def import_questions(db, text):
 
 
 # ---------- mock tests ----------
-def build_test(db, role, kind, topic_id=None, pack=1):
-    """Pick questions, shuffle questions and options. Correct answer is an option id, so shuffling is safe."""
+def clean_size(v, default=10):
+    try:
+        v = int(v)
+    except (TypeError, ValueError):
+        return default
+    return v if v in SIZE_CHOICES else default
+
+
+def clean_seconds(v):
+    try:
+        v = int(v)
+    except (TypeError, ValueError):
+        return SECONDS_PER_QUESTION
+    return v if v in SECONDS_CHOICES else SECONDS_PER_QUESTION
+
+
+def build_test(db, role, kind, topic_id=None, size=10):
+    """Pick `size` random questions, shuffle questions and options. Correct answer is an option id, so shuffling is safe.
+    Quick = random from the whole role. Topic = one topic. Full = spread evenly over all topics."""
     bank = db["mock_questions"].find({"role": role})
+    size = clean_size(size)
     if kind == "topic":
         bank = [q for q in bank if q["topic_id"] == topic_id]
-        size = TOPIC_TEST_SIZE
     elif kind == "full":
-        bank.sort(key=lambda q: q["_id"])
-        size = FULL_MOCK_SIZE
-        bank = bank[(pack - 1) * size: pack * size]
-    else:
-        size = QUICK_SIZE
+        by_topic = {}
+        for q in bank:
+            by_topic.setdefault(q["topic_id"], []).append(q)
+        for qs in by_topic.values():
+            random.shuffle(qs)
+        groups = list(by_topic.values())
+        random.shuffle(groups)
+        bank = []
+        while groups and len(bank) < size:          # round-robin: one question per topic at a time
+            for qs in list(groups):
+                bank.append(qs.pop())
+                if not qs:
+                    groups.remove(qs)
     random.shuffle(bank)
     picked = bank[:size]
     items = []

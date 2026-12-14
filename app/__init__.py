@@ -227,11 +227,11 @@ def create_app(config=None):
         for q in qs:
             per_topic[q["topic_id"]] = per_topic.get(q["topic_id"], 0) + 1
         topics = [dict(t, count=per_topic.get(t["id"], 0)) for t in role_topics(slug)]
-        packs = max(1, -(-len(qs) // svc.FULL_MOCK_SIZE)) if qs else 0
         recent = sorted(db["test_attempts"].find({"user_id": g.user["_id"], "status": "done"}),
                         key=lambda a: a["finished"], reverse=True)[:5]
-        return render_template("tests.html", total=len(qs), topics=topics, packs=packs,
-                               full_size=svc.FULL_MOCK_SIZE, recent=recent)
+        return render_template("tests.html", total=len(qs), topics=topics, recent=recent,
+                               sizes=svc.SIZE_CHOICES, secs=svc.SECONDS_CHOICES, presets=svc.FULL_PRESETS,
+                               default_secs=svc.SECONDS_PER_QUESTION)
 
     @app.route("/tests/start", methods=["POST"])
     @role_required
@@ -239,14 +239,16 @@ def create_app(config=None):
         slug = g.user["role"]
         kind = request.form.get("kind", "quick")
         tid = request.form.get("topic_id")
-        pack = int(request.form.get("pack") or 1)
-        items = svc.build_test(db, slug, kind, tid, pack)
+        size = svc.clean_size(request.form.get("size"))
+        per_q = svc.clean_seconds(request.form.get("secs"))
+        items = svc.build_test(db, slug, kind, tid, size)
         if not items:
             flash("No questions available for this test yet.", "error")
             return redirect(url_for("tests"))
-        label = {"quick": "Quick Test", "topic": "Topic Test", "full": f"Full Mock {pack}"}.get(kind, "Test")
+        label = {"quick": "Quick Test", "topic": "Topic Test", "full": "Full Mock"}.get(kind, "Test")
+        label = f"{label} ({len(items)} q, {per_q}s each)"
         started = datetime.now(timezone.utc)
-        limit = len(items) * svc.SECONDS_PER_QUESTION
+        limit = len(items) * per_q
         aid = db["test_attempts"].insert_one({"user_id": g.user["_id"], "role": slug, "kind": kind, "label": label,
                                               "items": items, "status": "started", "limit_sec": limit,
                                               "started": started.isoformat(),

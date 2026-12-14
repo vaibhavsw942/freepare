@@ -461,3 +461,30 @@ def test_bulk_video_upload(client):
     post(c, "/admin/content/videos/upload", {"role": "python-developer",
          "text": "3, Good, https://youtu.be/okokok11111\n99, Bad topic, https://youtu.be/xx\n4, Bad link, https://example.com/a"}, token(c, "/admin/content?role=python-developer"))
     assert not app.db["topics"].find_one({"role": "python-developer", "order": 3}).get("videos")
+
+
+
+def test_choose_size_and_time(client):
+    """Student picks how many questions and seconds per question; bad values fall back to safe defaults."""
+    c, app = client
+    signup(c)
+    post(c, "/roles/frontend-developer/select")
+    # bank big enough: clone sample questions of the role up to 150 distinct ones
+    base = list(app.db["mock_questions"].find({"role": "frontend-developer"}))
+    for i in range(150):
+        q = dict(base[i % len(base)]); q.pop("_id", None); q["question"] = f"{q['question']} #{i}"
+        app.db["mock_questions"].insert_one(q)
+    u = app.db["users"].find_one({"email": "u@x.com"})
+    html = c.get("/tests").get_data(as_text=True)
+    assert 'name="size"' in html and 'name="secs"' in html and "Time per question" in html
+    post(c, "/tests/start", {"kind": "quick", "size": "30", "secs": "15"})
+    a = app.db["test_attempts"].find_one({"user_id": u["_id"]})
+    assert len(a["items"]) == 30 and a["limit_sec"] == 30 * 15
+    app.db["test_attempts"].delete_many({})
+    post(c, "/tests/start", {"kind": "full", "size": "60", "secs": "30"})
+    a = app.db["test_attempts"].find_one({"user_id": u["_id"]})
+    assert len(a["items"]) == 60 and a["limit_sec"] == 60 * 30
+    app.db["test_attempts"].delete_many({})
+    post(c, "/tests/start", {"kind": "quick", "size": "7777", "secs": "5"})   # invalid -> 10 q, 60 s
+    a = app.db["test_attempts"].find_one({"user_id": u["_id"]})
+    assert len(a["items"]) == 10 and a["limit_sec"] == 600

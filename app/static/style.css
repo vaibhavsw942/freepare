@@ -207,3 +207,23 @@ h1 .ic,h2 .ic,h3 .ic{color:var(--primary)}
 .icon-btn .t-sun{display:none}
 :root[data-theme=dark] .icon-btn .t-moon{display:none}
 :root[data-theme=dark] .icon-btn .t-sun{display:inline;color:var(--xp)}
+
+/* ---- test setup (size / time chips) ---- */
+.tgrid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.picks{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
+.pick input,.preset input{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;margin:0;padding:0;border:0}
+.pick{position:relative;cursor:pointer}
+.pick span{display:inline-block;border:1.5px solid var(--line);border-radius:999px;padding:6px 15px;font-weight:600;background:var(--card);color:var(--text)}
+.pick input:checked+span{border-color:var(--primary);color:var(--primary);background:color-mix(in srgb,var(--primary) 10%,transparent)}
+.pick input:focus-visible+span{outline:2px solid var(--primary)}
+.picks.sm{gap:6px}.picks.sm .pick span{padding:3px 11px;font-size:.85rem}
+.lbl{font-size:.82rem;color:var(--muted);margin-top:8px}
+.tsum{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.presets{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.preset{position:relative;cursor:pointer}
+.preset span{display:block;text-align:center;border:1.5px solid var(--line);border-radius:14px;padding:10px 4px;background:var(--card);font-weight:600}
+.preset big{display:block;font-size:1.6rem;font-weight:800}
+.preset input:checked+span{border-color:var(--primary);background:color-mix(in srgb,var(--primary) 8%,transparent);color:var(--primary)}
+.trow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.trow .rowend{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.trow .picks{margin:0}
+.small{font-size:.8rem}

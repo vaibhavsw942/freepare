@@ -6,6 +6,7 @@ import secrets
 import smtplib
 from datetime import datetime, timedelta, timezone
 from email.message import EmailMessage
+from email.utils import formataddr, parseaddr
 
 from flask import flash, redirect, render_template, request, url_for
 from werkzeug.security import generate_password_hash
@@ -24,7 +25,8 @@ def send_mail(to, subject, body):
         print(f"\n[MAIL not configured] To: {to}\n{subject}\n{body}\n", flush=True)
         return False
     m = EmailMessage()
-    m["From"] = os.environ.get("MAIL_FROM") or os.environ.get("SMTP_USER", "")
+    addr = parseaddr(os.environ.get("MAIL_FROM") or os.environ.get("SMTP_USER", ""))[1]
+    m["From"] = formataddr((os.environ.get("MAIL_FROM_NAME", "ZeroToHero"), addr))
     m["To"], m["Subject"] = to, subject
     m.set_content(body)
     with smtplib.SMTP(host, int(os.environ.get("SMTP_PORT", 587)), timeout=15) as s:

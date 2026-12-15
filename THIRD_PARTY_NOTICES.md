@@ -1,6 +1,6 @@
 # Third-Party Notices
 
-Freepare includes roadmap data adapted from the following open-source project.
+Placify includes roadmap data adapted from the following open-source project.
 
 ## DevRoadmaps
 

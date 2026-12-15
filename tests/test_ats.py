@@ -68,7 +68,7 @@ def test_user_pages(client):
     assert c.get("/ats").status_code == 302
     signup(c)
     post(c, "/roles/python-developer/select")
-    assert "ATS Resume Score" in c.get("/ats").get_data(as_text=True)
+    assert "Check your resume" in c.get("/ats").get_data(as_text=True)
     r = post(c, "/ats", {"resume_text": GOOD, "role": "python-developer"}, token(c, "/ats"))
     assert "keyword match" in r.get_data(as_text=True)
     assert app.db["ats_checks"].count_documents({"kind": "ats"}) == 1

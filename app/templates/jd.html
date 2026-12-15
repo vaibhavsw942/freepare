@@ -2,31 +2,39 @@
 {% block title %}JD Match{% endblock %}
 {% block body %}
 {% include "_career_tabs.html" %}
-<div class="grid2">
+<div class="cx">
+{% if result %}
+{% set r = result %}
+{% set col = 'var(--success)' if r.percent >= 70 else 'var(--xp)' if r.percent >= 45 else 'var(--weak)' %}
+<div class="card cx-hero">
+  <div class="muted small">Match score · {{ names.get(role, role) }}</div>
+  <div class="cx-big">{{ r.percent }}<span>%</span></div>
+  <div class="bar"><i style="display:block;height:100%;width:{{ r.percent }}%;background:{{ col }}"></i></div>
+  <p class="muted" style="margin:.5rem 0 0">{{ 'Strong match' if r.percent >= 70 else 'Fair match' if r.percent >= 45 else 'Low match' }} · {{ r.matched|length }} of {{ r.total }} JD terms found in your resume{% if r.missing and r.after2 > r.percent %}. Adding just 2 missing terms (only if you have them) would take you to {{ r.after2 }}%{% endif %}.</p>
+</div>
+{% if r.groups %}<div class="card"><h3>Gap analysis</h3>
+{% for n, a, b in r.groups %}<div class="sbar"><span>{{ n }}</span><div class="track"><i style="width:{{ (100*a/b)|round }}%;background:{{ 'var(--success)' if a == b else 'var(--xp)' if a*2 >= b else 'var(--weak)' }}"></i></div><em>{{ a }}/{{ b }}</em></div>{% endfor %}</div>{% endif %}
+{% if r.missing %}<div class="card"><h3>Add to your resume</h3>
+{% for k in r.missing[:6] %}<div class="cx-tip"><i style="background:var(--weak)"></i><div>{{ k }}<div class="muted small">Appears in the job description, not in your resume</div></div></div>{% endfor %}
+<p class="muted small">Add a skill only if you truly have it. Not sure? <a href="{{ url_for('roadmap') }}">Learn it in your roadmap</a>.</p></div>{% endif %}
+<div class="card"><h3>✅ In your resume ({{ r.matched|length }})</h3><div class="chips">{% for k in r.matched %}<span class="kw ok">{{ k }}</span>{% else %}<span class="muted">None</span>{% endfor %}</div>
+<h3>❌ Not in your resume ({{ r.missing|length }})</h3><div class="chips">{% for k in r.missing %}<span class="kw no">{{ k }}</span>{% endfor %}</div></div>
+{% endif %}
 <div class="card">
-  <h2>🧩 Job Description Match</h2>
-  <p class="muted">Paste the job description. We check how many of its important skills appear in your resume.</p>
+  <h2>{{ 'Try another job' if result else 'Job Description Match' }}</h2>
+  <p class="muted">Paste the job description and your resume. We check how many of its important skills appear in your resume.</p>
   <form method="post" enctype="multipart/form-data"><input type="hidden" name="_csrf" value="{{ csrf_token }}">
     <label>Role</label>
-    <select name="role">{% for r in roles %}<option value="{{ r.slug }}" {{ 'selected' if r.slug == role }}>{{ r.name }}</option>{% endfor %}</select>
+    <select name="role">{% for r2 in roles %}<option value="{{ r2.slug }}" {{ 'selected' if r2.slug == role }}>{{ r2.name }}</option>{% endfor %}</select>
     <label>Job description</label>
-    <textarea name="jd" rows="8" required>{{ request.form.get('jd', '') }}</textarea>
-    <label>Resume file</label>
-    <input type="file" name="resume" accept=".pdf,.docx,.txt">
-    <label>…or paste resume text</label>
-    <textarea name="resume_text" rows="5"></textarea>
-    <button class="btn">Match</button>
+    <textarea name="jd" rows="6" required placeholder="Paste the full job description…">{{ request.form.get('jd', '') }}</textarea>
+    <label class="cx-drop" id="cxdrop"><span class="cx-ic">📎</span><b id="cxname">Upload resume</b><small class="muted">PDF, DOCX or TXT</small>
+      <input type="file" name="resume" accept=".pdf,.docx,.txt" onchange="document.getElementById('cxname').textContent=this.files[0]?this.files[0].name:'Upload resume';document.getElementById('cxdrop').classList.toggle('has',!!this.files[0])"></label>
+    <div class="muted small" style="text-align:center">or paste resume text</div>
+    <textarea name="resume_text" rows="4" placeholder="Paste resume text…"></textarea>
+    <button class="btn cx-go">Match my resume →</button>
   </form>
 </div>
-<div>
-{% if result %}
-<div class="card"><div class="scorebox"><div class="ring" style="--p:{{ result.percent }}"><b>{{ result.percent }}%</b></div>
-<div><h3>{{ 'Strong match' if result.percent >= 70 else 'Fair match' if result.percent >= 45 else 'Low match' }}</h3>
-<p class="muted">{{ result.matched|length }} of {{ result.total }} JD terms found in your resume</p></div></div></div>
-<div class="card"><h3>✅ In your resume</h3><div class="chips">{% for k in result.matched %}<span class="kw ok">{{ k }}</span>{% else %}<span class="muted">None</span>{% endfor %}</div>
-<h3>❌ Not in your resume</h3><div class="chips">{% for k in result.missing %}<span class="kw no">{{ k }}</span>{% endfor %}</div>
-<p class="muted small">Add a skill only if you truly have it.</p></div>
-{% endif %}
 {% if history %}<div class="card"><h3>Recent matches</h3>{% for h in history %}<div class="row"><span>{{ names.get(h.role, h.role) }}</span><b>{{ h.score }}%</b><span class="muted">{{ h.created[:10] }}</span></div>{% endfor %}</div>{% endif %}
-</div></div>
+</div>
 {% endblock %}

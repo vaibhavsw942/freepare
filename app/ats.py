@@ -156,7 +156,16 @@ def jd_match(resume, jd, keywords):
     hit = [x for x in terms if has_term(t, x)]
     miss = [x for x in terms if x not in hit]
     pct = round(100 * len(hit) / len(terms)) if terms else 0
-    return {"percent": pct, "matched": hit, "missing": miss, "total": len(terms)}
+    known = {k["keyword"].lower() for k in keywords}
+    groups = []
+    for name, pick in (("Role skills", lambda x: x.lower() in known), ("Other JD terms", lambda x: x.lower() not in known)):
+        tot = [x for x in terms if pick(x)]
+        if tot:
+            groups.append((name, len([x for x in tot if x in hit]), len(tot)))
+    # what the score would be after adding the first 2 missing terms
+    after = round(100 * (len(hit) + min(2, len(miss))) / len(terms)) if terms else 0
+    return {"percent": pct, "matched": hit, "missing": miss, "total": len(terms),
+            "groups": groups, "after2": after}
 
 
 # ---------- keyword CSV / benchmark ----------

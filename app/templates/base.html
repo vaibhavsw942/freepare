@@ -16,7 +16,7 @@
   {% if me %}
   <div class="links">
     {% if me.role %}
-    <a class="{{ 'on' if ep == 'dashboard' }}" href="{{ url_for('dashboard') }}"><i>🏠</i><span>Today</span></a>
+    <a class="{{ 'on' if ep == 'dashboard' }}" href="{{ url_for('dashboard') }}"><i>🏠</i><span>Dashboard</span></a>
     <a class="{{ 'on' if ep in ('roadmap','topic','complete') }}" href="{{ url_for('roadmap') }}"><i>🗺️</i><span>Roadmap</span></a>
     <a class="{{ 'on' if ep in ('tests','take_test','result','start_test','submit_test') }}" href="{{ url_for('tests') }}"><i>📝</i><span>Mock Tests</span></a>
     <a class="{{ 'on' if ep in ('ats_check','jd_match','interview') }}" href="{{ url_for('ats_check') }}"><i>🎯</i><span>Career</span></a>

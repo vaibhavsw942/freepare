@@ -111,13 +111,13 @@ def create_app(config=None):
             elif db["users"].find_one({"email": email}):
                 flash("This email is already registered. Please log in.", "error")
             else:
-                admin = email == os.environ.get("ADMIN_EMAIL", "").strip().lower() and bool(email)
-                uid = db["users"].insert_one({"name": name, "email": email, "password_hash": generate_password_hash(pw),
-                                              "role": None, "xp": 0, "streak": 0, "last_active": None,
-                                              "is_admin": admin, "created": datetime.now(timezone.utc).isoformat()})
-                session.clear()
-                session["uid"] = uid
-                return redirect(url_for("welcome"))
+                from .reset import start_signup
+                if start_signup(db, email, name, generate_password_hash(pw)):
+                    session.clear()
+                    session["signup_email"] = email
+                    flash("We sent a 6-digit OTP to your email. Enter it to finish sign up.", "ok")
+                    return redirect(url_for("verify_email"))
+                flash("Could not send the email right now. Please check the address and try again.", "error")
         return render_template("auth.html", mode="register")
 
     @app.route("/login", methods=["GET", "POST"])

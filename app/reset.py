@@ -35,6 +35,26 @@ def send_mail(to, subject, body):
     return True
 
 
+def start_signup(db, email, name, pw_hash):
+    """Save a pending sign-up and email an OTP. Returns False if the email could not be sent."""
+    n = datetime.now(timezone.utc)
+    otp = f"{secrets.randbelow(10**6):06d}"
+    db["signups"].delete_many({"email": email})
+    db["signups"].insert_one({"email": email, "name": name, "password_hash": pw_hash, "hash": _h(email + otp),
+                              "tries": 0, "created": n.isoformat(),
+                              "expires": (n + timedelta(minutes=TTL_MIN)).isoformat()})
+    try:
+        send_mail(email, "Verify your email for ZeroToHero",
+                  f"Hi {name},\n\nYour verification OTP is: {otp}\n\n"
+                  f"It is valid for {TTL_MIN} minutes. Do not share it with anyone.\n"
+                  "If you didn't sign up, ignore this email.")
+    except Exception as e:
+        print("Mail error:", e, flush=True)
+        db["signups"].delete_many({"email": email})
+        return False
+    return True
+
+
 def register(app, db):
     from flask import session
     now = lambda: datetime.now(timezone.utc)
@@ -111,3 +131,50 @@ def register(app, db):
                 flash("Password changed. Please log in.", "ok")
                 return redirect(url_for("login"))
         return render_template("reset_new.html")
+
+    @app.route("/verify", methods=["GET", "POST"])
+    def verify_email():
+        """Finish sign-up: the account is created only after the emailed OTP is correct."""
+        email = session.get("signup_email")
+        rec = db["signups"].find_one({"email": email}) if email else None
+        if not rec:
+            flash("Please sign up first.", "error")
+            return redirect(url_for("register"))
+        if request.method == "POST":
+            otp = request.form.get("otp", "").strip()
+            if rec["expires"] < now().isoformat() or rec["tries"] >= MAX_TRIES:
+                flash("OTP expired or too many wrong tries. Please sign up again.", "error")
+                db["signups"].delete_many({"email": email})
+                return redirect(url_for("register"))
+            if not secrets.compare_digest(_h(email + otp), rec["hash"]):
+                db["signups"].update_one({"_id": rec["_id"]}, {"$inc": {"tries": 1}})
+                flash("Wrong OTP.", "error")
+            elif db["users"].find_one({"email": email}):
+                db["signups"].delete_many({"email": email})
+                flash("This email is already registered. Please log in.", "error")
+                return redirect(url_for("login"))
+            else:
+                admin = email == os.environ.get("ADMIN_EMAIL", "").strip().lower() and bool(email)
+                uid = db["users"].insert_one({"name": rec["name"], "email": email, "password_hash": rec["password_hash"],
+                                              "role": None, "xp": 0, "streak": 0, "last_active": None,
+                                              "is_admin": admin, "email_verified": True,
+                                              "created": now().isoformat()})
+                db["signups"].delete_many({"email": email})
+                session.clear()
+                session["uid"] = uid
+                return redirect(url_for("welcome"))
+        return render_template("verify.html", email=email)
+
+    @app.route("/verify/resend", methods=["POST"])
+    def verify_resend():
+        email = session.get("signup_email")
+        rec = db["signups"].find_one({"email": email}) if email else None
+        if not rec:
+            return redirect(url_for("register"))
+        if rec["created"] > (now() - timedelta(seconds=45)).isoformat():
+            flash("Please wait a few seconds before asking for a new OTP.", "error")
+        elif start_signup(db, email, rec["name"], rec["password_hash"]):
+            flash("A new OTP has been sent.", "ok")
+        else:
+            flash("Could not send the email right now. Try again.", "error")
+        return redirect(url_for("verify_email"))

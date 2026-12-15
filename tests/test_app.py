@@ -23,8 +23,22 @@ def post(c, path, data=None, tok=None):
     return c.post(path, data=data, follow_redirects=True)
 
 
+def signup_start(c, email="u@x.com", pw="password1"):
+    """Fill the sign-up form; returns (response, emailed OTP or None)."""
+    import app.reset as rs
+    sent, orig = [], rs.send_mail
+    rs.send_mail = lambda to, subj, body: sent.append(body)
+    try:
+        r = post(c, "/register", {"name": "Test", "email": email, "password": pw}, token(c, "/register"))
+    finally:
+        rs.send_mail = orig
+    m = re.search(r"OTP is: (\d{6})", sent[0]) if sent else None
+    return r, (m.group(1) if m else None)
+
+
 def signup(c, email="u@x.com"):
-    return post(c, "/register", {"name": "Test", "email": email, "password": "password1"}, token(c, "/register"))
+    _, otp = signup_start(c, email)
+    return post(c, "/verify", {"otp": otp}, token(c, "/verify"))
 
 
 def test_seed_counts(client):
@@ -533,3 +547,31 @@ def test_onboarding_roles_today_and_resume(client):
     a = app.db["test_attempts"].find_one({"user_id": u["_id"]})
     html = c.get(f"/tests/{a['_id']}").get_data(as_text=True)
     assert html.count('class="qline"') == len(a["items"]) and "PER=15" in html and "data-finish" in html
+
+
+def test_signup_email_verification(client):
+    c, app = client
+    r, otp = signup_start(c, "new@x.com")
+    assert "Verify your email" in r.get_data(as_text=True)
+    assert app.db["users"].find_one({"email": "new@x.com"}) is None      # no account yet
+    assert c.get("/dashboard").status_code == 302                         # not logged in
+    bad = "000000" if otp != "000000" else "111111"
+    assert "Wrong OTP" in post(c, "/verify", {"otp": bad}, token(c, "/verify")).get_data(as_text=True)
+    assert app.db["users"].find_one({"email": "new@x.com"}) is None
+    r = post(c, "/verify", {"otp": otp}, token(c, "/verify"))
+    assert "Which job are you preparing for" in r.get_data(as_text=True)
+    u = app.db["users"].find_one({"email": "new@x.com"})
+    assert u and u["email_verified"] is True
+    assert app.db["signups"].count_documents({}) == 0
+
+
+def test_signup_otp_lockout_and_open_verify(client):
+    c, app = client
+    assert "Please sign up first" in c.get("/verify", follow_redirects=True).get_data(as_text=True)
+    _, otp = signup_start(c, "a@x.com")
+    bad = "000000" if otp != "000000" else "111111"
+    for _ in range(5):
+        post(c, "/verify", {"otp": bad}, token(c, "/verify"))
+    r = post(c, "/verify", {"otp": otp}, token(c, "/verify"))             # right OTP, but locked out
+    assert "expired or too many" in r.get_data(as_text=True)
+    assert app.db["users"].find_one({"email": "a@x.com"}) is None

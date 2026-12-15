@@ -42,7 +42,7 @@ def send_mail(to, subject, body, html=None):
 
 def otp_html(name, otp, heading, note):
     name = escape(name or "")
-    site = os.environ.get("SITE_URL", "https://freepare.vercel.app").rstrip("/")
+    site = os.environ.get("SITE_URL", "https://placx.vercel.app").rstrip("/")
     return f"""<div style="background:#f4f4fa;padding:24px 12px;font-family:Arial,Helvetica,sans-serif">
 <table role="presentation" width="100%" style="max-width:460px;margin:0 auto;background:#ffffff;border-radius:14px;padding:28px 24px;text-align:center">
 <tr><td><img src="{site}/static/brand/logo-192.png" width="56" height="56" alt="Placx" style="border-radius:14px">

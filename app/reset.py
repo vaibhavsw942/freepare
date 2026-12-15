@@ -1,6 +1,7 @@
 """Forgot / reset password by emailed 6-digit OTP. Sends via SMTP (e.g. Brevo); if SMTP is not
 configured, the OTP is printed in the terminal (fine for local use)."""
 import hashlib
+from html import escape
 import os
 import secrets
 import smtplib
@@ -19,16 +20,18 @@ def _h(t):
     return hashlib.sha256(t.encode()).hexdigest()
 
 
-def send_mail(to, subject, body):
+def send_mail(to, subject, body, html=None):
     host = os.environ.get("SMTP_HOST")
     if not host:
         print(f"\n[MAIL not configured] To: {to}\n{subject}\n{body}\n", flush=True)
         return False
     m = EmailMessage()
     addr = parseaddr(os.environ.get("MAIL_FROM") or os.environ.get("SMTP_USER", ""))[1]
-    m["From"] = formataddr((os.environ.get("MAIL_FROM_NAME", "ZeroToHero"), addr))
+    m["From"] = formataddr((os.environ.get("MAIL_FROM_NAME", "Freepare"), addr))
     m["To"], m["Subject"] = to, subject
     m.set_content(body)
+    if html:
+        m.add_alternative(html, subtype="html")
     with smtplib.SMTP(host, int(os.environ.get("SMTP_PORT", 587)), timeout=15) as s:
         s.starttls()
         if os.environ.get("SMTP_USER"):
@@ -37,19 +40,41 @@ def send_mail(to, subject, body):
     return True
 
 
+def otp_html(name, otp, heading, note):
+    name = escape(name or "")
+    site = os.environ.get("SITE_URL", "https://freepare.vercel.app").rstrip("/")
+    return f"""<div style="background:#f4f4fa;padding:24px 12px;font-family:Arial,Helvetica,sans-serif">
+<table role="presentation" width="100%" style="max-width:460px;margin:0 auto;background:#ffffff;border-radius:14px;padding:28px 24px;text-align:center">
+<tr><td><img src="{site}/static/brand/logo-192.png" width="56" height="56" alt="Freepare" style="border-radius:14px">
+<div style="font-size:22px;font-weight:800;color:#1b1b2f;margin-top:8px">Freepare</div>
+<div style="font-size:13px;color:#6b6b85;margin-bottom:22px">Job preparation platform</div>
+<div style="font-size:16px;color:#1b1b2f;margin-bottom:6px">Hi {name},</div>
+<div style="font-size:14px;color:#6b6b85;margin-bottom:16px">{heading}</div>
+<div style="font-size:34px;letter-spacing:8px;font-weight:800;color:#5B4FE5;background:#f0eefe;border-radius:12px;padding:14px 0;margin:0 12px">{otp}</div>
+<div style="font-size:13px;color:#6b6b85;margin-top:16px">Valid for {TTL_MIN} minutes. Do not share this code with anyone.</div>
+<div style="font-size:12px;color:#9a9ab5;margin-top:14px">{note}</div></td></tr></table></div>"""
+
+
 def start_signup(db, email, name, pw_hash):
-    """Save a pending sign-up and email an OTP. Returns False if the email could not be sent."""
+    """Save a pending sign-up and email an OTP. Returns False if the email could not be sent.
+    A second request within 45 s does not send another mail (stops 3-4 mails from double clicks)."""
     n = datetime.now(timezone.utc)
+    old = db["signups"].find_one({"email": email})
+    if old and old["created"] > (n - timedelta(seconds=45)).isoformat():
+        db["signups"].update_one({"_id": old["_id"]}, {"$set": {"name": name, "password_hash": pw_hash}})
+        return True
     otp = f"{secrets.randbelow(10**6):06d}"
     db["signups"].delete_many({"email": email})
     db["signups"].insert_one({"email": email, "name": name, "password_hash": pw_hash, "hash": _h(email + otp),
                               "tries": 0, "created": n.isoformat(),
                               "expires": (n + timedelta(minutes=TTL_MIN)).isoformat()})
     try:
-        send_mail(email, "Verify your email for ZeroToHero",
+        send_mail(email, "Verify your email for Freepare",
                   f"Hi {name},\n\nYour verification OTP is: {otp}\n\n"
                   f"It is valid for {TTL_MIN} minutes. Do not share it with anyone.\n"
-                  "If you didn't sign up, ignore this email.")
+                  "If you didn't sign up, ignore this email.",
+                  otp_html(name, otp, "Use this code to verify your email and finish sign up.",
+                           "If you didn't sign up, you can ignore this email."))
     except Exception as e:
         print("Mail error:", e, flush=True)
         db["signups"].delete_many({"email": email})
@@ -68,7 +93,8 @@ def register(app, db):
             u = db["users"].find_one({"email": email})
             cutoff = (now() - timedelta(minutes=10)).isoformat()
             recent = [r for r in db["password_resets"].find({"user_id": u["_id"]}) if r["created"] > cutoff] if u else []
-            if u and not u.get("blocked") and len(recent) < 3:
+            fresh = [r for r in recent if r["created"] > (now() - timedelta(seconds=45)).isoformat()]
+            if u and not u.get("blocked") and len(recent) < 3 and not fresh:
                 otp = f"{secrets.randbelow(10**6):06d}"
                 db["password_resets"].delete_many({"user_id": u["_id"]})
                 db["password_resets"].insert_one({
@@ -76,10 +102,12 @@ def register(app, db):
                     "created": now().isoformat(),
                     "expires": (now() + timedelta(minutes=TTL_MIN)).isoformat()})
                 try:
-                    send_mail(email, "Your ZeroToHero password reset OTP",
+                    send_mail(email, "Your Freepare password reset OTP",
                               f"Hi {u.get('name', '')},\n\nYour OTP is: {otp}\n\n"
                               f"It is valid for {TTL_MIN} minutes. Do not share it with anyone.\n"
-                              "If you didn't ask for this, ignore this email.")
+                              "If you didn't ask for this, ignore this email.",
+                              otp_html(u.get("name", ""), otp, "Use this code to reset your password.",
+                                       "If you didn't ask for this, you can ignore this email."))
                 except Exception as e:  # don't reveal whether the email exists
                     print("Mail error:", e, flush=True)
             session["reset_email"] = email

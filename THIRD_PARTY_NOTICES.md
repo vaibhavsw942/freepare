@@ -1,6 +1,6 @@
 # Third-Party Notices
 
-ZeroToHero Prep includes roadmap data adapted from the following open-source project.
+Freepare includes roadmap data adapted from the following open-source project.
 
 ## DevRoadmaps
 

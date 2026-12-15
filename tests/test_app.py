@@ -27,7 +27,7 @@ def signup_start(c, email="u@x.com", pw="password1"):
     """Fill the sign-up form; returns (response, emailed OTP or None)."""
     import app.reset as rs
     sent, orig = [], rs.send_mail
-    rs.send_mail = lambda to, subj, body: sent.append(body)
+    rs.send_mail = lambda to, subj, body, html=None: sent.append(body)
     try:
         r = post(c, "/register", {"name": "Test", "email": email, "password": pw}, token(c, "/register"))
     finally:
@@ -575,3 +575,17 @@ def test_signup_otp_lockout_and_open_verify(client):
     r = post(c, "/verify", {"otp": otp}, token(c, "/verify"))             # right OTP, but locked out
     assert "expired or too many" in r.get_data(as_text=True)
     assert app.db["users"].find_one({"email": "a@x.com"}) is None
+
+
+def test_signup_double_click_sends_one_mail(client):
+    import app.reset as rs
+    c, app = client
+    sent, orig = [], rs.send_mail
+    rs.send_mail = lambda to, subj, body, html=None: sent.append((subj, html))
+    try:
+        for _ in range(4):
+            post(c, "/register", {"name": "<b>x</b>", "email": "d@x.com", "password": "password1"}, token(c, "/register"))
+    finally:
+        rs.send_mail = orig
+    assert len(sent) == 1
+    assert "Freepare" in sent[0][0] and "<b>x</b>" not in sent[0][1] and "&lt;b&gt;" in sent[0][1]

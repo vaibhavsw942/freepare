@@ -6,11 +6,45 @@
 <p class="muted">{{ t.description }}</p>
 {% for v in videos %}
   <h3>{{ v.title }}</h3>
-  <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{{ v.yt }}" title="{{ v.title }}" allowfullscreen loading="lazy"></iframe></div>
+  {% if v.start %}<p class="muted small vr-note" id="note_{{ v.yt }}">▶ Resuming from {{ v.start|mmss }} where you stopped. <a href="#" data-restart="{{ v.yt }}">Start from the beginning</a></p>{% elif v.watched %}<p class="muted small">✓ You watched this video.</p>{% endif %}
+  <div class="video"><iframe id="yt_{{ v.yt }}" data-yt="{{ v.yt }}" data-start="{{ v.start }}" src="https://www.youtube-nocookie.com/embed/{{ v.yt }}?enablejsapi=1&rel=0&start={{ v.start }}&origin={{ request.host_url.rstrip('/') | urlencode }}" title="{{ v.title }}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
 {% else %}
   <div class="card"><strong>Video lessons coming soon.</strong><p class="muted" style="margin:0">You can still mark this topic complete to move on.</p></div>
 {% endfor %}
 {% if state == 'open' %}
 <form method="post" action="{{ url_for('complete', tid=t.id) }}"><input type="hidden" name="_csrf" value="{{ csrf_token }}"><button class="btn">Mark complete (+10 XP)</button></form>
 {% else %}<span class="pill">✅ Completed</span>{% endif %}
+{% endblock %}
+{% block scripts %}
+{% if videos %}
+<script>
+/* Remember where the user stopped in each video (saved every 10 s, on pause and when leaving the page). */
+(function(){
+  var URL={{ url_for('video_progress', tid=t.id)|tojson }}, TOKEN={{ csrf_token|tojson }}, players={};
+  function send(yt,p,beacon){
+    try{
+      var t=Math.floor(p.getCurrentTime()||0), d=Math.floor(p.getDuration()||0);
+      if(t<3 && !d) return;
+      var f=new FormData(); f.append('_csrf',TOKEN); f.append('yt',yt); f.append('seconds',t); f.append('duration',d);
+      if(beacon && navigator.sendBeacon){navigator.sendBeacon(URL,f);} else {fetch(URL,{method:'POST',body:f,credentials:'same-origin',keepalive:true});}
+    }catch(e){}
+  }
+  function saveAll(beacon){Object.keys(players).forEach(function(yt){var p=players[yt]; if(p.getPlayerState && p.getPlayerState()!==-1 && p.getPlayerState()!==5) send(yt,p,beacon);});}
+  window.onYouTubeIframeAPIReady=function(){
+    [].forEach.call(document.querySelectorAll('iframe[data-yt]'),function(el){
+      var yt=el.dataset.yt;
+      players[yt]=new YT.Player(el.id,{events:{onStateChange:function(e){ if(e.data===2||e.data===0) send(yt,players[yt],false); }}});
+    });
+  };
+  var tag=document.createElement('script'); tag.src='https://www.youtube.com/iframe_api'; document.head.appendChild(tag);
+  setInterval(function(){Object.keys(players).forEach(function(yt){var p=players[yt]; if(p.getPlayerState && p.getPlayerState()===1) send(yt,p,false);});},10000);
+  document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='hidden') saveAll(true); });
+  window.addEventListener('pagehide',function(){saveAll(true);});
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('[data-restart]'); if(!a) return; e.preventDefault();
+    var p=players[a.dataset.restart]; if(p&&p.seekTo){p.seekTo(0,true);p.playVideo();} a.closest('.vr-note').hidden=true;
+  });
+})();
+</script>
+{% endif %}
 {% endblock %}

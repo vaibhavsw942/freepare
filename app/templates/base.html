@@ -11,12 +11,12 @@
 <script>try{var t=localStorage.getItem("z2h-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head><body>
 {% set ep = request.endpoint or '' %}
-<nav><div class="wrap navbar">
+{% block nav %}<nav><div class="wrap navbar">
   <a class="brand" href="/"><img class="logo" src="{{ url_for('static', filename='brand/logo-48.png') }}" alt="" width="32" height="32"> ZeroToHero<span class="brand-sub"> Prep</span></a>
   {% if me %}
   <div class="links">
     {% if me.role %}
-    <a class="{{ 'on' if ep == 'dashboard' }}" href="{{ url_for('dashboard') }}"><i>🏠</i><span>Dashboard</span></a>
+    <a class="{{ 'on' if ep == 'dashboard' }}" href="{{ url_for('dashboard') }}"><i>🏠</i><span>Today</span></a>
     <a class="{{ 'on' if ep in ('roadmap','topic','complete') }}" href="{{ url_for('roadmap') }}"><i>🗺️</i><span>Roadmap</span></a>
     <a class="{{ 'on' if ep in ('tests','take_test','result','start_test','submit_test') }}" href="{{ url_for('tests') }}"><i>📝</i><span>Mock Tests</span></a>
     <a class="{{ 'on' if ep in ('ats_check','jd_match','interview') }}" href="{{ url_for('ats_check') }}"><i>🎯</i><span>Career</span></a>
@@ -44,7 +44,7 @@
     <button id="themeBtn" class="icon-btn" type="button" aria-label="Toggle dark mode" title="Light / dark mode"><span class="t-moon">🌙</span><span class="t-sun">☀️</span></button>
   </div>
   {% endif %}
-</div></nav>
+</div></nav>{% endblock %}
 <main class="wrap {% block mainclass %}{% endblock %}">
 {% with msgs = get_flashed_messages(with_categories=true) %}{% for c, m in msgs %}<div class="flash {{ c }}">{{ m }}</div>{% endfor %}{% endwith %}
 {% block body %}{% endblock %}

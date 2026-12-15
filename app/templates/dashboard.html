@@ -1,23 +1,79 @@
 {% extends "base.html" %}
+{% block title %}Today{% endblock %}
 {% block body %}
-<h1>Hi {{ me.name }} 👋</h1>
-<p class="muted">Role: <strong>{{ role.name }}</strong></p>
-<div class="grid">
-  <div class="card"><div class="muted">Progress</div><div class="stat">{{ pct }}%</div><div class="bar"><span style="width:{{ pct }}%"></span></div><div class="muted">{{ done }}/{{ total }} topics</div></div>
-  <div class="card"><div class="muted">XP</div><div class="stat" style="color:var(--xp)">⭐ {{ me.xp or 0 }}</div></div>
-  <div class="card"><div class="muted">Streak</div><div class="stat" style="color:var(--xp)">🔥 {{ me.streak or 0 }} day(s)</div></div>
+<div class="td-top">
+  <section class="td-hero">
+    <div class="td-hi">Welcome back, {{ (me.name or 'there').split()[0] }} 👋</div>
+    {% if go %}
+    <h1>{{ 'Pick up where you left off' if resume else ('Start your roadmap' if done == 0 else 'Keep going') }}</h1>
+    <div class="td-sub">{{ role.name }}{% if go_stage %} · {{ go_stage }}{% endif %} · {{ go.title }}{% if resume %} · resume at {{ resume.seconds|mmss }}{% endif %}</div>
+    <div class="td-bar"><i style="width:{{ pct }}%"></i></div>
+    <div class="td-sub small">{{ pct }}% of the roadmap · {{ total - done }} topic{{ '' if total - done == 1 else 's' }} to go</div>
+    <a class="btn td-cta" href="{{ url_for('topic', tid=go.id) }}">▶ Continue: {{ go.title }}</a>
+    {% else %}
+    <h1>You finished the whole roadmap! 🎉</h1>
+    <div class="td-sub">{{ role.name }} · 100% complete. Take a full mock test to check yourself.</div>
+    <a class="btn td-cta" href="{{ url_for('tests') }}">Take a mock test</a>
+    {% endif %}
+  </section>
+  <section class="card td-goal">
+    <div class="muted">Today's goal</div>
+    <div class="ring" style="--p:{{ tasks_pct }}"><b>{{ tasks_done }}/{{ tasks|length }}</b><small>tasks</small></div>
+    <div class="muted small">Streak 🔥 {{ me.streak or 0 }} day{{ '' if (me.streak or 0) == 1 else 's' }}{% if tasks_done < tasks|length %} · keep it alive{% else %} · all done!{% endif %}</div>
+  </section>
 </div>
-<div class="card"><h3>Next up</h3>
-{% if next_topic %}<a class="btn" href="{{ url_for('topic', tid=next_topic.id) }}">{{ next_topic.icon }} {{ next_topic.title }}</a>
-{% else %}<p>🎉 You finished the whole roadmap!</p>{% endif %}</div>
-<div class="grid">
+
+<div class="td-mid">
+  <div>
+    <section class="card">
+      <div class="td-row"><div><h2 style="margin:0">Today's plan</h2><div class="muted small">Finish these to keep your streak</div></div><b class="td-count">{{ tasks_done }} / {{ tasks|length }}</b></div>
+      {% for t in tasks %}
+      <div class="td-task">
+        <span class="td-box{% if t.done %} on{% endif %}"></span>
+        <span class="td-task-txt"><b{% if t.done %} class="td-struck"{% endif %}>{{ t.label }}</b><small class="muted">{{ t.hint }}</small></span>
+        {% if t.href and not t.done %}<a class="btn small{% if not t.primary %} ghost{% endif %}" href="{{ t.href }}">Go</a>{% endif %}
+      </div>
+      {% endfor %}
+    </section>
+    <section class="card">
+      <h3>Continue learning</h3>
+      <div class="bar" style="margin:.5rem 0"><span style="width:{{ pct }}%"></span></div>
+      <div class="muted small">{{ role.name }} · {{ done }} of {{ total }} topics · <a href="{{ url_for('roadmap') }}">Open roadmap</a></div>
+    </section>
+  </div>
+  <div>
+    <section class="card">
+      <h3>Streak</h3>
+      <div class="stat" style="color:var(--xp)">🔥 {{ me.streak or 0 }} day{{ '' if (me.streak or 0) == 1 else 's' }}</div>
+      <div class="td-wk">{% for d in week %}<b class="{{ d.state }}{% if d.today %} now{% endif %}">{{ d.label }}</b>{% endfor %}</div>
+      <div class="muted small">⭐ {{ me.xp or 0 }} XP total</div>
+    </section>
+    <section class="card">
+      <h3>Weak areas</h3>
+      {% for w in weak[:3] %}<div style="color:var(--weak)">{{ w.title }} — {{ w.accuracy }}% <span class="muted small">({{ w.answered }} answered)</span></div>
+      {% else %}<p class="muted" style="margin:0">Take a few mock tests and weak topics will show here.</p>{% endfor %}
+    </section>
+    <section class="card">
+      <h3>Last test</h3>
+      {% if recent %}<div class="stat" style="color:var(--success)">{{ recent[0].correct }}/{{ recent[0].total }}</div>
+      <div class="muted small">{{ recent[0].label }} · {{ recent[0].percent }}%</div>
+      {% else %}<p class="muted" style="margin:0">No tests yet. <a href="{{ url_for('tests') }}">Take a quick test</a>.</p>{% endif %}
+    </section>
+  </div>
+</div>
+
+<div class="grid td-short td-bot">
+  <a class="card td-sc" href="{{ url_for('tests') }}"><b>⚡ Quick test</b><span class="muted small">10 questions, pick your own time</span></a>
+  {% if weak_go %}<a class="card td-sc" href="{{ url_for('topic', tid=weak_go.id) }}"><b>🎯 Fix a weak area</b><span class="muted small">{{ weak_go.title }} · {{ weak[0].accuracy }}% accuracy</span></a>
+  {% else %}<a class="card td-sc" href="{{ url_for('roadmap') }}"><b>🗺️ Open roadmap</b><span class="muted small">See every topic and stage</span></a>{% endif %}
+  <a class="card td-sc" href="{{ url_for('ats_check') }}"><b>📄 Check your resume</b><span class="muted small">ATS score for {{ role.name }}</span></a>
+</div>
+
+<div class="grid td-bot">
   <div class="card"><h3>Stage progress</h3>{% for s in stage_pct %}<div class="muted">{{ s.name }} · {{ s.pct }}%</div><div class="bar" style="margin-bottom:.6rem"><span style="width:{{ s.pct }}%"></span></div>{% endfor %}</div>
-  <div class="card"><h3>Weak areas</h3>
-    {% for w in weak %}<div style="color:var(--weak)">{{ w.title }} — {{ w.accuracy }}% <span class="muted">({{ w.answered }} answered)</span></div>
-    {% else %}<p class="muted">Take a few mock tests and weak topics will show here.</p>{% endfor %}</div>
+  <div class="card"><h3>Test scores</h3>
+  {% if chart.scores %}<canvas id="chart" height="110"></canvas>{% else %}<p class="muted" style="margin:0">No tests yet. <a href="{{ url_for('tests') }}">Take a quick test</a>.</p>{% endif %}</div>
 </div>
-<div class="card"><h3>Test scores</h3>
-{% if chart.scores %}<canvas id="chart" height="110"></canvas>{% else %}<p class="muted">No tests yet. <a href="{{ url_for('tests') }}">Take a quick test</a>.</p>{% endif %}</div>
 {% endblock %}
 {% block scripts %}
 {% if chart.scores %}

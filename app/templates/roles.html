@@ -1,18 +1,36 @@
 {% extends "base.html" %}
+{% block title %}Change role{% endblock %}
 {% block body %}
 <h1>Choose your job role</h1>
-{% for cat, rs in cats.items() %}
-<h3 class="muted" style="margin-top:1.2rem">{{ cat }}</h3>
-<div class="grid">
-{% for r in rs %}
-  <div class="card">
-    <h3>{{ r.name }}</h3>
+<p class="muted">Pick the role you want to prepare for. You can switch any time, your progress for each role is kept.</p>
+<input type="search" id="rlsearch" class="ob-search" placeholder="Search roles… (e.g. data, python)" aria-label="Search roles" autocomplete="off">
+<div class="rl-chips" id="rlchips">
+  <button type="button" class="rl-chip on" data-cat="">All {{ roles|length }}</button>
+  {% for c in cats %}<button type="button" class="rl-chip" data-cat="{{ c }}">{{ c }}</button>{% endfor %}
+</div>
+<div class="card rl-list" id="rllist">
+  {% for r in roles %}
+  <div class="rl-row" data-cat="{{ r.category }}" data-name="{{ (r.name ~ ' ' ~ r.category)|lower }}">
+    <span class="rl-ico gr{{ r.shade }}">{{ r.name|initials }}</span>
+    <div class="rl-name"><b>{{ r.name }}</b><small class="muted">{{ r.category }}</small></div>
+    <span class="muted rl-count">{{ r.topics }} topics</span>
     {% if r.ready %}
-      <form method="post" action="{{ url_for('select_role', slug=r.slug) }}"><input type="hidden" name="_csrf" value="{{ csrf_token }}">
-        <button class="btn small">{{ 'Continue' if me.role == r.slug else 'Select' }}</button></form>
+    <form method="post" action="{{ url_for('select_role', slug=r.slug) }}"><input type="hidden" name="_csrf" value="{{ csrf_token }}">
+      <button class="btn small{% if me.role != r.slug %} ghost{% endif %}">{{ 'Continue' if me.role == r.slug else 'Select' }}</button></form>
     {% else %}<span class="pill">Coming soon</span>{% endif %}
   </div>
-{% endfor %}
+  {% endfor %}
+  <p class="muted" id="rlnone" hidden style="margin:.8rem 0 0">No role matches your search.</p>
 </div>
-{% endfor %}
+<script>
+(function(){
+  var rows=[].slice.call(document.querySelectorAll('.rl-row')), cat='', q='';
+  function apply(){var n=0; rows.forEach(function(r){var ok=(!cat||r.dataset.cat===cat)&&(!q||r.dataset.name.indexOf(q)>-1); r.hidden=!ok; if(ok)n++;}); document.getElementById('rlnone').hidden=n>0;}
+  document.getElementById('rlsearch').addEventListener('input',function(e){q=e.target.value.trim().toLowerCase();apply();});
+  document.getElementById('rlchips').addEventListener('click',function(e){
+    var b=e.target.closest('.rl-chip'); if(!b)return;
+    [].forEach.call(document.querySelectorAll('.rl-chip'),function(x){x.classList.toggle('on',x===b);}); cat=b.dataset.cat; apply();
+  });
+})();
+</script>
 {% endblock %}

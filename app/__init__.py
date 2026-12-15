@@ -1,6 +1,6 @@
 import os
 import secrets
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from functools import wraps
 
 from flask import (Flask, abort, flash, g, redirect, render_template, request,
@@ -45,6 +45,9 @@ def create_app(config=None):
             g.user = None
             flash("Your account is blocked. Please contact the admin.", "error")
 
+    app.jinja_env.filters["initials"] = svc.initials
+    app.jinja_env.filters["mmss"] = svc.fmt_time
+
     @app.context_processor
     def inject():
         if "_csrf" not in session:
@@ -64,7 +67,7 @@ def create_app(config=None):
         @login_required
         def wrapper(*a, **kw):
             if not g.user.get("role"):
-                return redirect(url_for("roles"))
+                return redirect(url_for("welcome"))
             return fn(*a, **kw)
         return wrapper
 
@@ -114,7 +117,7 @@ def create_app(config=None):
                                               "is_admin": admin, "created": datetime.now(timezone.utc).isoformat()})
                 session.clear()
                 session["uid"] = uid
-                return redirect(url_for("roles"))
+                return redirect(url_for("welcome"))
         return render_template("auth.html", mode="register")
 
     @app.route("/login", methods=["GET", "POST"])
@@ -154,14 +157,43 @@ def create_app(config=None):
         return redirect(url_for("home"))
 
     # ---------- role choice ----------
+    def role_cards():
+        """All roles with topic counts, for the welcome and role pages."""
+        counts = {}
+        for t in db["topics"].find():
+            counts[t["role"]] = counts.get(t["role"], 0) + 1
+        out = []
+        for i, r in enumerate(sorted(db["job_roles"].find(), key=lambda r: (not r["ready"], r["category"], r["name"]))):
+            out.append(dict(r, topics=counts.get(r["slug"], 0), shade=i % 6 + 1))
+        return out
+
+    def choose_role(slug, back):
+        r = db["job_roles"].find_one({"slug": slug})
+        if not r or not r["ready"]:
+            flash("This roadmap is coming soon.", "error")
+            return redirect(url_for(back))
+        db["users"].update_one({"_id": g.user["_id"]}, {"$set": {"role": slug}})
+        return redirect(url_for("dashboard"))
+
+    @app.route("/welcome", methods=["GET", "POST"])
+    @login_required
+    def welcome():
+        """First page after sign-up: shown only until the user has picked a role."""
+        if g.user.get("role"):
+            return redirect(url_for("dashboard"))
+        if request.method == "POST":
+            return choose_role(request.form.get("role", ""), "welcome")
+        return render_template("welcome.html", roles=role_cards())
+
     @app.route("/roles")
     @login_required
     def roles():
-        all_roles = sorted(db["job_roles"].find(), key=lambda r: (not r["ready"], r["name"]))
-        cats = {}
-        for r in all_roles:
-            cats.setdefault(r["category"], []).append(r)
-        return render_template("roles.html", cats=cats)
+        cards = role_cards()
+        cats = []
+        for r in cards:
+            if r["category"] not in cats:
+                cats.append(r["category"])
+        return render_template("roles.html", roles=cards, cats=cats)
 
     @app.route("/roles/<slug>/select", methods=["POST"])
     @login_required
@@ -200,7 +232,32 @@ def create_app(config=None):
             flash("Finish the earlier topic first to unlock this one.", "error")
             return redirect(url_for("roadmap"))
         vids = [{"title": v.get("title", "Video"), "yt": svc.youtube_id(v.get("url"))} for v in t.get("videos", [])]
-        return render_template("topic.html", t=t, videos=[v for v in vids if v["yt"]], state=states[tid])
+        vids = [v for v in vids if v["yt"]]
+        saved = {p["yt"]: p for p in db["video_progress"].find({"user_id": g.user["_id"], "topic_id": tid})}
+        for v in vids:
+            p = saved.get(v["yt"])
+            v["start"] = int(p["seconds"]) if p and not p.get("done") else 0
+            v["watched"] = bool(p and p.get("done"))
+        return render_template("topic.html", t=t, videos=vids, state=states[tid])
+
+    @app.route("/topic/<tid>/progress", methods=["POST"])
+    @role_required
+    def video_progress(tid):
+        """Called by the topic page every few seconds while a video plays, so the user can resume later."""
+        slug = g.user["role"]
+        t = next((x for x in role_topics(slug) if x["id"] == tid), None)
+        if not t:
+            abort(404)
+        yt = request.form.get("yt", "")
+        if yt not in {svc.youtube_id(v.get("url")) for v in t.get("videos", [])}:
+            abort(400)
+        try:
+            seconds = float(request.form.get("seconds", 0))
+            duration = float(request.form.get("duration", 0))
+        except ValueError:
+            abort(400)
+        svc.save_video_progress(db, g.user, slug, tid, yt, seconds, duration)
+        return "", 204
 
     @app.route("/topic/<tid>/complete", methods=["POST"])
     @role_required
@@ -212,7 +269,8 @@ def create_app(config=None):
         states = states_for(topics, done_set(g.user["_id"], slug))
         if states[tid] == "open":
             db["user_progress"].insert_one({"user_id": g.user["_id"], "role": slug, "topic_id": tid,
-                                            "completed_at": datetime.now(timezone.utc).isoformat()})
+                                            "completed_at": datetime.now(timezone.utc).isoformat(),
+                                            "day": date.today().isoformat()})
             svc.touch_activity(db, g.user, xp=svc.XP_TOPIC)
             flash(f"Topic complete! +{svc.XP_TOPIC} XP", "ok")
         return redirect(url_for("roadmap"))
@@ -250,7 +308,7 @@ def create_app(config=None):
         started = datetime.now(timezone.utc)
         limit = len(items) * per_q
         aid = db["test_attempts"].insert_one({"user_id": g.user["_id"], "role": slug, "kind": kind, "label": label,
-                                              "items": items, "status": "started", "limit_sec": limit,
+                                              "items": items, "status": "started", "limit_sec": limit, "per_q": per_q,
                                               "started": started.isoformat(),
                                               "deadline": (started + timedelta(seconds=limit)).isoformat()})
         return redirect(url_for("take_test", aid=aid))
@@ -272,7 +330,8 @@ def create_app(config=None):
         total = len(a["items"])
         db["test_attempts"].update_one({"_id": a["_id"]}, {"$set": {
             "items": a["items"], "status": "done", "correct": correct, "total": total, "timed_out": timed_out,
-            "percent": round(100 * correct / total), "finished": datetime.now(timezone.utc).isoformat()}})
+            "percent": round(100 * correct / total), "finished": datetime.now(timezone.utc).isoformat(),
+            "day": date.today().isoformat()}})
         svc.touch_activity(db, g.user, xp=correct * 2)
 
     @app.route("/tests/<aid>")
@@ -286,7 +345,9 @@ def create_app(config=None):
             finish(a, {}, timed_out=True)
             return redirect(url_for("result", aid=aid))
         safe = [{"qid": i["qid"], "question": i["question"], "options": i["options"]} for i in a["items"]]
-        return render_template("take_test.html", a=a, items=safe, left=None if left is None else max(0, int(left)))
+        per_q = a.get("per_q") or (a["limit_sec"] // len(a["items"]) if a.get("limit_sec") else 0)
+        return render_template("take_test.html", a=a, items=safe, left=None if left is None else max(0, int(left)),
+                               per_q=per_q if left is not None else 0)
 
     @app.route("/tests/<aid>/submit", methods=["POST"])
     @role_required
@@ -309,27 +370,55 @@ def create_app(config=None):
             return redirect(url_for("take_test", aid=aid))
         return render_template("result.html", a=a)
 
-    # ---------- dashboard ----------
+    # ---------- today (home for signed-in users) ----------
     @app.route("/dashboard")
     @role_required
     def dashboard():
-        slug = g.user["role"]
+        uid, slug = g.user["_id"], g.user["role"]
+        today = date.today().isoformat()
         role = db["job_roles"].find_one({"slug": slug})
         topics = role_topics(slug)
-        done = done_set(g.user["_id"], slug)
+        by_id = {t["id"]: t for t in topics}
+        done = done_set(uid, slug)
         states = states_for(topics, done)
         next_topic = next((t for t in topics if states[t["id"]] == "open"), None)
-        attempts = sorted(db["test_attempts"].find({"user_id": g.user["_id"], "role": slug, "status": "done"}),
+        attempts = sorted(db["test_attempts"].find({"user_id": uid, "role": slug, "status": "done"}),
                           key=lambda a: a["finished"])
         chart = {"labels": [a["label"] for a in attempts][-10:], "scores": [a["percent"] for a in attempts][-10:]}
         stage_pct = []
-        for s in role["stages"]:
-            ts = [t for t in topics if t["stage"] == s["number"]]
-            stage_pct.append({"name": s["name"], "pct": round(100 * sum(t["id"] in done for t in ts) / len(ts)) if ts else 0})
+        for s_ in role["stages"]:
+            ts = [t for t in topics if t["stage"] == s_["number"]]
+            stage_pct.append({"name": s_["name"], "pct": round(100 * sum(t["id"] in done for t in ts) / len(ts)) if ts else 0})
+        weak = svc.weak_topics(db, uid, slug)
+
+        # where to continue: the video the user stopped in last, otherwise the next open topic
+        vp = sorted((p for p in db["video_progress"].find({"user_id": uid, "role": slug}) if p["topic_id"] in by_id),
+                    key=lambda p: p["updated"], reverse=True)
+        resume = None
+        last = next((p for p in vp if not p.get("done") and p["seconds"] > 0 and p["topic_id"] not in done), None)
+        if last:
+            resume = {"topic": by_id[last["topic_id"]], "seconds": last["seconds"]}
+        go = resume["topic"] if resume else next_topic
+
+        watched_today = any(p.get("day") == today for p in vp) or any(
+            p["role"] == slug and p.get("day") == today
+            for p in db["user_progress"].find({"user_id": uid}))
+        tested_today = any(a.get("day") == today for a in attempts)
+        tasks = [
+            {"label": "Check in and review your plan", "hint": "Done, you are here", "done": True, "href": None, "xp": None},
+            {"label": "Watch a video lesson" if not go else f"Watch: {go['title']}", "hint": "Keeps your streak going",
+             "done": watched_today, "href": url_for("topic", tid=go["id"]) if go else url_for("roadmap"), "primary": True},
+            {"label": "Take a quick test", "hint": "10 questions, any topic", "done": tested_today,
+             "href": url_for("tests"), "primary": False},
+        ]
+        tasks_done = sum(t["done"] for t in tasks)
+        weak_go = by_id.get(weak[0]["topic_id"]) if weak else None
         return render_template("dashboard.html", role=role, done=len(done), total=len(topics),
                                pct=round(100 * len(done) / len(topics)) if topics else 0,
-                               next_topic=next_topic, chart=chart, stage_pct=stage_pct,
-                               weak=svc.weak_topics(db, g.user["_id"], slug), recent=attempts[-5:][::-1])
+                               go=go, resume=resume, chart=chart, stage_pct=stage_pct, weak=weak, weak_go=weak_go,
+                               recent=attempts[-5:][::-1], tasks=tasks, tasks_done=tasks_done,
+                               tasks_pct=round(100 * tasks_done / len(tasks)), week=svc.week_strip(g.user),
+                               go_stage=next((s_["name"] for s_ in role["stages"] if go and s_["number"] == go["stage"]), ""))
 
     # ---------- profile ----------
     @app.route("/profile")

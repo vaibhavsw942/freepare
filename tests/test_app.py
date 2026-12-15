@@ -162,7 +162,7 @@ def test_users_block_reset_and_reports(client):
     import re as _re
     temp = _re.search(r"u@x.com: (\S+)", r.get_data(as_text=True)).group(1)
     c3 = app.test_client()
-    assert "Hi Test" in post(c3, "/login", {"email": "u@x.com", "password": temp}, token(c3)).get_data(as_text=True)
+    assert "Welcome back, Test" in post(c3, "/login", {"email": "u@x.com", "password": temp}, token(c3)).get_data(as_text=True)
     post(adm, f"/admin/users/{u['_id']}/block")
     c4 = app.test_client()
     assert "blocked" in post(c4, "/login", {"email": "u@x.com", "password": temp}, token(c4)).get_data(as_text=True)
@@ -215,7 +215,7 @@ def test_profile_page_and_updates(client):
     assert "Password changed" in r.get_data(as_text=True)
     c.post("/logout", data={"_csrf": token(c, "/profile")})
     r = post(c, "/login", {"email": "u@x.com", "password": "newpassword1"})
-    assert "Choose your job role" in r.get_data(as_text=True)
+    assert "Which job are you preparing for" in r.get_data(as_text=True)
 
 
 def test_host_vs_admin_powers(client):
@@ -258,7 +258,7 @@ def test_host_sets_user_password_admin_cannot(client):
     assert "Password for plain@x.com was changed" in post(host, f"/admin/users/{ids['plain@x.com']}/set_password", {"password": "HostSet123"}).get_data(as_text=True)
     assert "8+ characters" in post(host, f"/admin/users/{ids['plain@x.com']}/set_password", {"password": "short"}).get_data(as_text=True)
     c = app.test_client()
-    assert "Choose your job role" in post(c, "/login", {"email": "plain@x.com", "password": "HostSet123"}, token(c)).get_data(as_text=True)
+    assert "Which job are you preparing for" in post(c, "/login", {"email": "plain@x.com", "password": "HostSet123"}, token(c)).get_data(as_text=True)
     assert adm.post(f"/admin/users/{ids['plain@x.com']}/set_password", data={"_csrf": token(adm, "/admin"), "password": "Hacked1234"}).status_code == 403
     html = host.get("/admin/users").get_data(as_text=True)
     assert "Set password" in html and "Set password" not in adm.get("/admin/users").get_data(as_text=True)
@@ -349,7 +349,7 @@ def test_forgot_reset_password(client, capsys):
     assert app.db["password_resets"].count_documents({}) == 0  # one-time
     assert "verify the OTP first" in c.get("/reset/new", follow_redirects=True).get_data(as_text=True)
     r = post(c, "/login", {"email": "u@x.com", "password": "newpass123"}, token(c))
-    assert "Dashboard" in r.get_data(as_text=True) or "Choose your job role" in r.get_data(as_text=True)
+    assert "Which job are you preparing for" in r.get_data(as_text=True)
 
 
 def test_reset_otp_lockout(client, capsys):
@@ -488,3 +488,48 @@ def test_choose_size_and_time(client):
     post(c, "/tests/start", {"kind": "quick", "size": "7777", "secs": "5"})   # invalid -> 10 q, 60 s
     a = app.db["test_attempts"].find_one({"user_id": u["_id"]})
     assert len(a["items"]) == 10 and a["limit_sec"] == 600
+
+
+def test_onboarding_roles_today_and_resume(client):
+    c, app = client
+    signup(c)
+    # no role yet: every page sends the user to the one-time welcome page
+    r = c.get("/dashboard", follow_redirects=True)
+    assert "Which job are you preparing for" in r.get_data(as_text=True) and "Search roles" in r.get_data(as_text=True)
+    assert 'name="role" value="frontend-developer"' in r.get_data(as_text=True)
+    post(c, "/welcome", {"role": "nope"}, token(c, "/welcome"))
+    assert app.db["users"].find_one({"email": "u@x.com"})["role"] is None
+    r = post(c, "/welcome", {"role": "frontend-developer"}, token(c, "/welcome"))
+    assert app.db["users"].find_one({"email": "u@x.com"})["role"] == "frontend-developer"
+    html = c.get("/dashboard").get_data(as_text=True)
+    assert "Welcome back, " in html and "Today's plan" in html and "Today's goal" in html and "Start your roadmap" in html
+    # the welcome page is only for people without a role
+    assert c.get("/welcome").status_code == 302
+    # role list for changing role: search box, category chips, one row per role
+    html = c.get("/roles").get_data(as_text=True)
+    assert 'id="rlsearch"' in html and html.count('class="rl-row"') == 20 and "Continue" in html
+    # video progress: save, resume, and finish
+    u = app.db["users"].find_one({"email": "u@x.com"})
+    first = sorted(app.db["topics"].find({"role": "frontend-developer"}), key=lambda x: x["order"])[0]
+    app.db["topics"].update_one({"_id": first["_id"]}, {"$set": {"videos": [
+        {"title": "Intro", "url": "https://www.youtube.com/watch?v=aircAruvnKk"}]}})
+    t = app.db["topics"].find_one({"_id": first["_id"]})
+    yt = svc.youtube_id(t["videos"][0]["url"])
+    tok = token(c, f"/topic/{t['id']}")
+    r = c.post(f"/topic/{t['id']}/progress", data={"_csrf": tok, "yt": yt, "seconds": "125", "duration": "600"})
+    assert r.status_code == 204
+    assert "Resuming from 2:05" in c.get(f"/topic/{t['id']}").get_data(as_text=True)
+    assert f"start=125" in c.get(f"/topic/{t['id']}").get_data(as_text=True)
+    html = c.get("/dashboard").get_data(as_text=True)
+    assert "Pick up where you left off" in html and "resume at 2:05" in html
+    assert c.post(f"/topic/{t['id']}/progress", data={"_csrf": tok, "yt": "BADBADBAD00", "seconds": "5", "duration": "9"}).status_code == 400
+    assert c.post(f"/topic/{t['id']}/progress", data={"_csrf": tok, "yt": yt, "seconds": "x", "duration": "9"}).status_code == 400
+    c.post(f"/topic/{t['id']}/progress", data={"_csrf": tok, "yt": yt, "seconds": "598", "duration": "600"})
+    html = c.get(f"/topic/{t['id']}").get_data(as_text=True)
+    assert "Resuming from" not in html and "You watched this video" in html
+    assert app.db["users"].find_one({"_id": u["_id"]})["activity_days"]
+    # timed test page: one question at a time with a shrinking line
+    post(c, "/tests/start", {"kind": "quick", "size": "10", "secs": "15"})
+    a = app.db["test_attempts"].find_one({"user_id": u["_id"]})
+    html = c.get(f"/tests/{a['_id']}").get_data(as_text=True)
+    assert html.count('class="qline"') == len(a["items"]) and "PER=15" in html and "data-finish" in html

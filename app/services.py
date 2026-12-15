@@ -4,8 +4,9 @@ import io
 import json
 import os
 import random
+import re
 import uuid
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROADMAP_DIR = os.path.join(HERE, "..", "data", "roadmaps")
@@ -83,14 +84,80 @@ def youtube_id(url):
 
 # ---------- XP / streak ----------
 def touch_activity(db, user, xp=0):
+    """Count today as an active day (streak, week strip) and add XP."""
     today = date.today()
+    iso = today.isoformat()
+    days = list(user.get("activity_days") or [])
+    if xp == 0 and iso in days:               # nothing new to save (video progress calls this often)
+        return
     last = date.fromisoformat(user["last_active"]) if user.get("last_active") else None
     streak = user.get("streak", 0)
     if last != today:
         streak = streak + 1 if last == today - timedelta(days=1) else 1
+    if iso not in days:
+        days.append(iso)
     db["users"].update_one({"_id": user["_id"]},
-                           {"$set": {"last_active": today.isoformat(), "streak": streak,
+                           {"$set": {"last_active": iso, "streak": streak, "activity_days": days[-90:],
                                      "xp": user.get("xp", 0) + xp}})
+
+
+def week_strip(user):
+    """Monday..Sunday of this week: [{label, state}] where state is done / today / missed / future."""
+    today = date.today()
+    monday = today - timedelta(days=today.weekday())
+    days = set(user.get("activity_days") or [])
+    if user.get("last_active"):
+        days.add(user["last_active"])
+    out = []
+    for i, label in enumerate("MTWTFSS"):
+        d = monday + timedelta(days=i)
+        if d.isoformat() in days:
+            state = "done"
+        elif d == today:
+            state = "today"
+        else:
+            state = "future" if d > today else "missed"
+        out.append({"label": label, "state": state, "today": d == today})
+    return out
+
+
+def initials(name):
+    """Short badge text for a role: DBA, QA, DO or the first letters of the first two words."""
+    name = name or ""
+    m = re.search(r"\(([A-Z]{2,4})\)", name)
+    if m:
+        return m.group(1)
+    if name.lower().startswith("devops"):
+        return "DO"
+    if name.lower().startswith("ui/ux"):
+        return "UX"
+    words = [w for w in re.split(r"[\s/&()-]+", name) if w and w[0].isalpha()]
+    return ("".join(w[0] for w in words[:2]) or "?").upper()
+
+
+def save_video_progress(db, user, role, topic, yt, seconds, duration):
+    """Remember where a user stopped in a video. Near the end counts as watched and restarts at 0."""
+    seconds = max(0, min(int(seconds), 86400))
+    duration = max(0, min(int(duration), 86400))
+    done = duration > 0 and seconds >= duration - 5
+    if done:
+        seconds = 0
+    now = datetime.now(timezone.utc).isoformat()
+    doc = {"user_id": user["_id"], "role": role, "topic_id": topic, "yt": yt, "seconds": seconds,
+           "duration": duration, "done": done, "updated": now, "day": date.today().isoformat()}
+    cur = db["video_progress"].find_one({"user_id": user["_id"], "topic_id": topic, "yt": yt})
+    if cur:
+        doc["done"] = done or bool(cur.get("done"))
+        db["video_progress"].update_one({"_id": cur["_id"]}, {"$set": doc})
+    else:
+        db["video_progress"].insert_one(doc)
+    touch_activity(db, user)
+
+
+def fmt_time(sec):
+    sec = int(sec or 0)
+    h, m, s = sec // 3600, sec % 3600 // 60, sec % 60
+    return f"{h}:{m:02d}:{s:02d}" if h else f"{m}:{s:02d}"
 
 
 # ---------- questions ----------

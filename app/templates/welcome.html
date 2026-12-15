@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Welcome{% endblock %}
+{% block nav %}
+<nav><div class="wrap navbar">
+  <a class="brand" href="{{ url_for('welcome') }}"><img class="logo" src="{{ url_for('static', filename='brand/logo-48.png') }}" alt="" width="32" height="32"> ZeroToHero<span class="brand-sub"> Prep</span></a>
+  <div class="right">
+    <button id="themeBtn" class="icon-btn" type="button" aria-label="Toggle dark mode" title="Light / dark mode"><span class="t-moon">🌙</span><span class="t-sun">☀️</span></button>
+    <form method="post" action="{{ url_for('logout') }}" style="margin:0"><input type="hidden" name="_csrf" value="{{ csrf_token }}"><button class="btn ghost small" type="submit">Log out</button></form>
+  </div>
+</div></nav>
+{% endblock %}
+{% block body %}
+<section class="ob-head">
+  <h1>Welcome, {{ (me.name or 'there').split()[0] }} 👋</h1>
+  <p class="muted">Which job are you preparing for? We will build your roadmap in one click.</p>
+</section>
+<form method="post" action="{{ url_for('welcome') }}" id="obform">
+  <input type="hidden" name="_csrf" value="{{ csrf_token }}">
+  <input type="search" id="obsearch" class="ob-search" placeholder="Search roles…" aria-label="Search roles" autocomplete="off">
+  <div class="ob-grid" id="obgrid">
+    {% for r in roles %}
+    <label class="ob-card{% if not r.ready %} off{% endif %}" data-name="{{ (r.name ~ ' ' ~ r.category)|lower }}" data-label="{{ r.name }}">
+      <input type="radio" name="role" value="{{ r.slug }}" {% if not r.ready %}disabled{% endif %}>
+      <span class="rl-ico gr{{ r.shade }}">{{ r.name|initials }}</span>
+      <span class="ob-txt"><b>{{ r.name }}</b><small>{{ r.category }} · {{ r.topics }} topics{% if not r.ready %} · Coming soon{% endif %}</small></span>
+      <span class="ob-radio"></span>
+    </label>
+    {% endfor %}
+  </div>
+  <p class="muted" id="obnone" hidden>No role matches your search.</p>
+  <div class="ob-go">
+    <button class="btn" id="obbtn" type="submit" disabled>Choose a role to continue</button>
+    <p class="muted small">You can change your role later from the menu.</p>
+  </div>
+</form>
+<script>
+(function(){
+  var cards=[].slice.call(document.querySelectorAll('.ob-card')), btn=document.getElementById('obbtn');
+  document.getElementById('obform').addEventListener('change',function(e){
+    if(e.target.name!=='role')return;
+    cards.forEach(function(c){c.classList.toggle('on',c.contains(e.target));});
+    btn.disabled=false; btn.textContent='Continue with '+e.target.closest('.ob-card').dataset.label+' →';
+  });
+  document.getElementById('obsearch').addEventListener('input',function(e){
+    var q=e.target.value.trim().toLowerCase(), shown=0;
+    cards.forEach(function(c){var ok=!q||c.dataset.name.indexOf(q)>-1; c.hidden=!ok; if(ok)shown++;});
+    document.getElementById('obnone').hidden=shown>0;
+  });
+})();
+</script>
+{% endblock %}

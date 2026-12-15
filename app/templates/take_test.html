@@ -1,33 +1,69 @@
 {% extends "base.html" %}
 {% block title %}{{ a.label }}{% endblock %}
 {% block body %}
-{% if left is not none %}<div id="timerbar" class="timerbar"><span>⏱️ Time left</span><b id="timer">--:--</b></div>{% endif %}
+{% if left is not none %}<div id="timerbar" class="timerbar"><span>⏱️ Total time left</span><b id="timer">--:--</b></div>{% endif %}
 <h1>{{ a.label }}</h1>
 <form id="testform" method="post" action="{{ url_for('submit_test', aid=a._id) }}"><input type="hidden" name="_csrf" value="{{ csrf_token }}">
 {% for it in items %}
-  <div class="card"><strong>{{ loop.index }}. {{ it.question }}</strong>
-  {% for o in it.options %}<label class="opt"><input type="radio" name="q_{{ it.qid }}" value="{{ o.id }}"> {{ o.text }}</label>{% endfor %}</div>
+  <div class="card qcard" data-i="{{ loop.index0 }}">
+    <div class="qhead"><span class="muted">Question {{ loop.index }} of {{ items|length }}</span>{% if per_q %}<b class="qsec" data-sec>{{ per_q }}s</b>{% endif %}</div>
+    {% if per_q %}<div class="qline" role="progressbar" aria-label="Time left for this question"><i data-line></i></div>{% endif %}
+    <strong class="qtext">{{ loop.index }}. {{ it.question }}</strong>
+    {% for o in it.options %}<label class="opt"><input type="radio" name="q_{{ it.qid }}" value="{{ o.id }}"> {{ o.text }}</label>{% endfor %}
+    <div class="qnav">
+      {% if loop.last %}<button class="btn" type="button" data-finish>Finish test</button>
+      {% else %}<button class="btn" type="button" data-next>Next →</button>{% endif %}
+      <span class="muted small">{% if per_q %}When the line ends, the next question opens by itself.{% endif %}</span>
+    </div>
+  </div>
 {% endfor %}
-<button class="btn" id="submitBtn" type="submit">Submit</button>
+<noscript><button class="btn" type="submit">Submit</button></noscript>
 </form>
 <script>
 (function(){
-  var form=document.getElementById('testform'), key='ztq_{{ a._id }}', submitting=false;
+  var form=document.getElementById('testform'), aid='{{ a._id }}', key='ztq_'+aid, pos='ztp_'+aid, submitting=false;
+  var cards=[].slice.call(form.querySelectorAll('.qcard')), PER={{ per_q or 0 }}, idx=0, t0=Date.now(), tq=null;
+  document.documentElement.classList.add('qt-js');
   // keep answers if the page is refreshed
   try{var d=JSON.parse(localStorage.getItem(key)||'{}');
     Object.keys(d).forEach(function(n){var r=form.querySelector('input[name="'+n+'"][value="'+d[n]+'"]'); if(r) r.checked=true;});}catch(e){}
   form.addEventListener('change',function(e){try{var d=JSON.parse(localStorage.getItem(key)||'{}'); d[e.target.name]=e.target.value; localStorage.setItem(key,JSON.stringify(d));}catch(x){}});
-  form.addEventListener('submit',function(e){
-    if(!submitting && !confirm('Submit the test?')){e.preventDefault();return;}
-    try{localStorage.removeItem(key);}catch(x){}
+  function submitNow(){submitting=true; try{localStorage.removeItem(key);localStorage.removeItem(pos);}catch(x){} form.submit();}
+  function remember(){try{localStorage.setItem(pos,JSON.stringify({i:idx,t:t0}));}catch(x){}}
+  function show(i){
+    idx=i; t0=Date.now(); remember();
+    cards.forEach(function(c,k){c.classList.toggle('now',k===i);});
+    window.scrollTo(0,0);
+  }
+  function next(){ if(idx>=cards.length-1){submitNow();} else {show(idx+1);} }
+  // restore position (and the time already used on this question) after a refresh
+  try{var s=JSON.parse(localStorage.getItem(pos)||'null'); if(s&&s.i<cards.length){idx=s.i; t0=s.t;}}catch(e){}
+  show(idx); try{var s2=JSON.parse(localStorage.getItem(pos)||'null');}catch(e){}
+  cards.forEach(function(c){
+    var n=c.querySelector('[data-next]'), f=c.querySelector('[data-finish]');
+    if(n) n.addEventListener('click',next);
+    if(f) f.addEventListener('click',function(){
+      var left=cards.length-form.querySelectorAll('input[type=radio]:checked').length;
+      if(confirm(left?('You left '+left+' question'+(left>1?'s':'')+' unanswered. Submit the test?'):'Submit the test?')) submitNow();
+    });
   });
+  // the line above each question: full at the start, shrinks to nothing when that question's time is up
+  function qtick(){
+    if(!PER||submitting) return;
+    var used=(Date.now()-t0)/1000, left=Math.max(0,PER-used), c=cards[idx];
+    var line=c.querySelector('[data-line]'), sec=c.querySelector('[data-sec]');
+    line.style.width=(100*left/PER)+'%'; sec.textContent=Math.ceil(left)+'s';
+    c.classList.toggle('low',left<=Math.min(5,PER*0.25));
+    if(left<=0) next();
+  }
+  if(PER){ tq=setInterval(qtick,100); qtick(); }
   {% if left is not none %}
   var end=Date.now()+{{ left }}*1000, el=document.getElementById('timer'), bar=document.getElementById('timerbar');
   function tick(){
     var s=Math.max(0,Math.round((end-Date.now())/1000)), m=Math.floor(s/60), r=s%60;
     el.textContent=(m<10?'0':'')+m+':'+(r<10?'0':'')+r;
     if(s<=60) bar.classList.add('low');
-    if(s<=0){submitting=true; clearInterval(t); form.submit(); return;}
+    if(s<=0){clearInterval(t); if(tq) clearInterval(tq); submitNow(); return;}
   }
   var t=setInterval(tick,500); tick();
   {% endif %}

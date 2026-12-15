@@ -299,3 +299,13 @@ h1 .ic,h2 .ic,h3 .ic{color:var(--primary)}
 .cx-big{font-size:3.4rem;font-weight:800;line-height:1.1}.cx-big span{font-size:1.4rem;color:var(--muted)}
 .cx-hero{background:linear-gradient(135deg,color-mix(in srgb,var(--primary) 18%,var(--card)),var(--card))}
 .cx .sbar{grid-template-columns:120px 1fr 48px}
+
+/* wordmark */
+.brand{padding:.1rem 0}
+.wm-wrap{display:inline-flex;flex-direction:column;width:156px;line-height:1}
+.wm{width:100%;height:auto;display:block}
+.wm-d{display:none}
+:root[data-theme=dark] .wm-l{display:none}
+:root[data-theme=dark] .wm-d{display:block}
+.wm-tag{margin-top:5px;font:600 7px/1 Inter,Arial,sans-serif;color:var(--muted);text-align:justify;text-align-last:justify;letter-spacing:.02em;white-space:nowrap}
+@media(max-width:640px){.wm-wrap{width:132px}}

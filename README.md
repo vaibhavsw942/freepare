@@ -1,4 +1,4 @@
-# Placify (MVP)
+# Placx (MVP)
 
 Flask app: login, 13 job-role roadmaps with unlocking topics, YouTube lessons, progress/XP/streak,
 mock tests (Quick, Topic-wise, Full Mock packs), dashboard with weak areas, admin page.

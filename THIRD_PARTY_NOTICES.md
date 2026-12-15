@@ -1,6 +1,6 @@
 # Third-Party Notices
 
-Placify includes roadmap data adapted from the following open-source project.
+Placx includes roadmap data adapted from the following open-source project.
 
 ## DevRoadmaps
 

@@ -1,8 +1,9 @@
 {% extends "base.html" %}
+{% from "_brand.html" import brand %}
 {% block title %}Welcome{% endblock %}
 {% block nav %}
 <nav><div class="wrap navbar">
-  <a class="brand" href="{{ url_for('welcome') }}"><img class="logo" src="{{ url_for('static', filename='brand/logo-48.png') }}" alt="" width="32" height="32"> Placify<span class="brand-sub"> Placement preparation platform</span></a>
+  {{ brand(url_for('welcome')) }}
   <div class="right">
     <button id="themeBtn" class="icon-btn" type="button" aria-label="Toggle dark mode" title="Light / dark mode"><span class="t-moon">🌙</span><span class="t-sun">☀️</span></button>
     <form method="post" action="{{ url_for('logout') }}" style="margin:0"><input type="hidden" name="_csrf" value="{{ csrf_token }}"><button class="btn ghost small" type="submit">Log out</button></form>

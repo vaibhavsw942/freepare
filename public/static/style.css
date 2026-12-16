@@ -309,3 +309,5 @@ h1 .ic,h2 .ic,h3 .ic{color:var(--primary)}
 :root[data-theme=dark] .wm-d{display:block}
 .wm-tag{margin-top:5px;font:600 7px/1 Inter,Arial,sans-serif;color:var(--muted);text-align:justify;text-align-last:justify;letter-spacing:.02em;white-space:nowrap}
 @media(max-width:640px){.wm-wrap{width:132px}}
+.v-mark{width:34px;height:auto;margin-right:.55rem;flex:none;filter:drop-shadow(0 1px 3px rgba(180,120,0,.35))}
+@media(max-width:640px){.v-mark{width:28px;margin-right:.4rem}}

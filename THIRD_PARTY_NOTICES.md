@@ -1,6 +1,6 @@
 # Third-Party Notices
 
-Placx includes roadmap data adapted from the following open-source project.
+DPLAC includes roadmap data adapted from the following open-source project.
 
 ## DevRoadmaps
 

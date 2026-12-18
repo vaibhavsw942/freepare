@@ -588,4 +588,4 @@ def test_signup_double_click_sends_one_mail(client):
     finally:
         rs.send_mail = orig
     assert len(sent) == 1
-    assert "Placx" in sent[0][0] and "<b>x</b>" not in sent[0][1] and "&lt;b&gt;" in sent[0][1]
+    assert "DPLAC" in sent[0][0] and "<b>x</b>" not in sent[0][1] and "&lt;b&gt;" in sent[0][1]
